@@ -1633,13 +1633,15 @@ let isLongPressing = false;
 let pressNoiseTimer = null;
 
 function startPressNoise(){
-    let amp = 1;
+    let level = 0;
     pressNoiseTimer = setInterval(function(){
-        amp = Math.min(7, amp + 0.7);
-        const x = (Math.random()*2-1)*amp;
-        const y = (Math.random()*2-1)*amp;
-        characterImage.style.transform = "translate(" + x + "px," + y + "px)";
-        characterImage.style.filter = "contrast(" + (1 + amp/14) + ") saturate(" + (1 + amp/10) + ")";
+        level = Math.min(10, level + 0.8);
+        const split = (level * 0.9).toFixed(1);
+        let f = "drop-shadow(" + (-split) + "px 0 rgba(255,0,70,.65)) drop-shadow(" + split + "px 0 rgba(0,220,255,.65)) contrast(" + (1 + level/16) + ") saturate(" + (1 + level/9) + ")";
+        if(Math.random() < level/22){
+            f += " invert(.85) hue-rotate(40deg)";
+        }
+        characterImage.style.filter = f;
     }, 90);
 }
 
