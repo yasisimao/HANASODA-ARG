@@ -76,6 +76,18 @@ button:hover {
   background: #222;
 }
 
+.hint {
+  margin-top: 12px;
+  color: #666;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.hint-title {
+  color: #555;
+  letter-spacing: 2px;
+}
+
 #error {
   margin-top: 20px;
   color: #777;
@@ -100,6 +112,12 @@ button:hover {
   <label>パスワード</label>
   <input id="password" type="password">
 
+  <div class="hint">
+    <span class="hint-title">パスワードのヒント</span><br>
+    あの頃の番号を、忘れたことはない。<br>
+    机の上の資料を調べよう。
+  </div>
+
   <button onclick="login()">
     ログイン
   </button>
@@ -119,7 +137,7 @@ function login() {
   // HORNETの正しいログイン情報
   if (
     account.toUpperCase() === "HORNET" &&
-    password.toLowerCase() === "gajumaru"
+    password === "SN0907"
   ) {
     document.getElementById("error").textContent =
       "このアカウントは削除されています。";
