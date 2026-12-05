@@ -2032,7 +2032,8 @@ document.addEventListener("click", function(e){
 </script>
 
 <script>
-if(localStorage.getItem("HORNET_deleted") === "true"){
+localStorage.removeItem("HORNET_deleted");
+if(new URLSearchParams(location.search).get("restored") === "1"){
     var b = document.createElement("div");
     b.style.cssText = "background:#5b7a5e;color:#fff;text-align:center;padding:14px;font-size:14px;";
     b.innerHTML = "世界線が修復されました ― <a href='manga-clear.html' style='color:#fff;text-decoration:underline;'>もうひとつの結末を読む</a>";

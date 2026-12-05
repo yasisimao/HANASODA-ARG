@@ -1847,10 +1847,7 @@ document.addEventListener("click", function(e){
 </div>
 <script>
 (function(){
-    if(localStorage.getItem("HORNET_deleted") === "true"){
-        location.replace("home.html");
-        return;
-    }
+    localStorage.removeItem("HORNET_deleted");
     var msg = "……あれ？\n\nこの世界、何かがおかしい。\n\n咲希が死んでしまうなんて、そんな結末は間違っている。\n\nどうか、この世界に残された死亡フラグを消してほしい。\n\n咲希が生きていられる未来を、一緒に取り戻してください。";
     var overlay = document.getElementById("authorMessage");
     var textEl = document.getElementById("authorMessageText");

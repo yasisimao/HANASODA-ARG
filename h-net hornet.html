@@ -1081,10 +1081,7 @@ function deleteAccount() {
      * ブラウザに保存する。
      */
 
-    localStorage.setItem(
-        "HORNET_deleted",
-        "true"
-    );
+    /* 削除状態は保存しない（展示用：次の人が最初から体験できるように） */
 
 
     /*
@@ -1113,7 +1110,7 @@ function deleteAccount() {
 
     setTimeout(function() {
 
-        window.location.href = "home.html";
+        window.location.href = "home.html?restored=1";
 
     }, 1000);
 
