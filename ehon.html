@@ -5,77 +5,182 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>風の王子と七つの誓い</title>
 <style>
-body { margin:0; background:#f7f2e7; color:#4a4238; font-family:"Hiragino Mincho ProN","Yu Mincho",serif; }
-.book { max-width:640px; margin:0 auto; padding:60px 28px 80px; }
-h1 { font-size:26px; text-align:center; letter-spacing:3px; font-weight:normal; }
-.sub { text-align:center; color:#97897a; font-size:13px; margin-bottom:50px; }
-p { line-height:2.2; font-size:16px; }
-.vows { background:#fffdf6; border:1px solid #e3d9c4; border-radius:12px; padding:24px 30px; margin:34px 0; }
-.vows p { margin:6px 0; line-height:1.9; }
-.center { text-align:center; }
-a { color:#7a6a55; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    background:#e9dfc9;
+    font-family:"Hiragino Mincho ProN","Yu Mincho","YuMincho",serif;
+    color:#4a3f2a;
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    padding:28px 14px 40px;
+  }
+  .book {
+    width:min(620px, 94vw);
+    perspective:1400px;
+  }
+  .page {
+    background:linear-gradient(160deg,#fdf8ec 0%,#f7efdb 100%);
+    border:1px solid #d8c9a3;
+    border-radius:6px 14px 14px 6px;
+    box-shadow:0 10px 30px rgba(90,70,30,.25), inset 6px 0 12px rgba(160,130,70,.12);
+    min-height:430px;
+    padding:52px 46px 44px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    position:relative;
+    transform-origin:left center;
+    cursor:pointer;
+    user-select:none;
+    -webkit-user-select:none;
+  }
+  .page.turning-next { transition:transform .22s ease-in, opacity .22s ease-in; transform:rotateY(-16deg); opacity:.25; }
+  .page.turning-prev { transition:transform .22s ease-in, opacity .22s ease-in; transform:rotateY(10deg); opacity:.25; }
+  .page p {
+    font-size:18px;
+    line-height:2.15;
+    letter-spacing:.04em;
+    margin-bottom:1.1em;
+  }
+  .page p:last-child { margin-bottom:0; }
+  .cover { text-align:center; justify-content:center; }
+  .cover .orn { font-size:22px; color:#b3965a; letter-spacing:.6em; margin-bottom:26px; }
+  .cover h1 { font-size:31px; font-weight:normal; letter-spacing:.14em; line-height:1.7; }
+  .cover .sub { margin-top:30px; font-size:14px; color:#8a7648; letter-spacing:.3em; }
+  .vows { text-align:center; }
+  .vows h2 { font-size:20px; font-weight:normal; letter-spacing:.35em; margin-bottom:30px; color:#7a6335; }
+  .vows ol { list-style:none; }
+  .vows li { font-size:19px; line-height:2.5; letter-spacing:.05em; }
+  .vows li .num { color:#b3965a; margin-right:.7em; font-size:15px; }
+  .end-mark { text-align:center; margin-top:34px; color:#b3965a; letter-spacing:.5em; font-size:14px; }
+  .pageno {
+    position:absolute;
+    bottom:16px;
+    left:0; right:0;
+    text-align:center;
+    font-size:12px;
+    color:#b3a077;
+    letter-spacing:.25em;
+  }
+  .nav {
+    width:min(620px, 94vw);
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-top:20px;
+  }
+  .nav button {
+    font-family:inherit;
+    background:#fffaf0;
+    border:1px solid #cbbd97;
+    color:#6b5836;
+    border-radius:999px;
+    padding:10px 22px;
+    font-size:14px;
+    letter-spacing:.15em;
+    cursor:pointer;
+  }
+  .nav button:disabled { opacity:.3; cursor:default; }
+  .nav .indicator { font-size:13px; color:#8a7648; letter-spacing:.2em; }
+  .hint { margin-top:14px; font-size:12px; color:#a08c5a; letter-spacing:.12em; text-align:center; }
+  .back { margin-top:34px; font-size:13px; }
+  .back a { color:#7a6335; }
 </style>
 </head>
 <body>
+
 <div class="book">
-<h1>風の王子と七つの誓い</h1>
-<p class="sub">― 栗栖川の家に伝わる絵本 ―</p>
-
-<p>むかしむかし、風の国にひとりの王子さまがいました。<br>
-白い馬セイルに乗って、風とともに空を駆ける、やさしくて強い王子さまです。</p>
-
-<p>王子さまは戦うのが上手でした。<br>
-けれど、それよりもとても大事にしていることがありました。<br>
-小さいころ、母である国の女王さまが、そっと教えてくれたことです。</p>
-
-<p class="center">「この国をまもるには、つよいだけじゃ たりませんよ。」</p>
-
-<p>王子さまは、七つの"ちかい"を胸に刻みました。</p>
-
-<div class="vows">
-<p>一、うそを つかないこと</p>
-<p>二、なみだを わらわないこと</p>
-<p>三、よわい人を みすてないこと</p>
-<p>四、つよいときほど、えらそうに しないこと</p>
-<p>五、ひとりぼっちの手を はなさないこと</p>
-<p>六、きれいなものを こわさないこと</p>
-<p>七、たいせつなものを、まもりぬくこと</p>
+  <div class="page" id="page"></div>
 </div>
 
-<p class="center">これは、けんを ふるうための やくそくでは ありません。<br>
-人の心を、まもる やくそくです。</p>
-
-<p>王子さまは今日も、白い馬セイルと一緒に、助けを待つ声を探して空を飛びます。</p>
-
-<p>たどりついたのは、暗い森の中。<br>
-木々の間に黒いもやもやが揺れて、その真ん中で、ひとりの女の子が泣いていました。</p>
-
-<p>「カゲマ」――泣き声を食べて大きくなる、心の暗闇。</p>
-
-<p>王子さまは剣を抜きました。でも、すぐには振りません。</p>
-
-<p class="center">「ちかいを、わすれるな。たたかうだけじゃ、心は たすけられない。」</p>
-
-<p>王子さまは、そっと女の子に近づきました。</p>
-
-<p class="center">「こわがらなくていい。ぼくは にげないよ。」</p>
-
-<p>やさしく手を伸ばすと、女の子の手が、震えながらそっと伸びてきて――<br>
-カゲマは静かに、風に溶けていきました。</p>
-
-<p>女の子は、泣きながら少しだけ笑いました。</p>
-
-<p class="center">「……ありがとう、王子さま」</p>
-
-<p>王子さまは頷いて、やさしく答えました。</p>
-
-<p class="center">「きみは、たいせつなひと。これからは、もう ひとりじゃないよ。」</p>
-
-<p>王子さまはまた、白い馬に乗って空を飛びます。<br>
-助けを待つ声が、どこかに聞こえるから。<br>
-そして王子さまの心には、いつでも七つのちかいが、風のように吹いているのです。</p>
-
-<p style="margin-top:60px; text-align:center;"><a href="index.html">← トップページへ</a></p>
+<div class="nav">
+  <button id="prevBtn">← まえへ</button>
+  <span class="indicator" id="indicator"></span>
+  <button id="nextBtn">つぎへ →</button>
 </div>
+<p class="hint">ページの右半分をタップすると進み、左半分で戻ります</p>
+
+<p class="back"><a href="index.html">← トップページへ</a></p>
+
+<script>
+const pages = [
+  { cls:"cover", html:`<div class="orn">✦ ✦ ✦</div><h1>風の王子と<br>七つの誓い</h1><div class="sub">― えほん ―</div>` },
+  { html:`<p>むかしむかし、風の国にひとりの王子さまがいた。</p><p>白い馬セイルに乗って風とともに空を駆ける、やさしく強い王子さま。</p>` },
+  { html:`<p>王子さまは戦うのが上手だった。けれど、それよりもとても大事にしていることがあった。</p><p>小さいころ、母である国の女王さまがそっと教えてくれたこと。</p><p>「この国をまもるには、つよいだけじゃ たりませんよ。」</p>` },
+  { html:`<p>王子さまは七つの“ちかい”を胸に刻んだ。</p><p>「これは、けんを ふるうための やくそくでは ありません。人の心を、まもる やくそくです。」</p>` },
+  { cls:"vows", html:`<h2>七つのちかい</h2><ol>
+    <li><span class="num">一</span>うそを つかないこと</li>
+    <li><span class="num">二</span>なみだを わらわないこと</li>
+    <li><span class="num">三</span>よわい人を みすてないこと</li>
+    <li><span class="num">四</span>つよいときほど、えらそうに しないこと</li>
+    <li><span class="num">五</span>ひとりぼっちの手を はなさないこと</li>
+    <li><span class="num">六</span>きれいなものを こわさないこと</li>
+    <li><span class="num">七</span>たいせつなものを、まもりぬくこと</li>
+  </ol>` },
+  { html:`<p>王子さまは今日も白い馬セイルと一緒に、助けを待つ声を探して空を飛ぶ。</p><p>たどりついたのは暗い森の中。木々の間に黒いもやもやが揺れ、その真ん中でひとりの女の子が泣いていた。</p>` },
+  { html:`<p>「カゲマ」——泣き声を食べて大きくなる、心の暗闇。</p><p>王子さまは剣を抜いた。でもすぐには振らない。</p><p>「ちかいを、わすれるな。たたかうだけじゃ、心は たすけられない。」</p>` },
+  { html:`<p>王子さまはそっと女の子に近づいた。</p><p>「こわがらなくていい。ぼくは にげないよ。」</p><p>やさしく手を伸ばすと、女の子の手が震えながらそっと伸びてきて——カゲマは静かに風に溶けていった。</p>` },
+  { html:`<p>女の子は泣きながら少しだけ笑った。</p><p>「……ありがとう、王子さま」</p><p>王子さまは頷いてやさしく答える。</p><p>「きみは、たいせつなひと。これからは、もう ひとりじゃないよ。」</p>` },
+  { html:`<p>王子さまはまた白い馬に乗って空を飛ぶ。助けを待つ声がどこかに聞こえるから。</p><p>そして王子さまの心には、いつでも七つのちかいが風のように吹いている。</p><div class="end-mark">― おわり ―</div>` }
+];
+
+let cur = 0;
+let turning = false;
+const pageEl = document.getElementById("page");
+const prevBtn = document.getElementById("prevBtn");
+const nextBtn = document.getElementById("nextBtn");
+const indicator = document.getElementById("indicator");
+
+function render() {
+  const p = pages[cur];
+  pageEl.className = "page" + (p.cls ? " " + p.cls : "");
+  pageEl.innerHTML = p.html + `<div class="pageno">${cur + 1} / ${pages.length}</div>`;
+  prevBtn.disabled = cur === 0;
+  nextBtn.disabled = cur === pages.length - 1;
+  indicator.textContent = (cur === 0) ? "表紙" : (cur === pages.length - 1 ? "おわり" : "");
+}
+
+function turn(dir) {
+  const next = cur + dir;
+  if (turning || next < 0 || next >= pages.length) return;
+  turning = true;
+  pageEl.style.transformOrigin = dir > 0 ? "left center" : "right center";
+  pageEl.classList.add(dir > 0 ? "turning-next" : "turning-prev");
+  setTimeout(() => {
+    cur = next;
+    render();
+    pageEl.classList.remove("turning-next", "turning-prev");
+    turning = false;
+  }, 220);
+}
+
+nextBtn.addEventListener("click", () => turn(1));
+prevBtn.addEventListener("click", () => turn(-1));
+
+pageEl.addEventListener("click", (e) => {
+  const rect = pageEl.getBoundingClientRect();
+  const x = e.clientX - rect.left;
+  turn(x > rect.width / 2 ? 1 : -1);
+});
+
+document.addEventListener("keydown", (e) => {
+  if (e.key === "ArrowRight") turn(1);
+  if (e.key === "ArrowLeft") turn(-1);
+});
+
+let touchX = null;
+pageEl.addEventListener("touchstart", (e) => { touchX = e.touches[0].clientX; }, { passive:true });
+pageEl.addEventListener("touchend", (e) => {
+  if (touchX === null) return;
+  const dx = e.changedTouches[0].clientX - touchX;
+  if (Math.abs(dx) > 40) turn(dx < 0 ? 1 : -1);
+  touchX = null;
+}, { passive:true });
+
+render();
+</script>
+
 </body>
 </html>
