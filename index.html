@@ -32,64 +32,16 @@ body{
    IF世界・ノイズ
 ========================= */
 
-body::before{
-    content:"";
-    position:fixed;
-    inset:0;
-    pointer-events:none;
-    z-index:9999;
 
-    opacity:.10;
 
-    background-image:
-        repeating-radial-gradient(
-            circle at 0 0,
-            rgba(0,0,0,.5) 0,
-            rgba(0,0,0,.5) 1px,
-            transparent 1px,
-            transparent 3px
-        );
 
-    animation:noiseMove .18s steps(2) infinite;
-}
-
-@keyframes noiseMove{
-
-    0%{
-        background-position:0 0;
-        opacity:.10;
-    }
-
-    25%{
-        background-position:-30px 18px;
-        opacity:.17;
-    }
-
-    50%{
-        background-position:22px -14px;
-        opacity:.07;
-    }
-
-    75%{
-        background-position:12px 26px;
-        opacity:.15;
-    }
-
-    100%{
-        background-position:-18px -20px;
-        opacity:.10;
-    }
-
-}
 
 
 body.if-glitch{
     animation:screenGlitch .3s steps(3);
 }
 
-body.if-glitch::before{
-    animation-duration:.05s;
-}
+
 
 @keyframes screenGlitch{
 
@@ -146,9 +98,41 @@ header{
     position:relative;
 }
 
+header::after{
+    content:"";
+    position:absolute;
 
+    width:70px;
+    height:1px;
 
+    background:#aaa;
 
+    right:22%;
+    bottom:-1px;
+
+    opacity:.4;
+
+    animation:headerBreak 5s infinite;
+}
+
+@keyframes headerBreak{
+
+    0%,88%,100%{
+        opacity:.1;
+        transform:translateX(0);
+    }
+
+    90%{
+        opacity:.8;
+        transform:translateX(15px);
+    }
+
+    93%{
+        opacity:0;
+        transform:translateX(-8px);
+    }
+
+}
 
 
 .logo{
@@ -286,9 +270,42 @@ nav a:hover{
     position:relative;
 }
 
+.story-box::after{
+    content:"";
 
+    position:absolute;
 
+    top:35%;
+    left:-1px;
 
+    width:100%;
+    height:2px;
+
+    background:rgba(80,80,80,.08);
+
+    opacity:0;
+
+    animation:scanline 8s infinite;
+}
+
+@keyframes scanline{
+
+    0%,84%,100%{
+        opacity:0;
+        transform:translateX(0);
+    }
+
+    86%{
+        opacity:1;
+        transform:translateX(12px);
+    }
+
+    88%{
+        opacity:.2;
+        transform:translateX(-18px);
+    }
+
+}
 
 
 .story-box p{
@@ -361,9 +378,48 @@ nav a:hover{
     position:relative;
 }
 
+.character-card::before{
 
+    content:"";
 
+    position:absolute;
 
+    width:100%;
+    height:1px;
+
+    left:0;
+    top:42%;
+
+    background:rgba(80,80,80,.12);
+
+    opacity:0;
+
+    animation:cardGlitch 6s infinite;
+}
+
+@keyframes cardGlitch{
+
+    0%,76%,100%{
+        opacity:0;
+        transform:translateX(0);
+    }
+
+    78%{
+        opacity:.8;
+        transform:translateX(15px);
+    }
+
+    80%{
+        opacity:.2;
+        transform:translateX(-20px);
+    }
+
+    82%{
+        opacity:.6;
+        transform:translateX(5px);
+    }
+
+}
 
 
 /* =========================
@@ -407,9 +463,48 @@ nav a:hover{
 }
 
 
+.saki-image-wrap::after{
 
+    content:"";
 
+    position:absolute;
 
+    inset:0;
+
+    background:transparent;
+
+    border-left:1px solid rgba(100,100,100,.15);
+
+    opacity:0;
+
+    pointer-events:none;
+
+    animation:imageGlitch 9s infinite;
+}
+
+@keyframes imageGlitch{
+
+    0%,70%,100%{
+        opacity:0;
+        transform:translate(0);
+    }
+
+    72%{
+        opacity:.8;
+        transform:translate(8px,-2px);
+    }
+
+    74%{
+        opacity:.2;
+        transform:translate(-12px,2px);
+    }
+
+    76%{
+        opacity:.6;
+        transform:translate(4px,0);
+    }
+
+}
 
 
 /* =========================
