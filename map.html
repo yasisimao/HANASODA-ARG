@@ -279,6 +279,63 @@
       }
       .scrim.show{ opacity:1; pointer-events:auto; }
       @media (min-width:900px){ .scrim{ display:none; } }
+
+      /* ---------- ページ遷移っぽい演出 ---------- */
+      /* ページを開いた瞬間：地図サイトに「飛んできた」入場アニメーション */
+      @keyframes pageIn{
+        from{ opacity:0; transform:scale(1.025); }
+        to{ opacity:1; transform:scale(1); }
+      }
+      .app{ animation:pageIn .55s cubic-bezier(.25,.8,.3,1) both; }
+
+      /* 検索結果を押したとき：地図がぐっと寄ってくる到着アニメーション */
+      @keyframes mapArrive{
+        0%{ transform:scale(1.07); filter:blur(7px) brightness(1.18); opacity:.35; }
+        100%{ transform:scale(1); filter:blur(0) brightness(1); opacity:1; }
+      }
+      .viewport.arriving{ animation:mapArrive .65s cubic-bezier(.25,.8,.3,1); }
+
+      /* 遷移フラッシュ：白い幕がサッと流れて目的地名とピンがポップする */
+      .nav-flash{
+        position:absolute; inset:0; z-index:26;
+        display:grid; place-items:center;
+        background:var(--panel);
+        opacity:0; pointer-events:none;
+      }
+      .nav-flash.go{ animation:navFlash .62s ease both; }
+      @keyframes navFlash{
+        0%{ opacity:0; }
+        22%{ opacity:1; }
+        55%{ opacity:1; }
+        100%{ opacity:0; }
+      }
+      .nav-flash .nav-inner{
+        display:flex; flex-direction:column; align-items:center; gap:10px;
+        transform:translateY(10px) scale(.92); opacity:0;
+      }
+      .nav-flash.go .nav-inner{ animation:navPop .62s cubic-bezier(.25,.8,.3,1) both; }
+      @keyframes navPop{
+        0%{ transform:translateY(14px) scale(.9); opacity:0; }
+        30%{ transform:translateY(0) scale(1); opacity:1; }
+        70%{ transform:translateY(0) scale(1); opacity:1; }
+        100%{ transform:translateY(-8px) scale(.98); opacity:0; }
+      }
+      .nav-flash .nav-pin{
+        width:58px; height:58px; border-radius:50%;
+        background:var(--accent); color:var(--accent-ink);
+        display:grid; place-items:center; box-shadow:var(--shadow);
+      }
+      .nav-flash .nav-name{
+        font-size:19px; font-weight:900; color:var(--ink); letter-spacing:.03em;
+      }
+      .nav-flash .nav-sub{
+        font-size:12px; font-weight:700; color:var(--ink-soft); letter-spacing:.14em;
+      }
+
+      @media (prefers-reduced-motion: reduce){
+        .app, .viewport.arriving, .nav-flash.go, .nav-flash.go .nav-inner{ animation:none; }
+        .nav-flash{ display:none; }
+      }
     </style>
   </head>
   <body>
@@ -325,6 +382,16 @@
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
           場所リスト
         </button>
+
+        <div class="nav-flash" id="navFlash" aria-hidden="true">
+          <div class="nav-inner">
+            <span class="nav-pin">
+              <svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
+            </span>
+            <span class="nav-name" id="navName"></span>
+            <span class="nav-sub">日花市マップ</span>
+          </div>
+        </div>
 
         <section class="info-card" id="infoCard" aria-live="polite">
           <span class="tag" id="infoTag"></span>
@@ -712,6 +779,26 @@
         var btns = sideList.querySelectorAll(".place-btn");
         for (var i = 0; i < btns.length; i++) btns[i].classList.remove("active");
       }
+      /* ============ ページ遷移っぽい演出 ============ */
+      var navFlash = document.getElementById("navFlash");
+      var navName = document.getElementById("navName");
+      var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      function playNavTransition(name){
+        if (reduceMotion) return;
+        navName.textContent = name;
+        navFlash.classList.remove("go");
+        viewport.classList.remove("arriving");
+        void navFlash.offsetWidth; /* アニメーションを最初から再生し直す */
+        navFlash.classList.add("go");
+        viewport.classList.add("arriving");
+      }
+      viewport.addEventListener("animationend", function(e){
+        if (e.animationName === "mapArrive") viewport.classList.remove("arriving");
+      });
+      navFlash.addEventListener("animationend", function(e){
+        if (e.animationName === "navFlash") navFlash.classList.remove("go");
+      });
+
       /* ============ 検索 ============ */
       var searchInput = document.getElementById("searchInput");
       var searchResults = document.getElementById("searchResults");
@@ -734,6 +821,7 @@
             var b = placeButton(p);
             b.addEventListener("click", function(){
               searchResults.classList.remove("show");
+              playNavTransition(p.name);
             });
             searchResults.appendChild(b);
           });
@@ -780,6 +868,8 @@
       /* 初期表示は端のピンまで全て画面に収まるよう全体表示にする */
       fitView(false, false);
       apply();
+      /* 開いた直後に一度だけ到着アニメーションを流す */
+      if (!reduceMotion) viewport.classList.add("arriving");
     </script>
   </body>
 </html>

@@ -81,6 +81,15 @@ button:hover {
   color: #777;
   font-size: 13px;
 }
+body.leaving .container {
+  opacity: 0;
+  transform: scale(1.05);
+  filter: blur(3px);
+  transition: opacity .5s ease, transform .5s ease, filter .5s ease;
+}
+.container {
+  transition: opacity .5s ease, transform .5s ease, filter .5s ease;
+}
 </style>
 </head>
 
@@ -208,11 +217,20 @@ function search() {
   }
 
   results.innerHTML = `
-    <div class="result" onclick="location.href='${data.url}'">
+    <div class="result" onclick="go('${data.url}')">
       <div class="result-title">${data.title}</div>
       <div class="result-desc">${data.desc}</div>
     </div>
   `;
+}
+
+function go(url) {
+  if (url === "map.html") {
+    document.body.classList.add("leaving");
+    setTimeout(function(){ location.href = url; }, 550);
+  } else {
+    location.href = url;
+  }
 }
 
 </script>
