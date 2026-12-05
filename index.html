@@ -1772,7 +1772,7 @@ characterImage.addEventListener(
 
 
 /* SEARCH */
-function searchSite(event){event.preventDefault();const keyword=document.getElementById("searchInput").value.trim().toLowerCase();const result=document.getElementById("searchResult");const pages={"さき":"キャラクター.html","咲希":"キャラクター.html","ひな":"キャラクター.html#hina","妃梨":"キャラクター.html#hina","sodatter":"Sodatter.html","そだったー":"Sodatter.html","ニュース":"#search","news":"#search","事件":"Hanasoda!ニュース.html","あの日":"Hanasoda!ニュース.html","5月8日":"Hanasoda!ニュース.html","トップページ":"index.html","花咲く場所で希望を育てて":"index.html","はなそだ":"index.html","くろすけとももた":"くろすけとももた.html","アニメ":"くろすけとももた.html","花屋":"フローライツキ.html","フローライツキ":"フローライツキ.html","flora itsuki":"フローライツキ.html","アルバム":"アルバム.html"};if(!keyword){result.textContent="";return;}for(const key in pages){if(keyword===key.toLowerCase()){result.innerHTML='<a href="'+pages[key]+'">「'+key+'」のページを見る</a>';return;}}result.textContent="該当するページが見つかりません。";}
+function searchSite(event){event.preventDefault();const keyword=document.getElementById("searchInput").value.trim().toLowerCase();const result=document.getElementById("searchResult");const pages={"さき":"キャラクター.html","咲希":"キャラクター.html","ひな":"キャラクター.html#hina","妃梨":"キャラクター.html#hina","sodatter":"Sodatter.html","そだったー":"Sodatter.html","ニュース":"#search","news":"#search","事件":"Hanasoda!ニュース.html","あの日":"Hanasoda!ニュース.html","5月8日":"Hanasoda!ニュース.html","トップページ":"index.html","花咲く場所で希望を育てて":"index.html","はなそだ":"index.html","くろすけとももた":"くろすけとももた.html","アニメ":"くろすけとももた.html","花屋":"フローライツキ.html","フローライツキ":"フローライツキ.html","flora itsuki":"フローライツキ.html","アルバム":"アルバム.html","日花市":"map.html","地図":"map.html","マップ":"map.html"};if(!keyword){result.textContent="";return;}for(const key in pages){if(keyword===key.toLowerCase()){result.innerHTML='<a href="'+pages[key]+'">「'+key+'」のページを見る</a>';return;}}result.textContent="該当するページが見つかりません。";}
 
 /* =========================
    IF世界のランダムな異常
@@ -1803,5 +1803,17 @@ setInterval(function(){
 
 </script>
 
+<script>
+document.addEventListener("click", function(e){
+  var a = e.target.closest('a[href="map.html"]');
+  if(!a) return;
+  e.preventDefault();
+  document.body.style.transition = "opacity .5s ease, filter .5s ease, transform .5s ease";
+  document.body.style.opacity = "0";
+  document.body.style.filter = "blur(3px)";
+  document.body.style.transform = "scale(1.04)";
+  setTimeout(function(){ location.href = "map.html"; }, 550);
+});
+</script>
 </body>
 </html>

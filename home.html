@@ -1959,7 +1959,9 @@ function searchSite(event){
 
         { words:["アルバム"], text:"アルバム", url:"アルバム.html" },
 
-        { words:["施設","児童養護施設","白鳴学園","白鳴"], text:"児童養護施設 白鳴学園 — ホームページ", url:"siranari.html" }
+        { words:["施設","児童養護施設","白鳴学園","白鳴"], text:"児童養護施設 白鳴学園 — ホームページ", url:"siranari.html" },
+
+        { words:["日花市","地図","マップ"], text:"はなそだマップ", url:"map.html" }
 
     ];
 
@@ -1986,5 +1988,17 @@ function searchSite(event){
 
 
 
+<script>
+document.addEventListener("click", function(e){
+  var a = e.target.closest('a[href="map.html"]');
+  if(!a) return;
+  e.preventDefault();
+  document.body.style.transition = "opacity .5s ease, filter .5s ease, transform .5s ease";
+  document.body.style.opacity = "0";
+  document.body.style.filter = "blur(3px)";
+  document.body.style.transform = "scale(1.04)";
+  setTimeout(function(){ location.href = "map.html"; }, 550);
+});
+</script>
 </body>
 </html>
