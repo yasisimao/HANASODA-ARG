@@ -183,5 +183,41 @@ a { color: inherit; }
 })();
 </script>
 
+
+<div id="authorMessage" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.82); z-index:9999; align-items:center; justify-content:center; cursor:pointer;">
+  <div style="max-width:560px; margin:20px; color:#eee; font-family:monospace; font-size:16px; line-height:2.1; white-space:pre-wrap;" id="authorMessageText"></div>
+</div>
+<script>
+(function(){
+    var msg = "……ねえ、気づいた？\n\nこの『流出した個人記録』、机の上に置いてあったよね。\n\nよかったら、実物を手に取ってみて。\n\n『あの頃の番号』も、きっとそこに書いてあるから。";
+    var overlay = document.getElementById("authorMessage");
+    var textEl = document.getElementById("authorMessageText");
+    var shown = false;
+    function typeWriter(){
+        overlay.style.display = "flex";
+        var i = 0;
+        (function tick(){
+            if (i <= msg.length) {
+                textEl.textContent = msg.slice(0, i);
+                i++;
+                setTimeout(tick, 45);
+            }
+        })();
+    }
+    overlay.addEventListener("click", function(){
+        overlay.style.display = "none";
+    });
+    function onScroll(){
+        if (shown) return;
+        if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 40) {
+            shown = true;
+            typeWriter();
+        }
+    }
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+})();
+</script>
+
 </body>
 </html>
