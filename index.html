@@ -1522,6 +1522,7 @@ let isLongPressing = false;
 
 
 let pressNoiseTimer = null;
+let pressNoiseDelayTimer = null;
 
 function startPressNoise(){
     let amp = 1;
@@ -1554,7 +1555,15 @@ function startSakiLongPress(){
 
     isLongPressing = true;
 
-    startPressNoise();
+    /* 揺れは2秒目から始まる */
+    pressNoiseDelayTimer =
+        setTimeout(function(){
+
+            if(isLongPressing){
+                startPressNoise();
+            }
+
+        },2000);
 
 
     longpressTimer =
@@ -1571,6 +1580,12 @@ function startSakiLongPress(){
 
 
 function cancelSakiLongPress(){
+
+    clearTimeout(
+        pressNoiseDelayTimer
+    );
+
+    pressNoiseDelayTimer = null;
 
     stopPressNoise();
 
