@@ -3,7 +3,7 @@
 <head>
 <script>
 (function(){
-    if(sessionStorage.getItem("HORNET_deleted") === "true"){
+    if(new URLSearchParams(location.search).get("restored") === "1"){
         sessionStorage.setItem("HORNET_deleted", "true");
     }
     if(sessionStorage.getItem("HORNET_deleted") !== "true"){
