@@ -1090,6 +1090,10 @@ html{
 
 </section>
 
+<div id="storyLinkArea" style="display:none; text-align:center; padding:6px 20px 36px;">
+  <a href="manga-clear.html" style="display:inline-block; padding:13px 34px; border:1px solid #5b7a5e; color:#47634b; text-decoration:none; letter-spacing:2px; font-size:15px; border-radius:999px;">続きのストーリーを読む</a>
+</div>
+
 
 
 <!-- =========================
@@ -2070,10 +2074,6 @@ document.addEventListener("click", function(e){
 <div id="authorThanks" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.85); z-index:9999; align-items:center; justify-content:center;">
   <div style="max-width:560px; margin:20px;">
     <div id="authorThanksText" style="color:#eee; font-family:monospace; font-size:16px; line-height:2.1; white-space:pre-wrap;"></div>
-    <div id="authorThanksBtns" style="display:none; margin-top:30px; text-align:center;">
-      <a href="manga-clear.html" id="storyBtn" style="display:inline-block; padding:12px 30px; border:1px solid #9db89d; color:#dff0df; text-decoration:none; letter-spacing:2px; font-size:15px;">続きのストーリーを読む</a>
-      <div style="margin-top:18px;"><a href="#" id="thanksClose" style="color:#888; font-size:12px; text-decoration:none;">閉じる</a></div>
-    </div>
   </div>
 </div>
 <script>
@@ -2081,26 +2081,22 @@ document.addEventListener("click", function(e){
   localStorage.removeItem("HORNET_deleted");
   if(sessionStorage.getItem("HORNET_deleted") !== "true") return;
   if(sessionStorage.getItem("HORNET_thanked") === "true") return;
+  var area = document.getElementById("storyLinkArea");
+  if (area) area.style.display = "block";
   var msg = "ありがとう。\n\n死亡フラグは、全部消えたよ。\n\nこれで咲希は、無事に帰ってこれる。\n\nよかったら、続きのストーリーも読んでいって。";
   var overlay = document.getElementById("authorThanks");
   var textEl = document.getElementById("authorThanksText");
-  var btns = document.getElementById("authorThanksBtns");
   overlay.style.display = "flex";
+  overlay.style.cursor = "pointer";
   var i = 0;
   (function tick(){
     if (i <= msg.length) {
       textEl.textContent = msg.slice(0, i);
       i++;
       setTimeout(tick, 45);
-    } else {
-      btns.style.display = "block";
     }
   })();
-  document.getElementById("storyBtn").addEventListener("click", function(){
-    sessionStorage.setItem("HORNET_thanked", "true");
-  });
-  document.getElementById("thanksClose").addEventListener("click", function(e){
-    e.preventDefault();
+  overlay.addEventListener("click", function(){
     sessionStorage.setItem("HORNET_thanked", "true");
     overlay.style.display = "none";
   });
