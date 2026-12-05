@@ -146,41 +146,9 @@ header{
     position:relative;
 }
 
-header::after{
-    content:"";
-    position:absolute;
 
-    width:70px;
-    height:1px;
 
-    background:#aaa;
 
-    right:22%;
-    bottom:-1px;
-
-    opacity:.4;
-
-    animation:headerBreak 5s infinite;
-}
-
-@keyframes headerBreak{
-
-    0%,88%,100%{
-        opacity:.1;
-        transform:translateX(0);
-    }
-
-    90%{
-        opacity:.8;
-        transform:translateX(15px);
-    }
-
-    93%{
-        opacity:0;
-        transform:translateX(-8px);
-    }
-
-}
 
 
 .logo{
@@ -318,42 +286,9 @@ nav a:hover{
     position:relative;
 }
 
-.story-box::after{
-    content:"";
 
-    position:absolute;
 
-    top:35%;
-    left:-1px;
 
-    width:100%;
-    height:2px;
-
-    background:rgba(80,80,80,.08);
-
-    opacity:0;
-
-    animation:scanline 8s infinite;
-}
-
-@keyframes scanline{
-
-    0%,84%,100%{
-        opacity:0;
-        transform:translateX(0);
-    }
-
-    86%{
-        opacity:1;
-        transform:translateX(12px);
-    }
-
-    88%{
-        opacity:.2;
-        transform:translateX(-18px);
-    }
-
-}
 
 
 .story-box p{
@@ -426,48 +361,9 @@ nav a:hover{
     position:relative;
 }
 
-.character-card::before{
 
-    content:"";
 
-    position:absolute;
 
-    width:100%;
-    height:1px;
-
-    left:0;
-    top:42%;
-
-    background:rgba(80,80,80,.12);
-
-    opacity:0;
-
-    animation:cardGlitch 6s infinite;
-}
-
-@keyframes cardGlitch{
-
-    0%,76%,100%{
-        opacity:0;
-        transform:translateX(0);
-    }
-
-    78%{
-        opacity:.8;
-        transform:translateX(15px);
-    }
-
-    80%{
-        opacity:.2;
-        transform:translateX(-20px);
-    }
-
-    82%{
-        opacity:.6;
-        transform:translateX(5px);
-    }
-
-}
 
 
 /* =========================
@@ -511,48 +407,9 @@ nav a:hover{
 }
 
 
-.saki-image-wrap::after{
 
-    content:"";
 
-    position:absolute;
 
-    inset:0;
-
-    background:transparent;
-
-    border-left:1px solid rgba(100,100,100,.15);
-
-    opacity:0;
-
-    pointer-events:none;
-
-    animation:imageGlitch 9s infinite;
-}
-
-@keyframes imageGlitch{
-
-    0%,70%,100%{
-        opacity:0;
-        transform:translate(0);
-    }
-
-    72%{
-        opacity:.8;
-        transform:translate(8px,-2px);
-    }
-
-    74%{
-        opacity:.2;
-        transform:translate(-12px,2px);
-    }
-
-    76%{
-        opacity:.6;
-        transform:translate(4px,0);
-    }
-
-}
 
 
 /* =========================
