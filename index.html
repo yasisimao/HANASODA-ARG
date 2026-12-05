@@ -74,6 +74,19 @@ body.if-glitch::before{
     animation-duration:.06s;
 }
 
+#glitchBlocks{
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    z-index:9997;
+    overflow:hidden;
+}
+
+#glitchBlocks .gblock{
+    position:absolute;
+    background:#000;
+}
+
 
 body.if-glitch{
     animation:screenGlitch .3s steps(3);
@@ -1824,6 +1837,8 @@ function searchSite(event){event.preventDefault();const keyword=document.getElem
 
 function randomGlitch(){
 
+    spawnGlitchBlocks();
+
     document.body.classList.add("if-glitch");
 
     setTimeout(function(){
@@ -1845,6 +1860,59 @@ setInterval(function(){
 
 },4500);
 
+
+
+/* 黒いブロックが一瞬出るバグ */
+
+function spawnGlitchBlocks(){
+
+    var layer = document.getElementById("glitchBlocks");
+
+    if(!layer){
+        return;
+    }
+
+    var count = 3 + Math.floor(Math.random()*5);
+
+    for(var i=0;i<count;i++){
+
+        var b = document.createElement("div");
+        b.className = "gblock";
+        b.style.left = (Math.random()*96) + "vw";
+        b.style.top = (Math.random()*96) + "vh";
+        b.style.width = (15 + Math.random()*200) + "px";
+        b.style.height = (5 + Math.random()*55) + "px";
+
+        var r = Math.random();
+        b.style.background = r < 0.72 ? "#000" : (r < 0.88 ? "#222" : "#ddd");
+        b.style.opacity = (0.55 + Math.random()*0.4).toFixed(2);
+
+        layer.appendChild(b);
+
+        (function(el){
+            setTimeout(function(){ el.remove(); }, 80 + Math.random()*150);
+        })(b);
+
+    }
+
+}
+
+(function scheduleGlitchBlocks(){
+
+    setTimeout(function(){
+
+        spawnGlitchBlocks();
+
+        if(Math.random() < 0.4){
+            setTimeout(spawnGlitchBlocks, 130);
+        }
+
+        scheduleGlitchBlocks();
+
+    }, 900 + Math.random()*3200);
+
+})();
+
 </script>
 
 <script>
@@ -1860,6 +1928,7 @@ document.addEventListener("click", function(e){
 });
 </script>
 
+<div id="glitchBlocks"></div>
 <div id="authorMessage" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.82); z-index:9999; align-items:center; justify-content:center; cursor:pointer;">
   <div style="max-width:560px; margin:20px; color:#eee; font-family:monospace; font-size:16px; line-height:2.1; white-space:pre-wrap;" id="authorMessageText"></div>
 </div>
