@@ -990,6 +990,12 @@ footer{
 }
 
 </style>
+<script>
+/* アカウント削除済みのセッションでは、通常トップへ戻す */
+if (sessionStorage.getItem("HORNET_deleted") === "true") {
+    location.replace("home.html");
+}
+</script>
 </head>
 
 

@@ -1330,6 +1330,17 @@ html{
 
     © 花咲く場所で希望を育てて
 
+<div style="text-align:center; padding:14px; font-size:11px;">
+  <a href="#" id="resetRunLink" style="color:#8a9a8a;">最初から体験する（IF世界へ戻る）</a>
+</div>
+<script>
+document.getElementById("resetRunLink").addEventListener("click", function(e){
+    e.preventDefault();
+    sessionStorage.removeItem("HORNET_deleted");
+    localStorage.removeItem("HORNET_deleted");
+    location.href = "index.html";
+});
+</script>
 </footer>
 
 
