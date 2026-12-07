@@ -150,6 +150,31 @@ button:hover {
   line-height: 1.8;
 }
 
+.author-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(5, 5, 8, .94);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 50;
+  cursor: pointer;
+  padding: 24px;
+}
+
+.author-overlay.show {
+  display: flex;
+}
+
+.author-overlay .author-msg {
+  color: #eee;
+  font-size: 18px;
+  line-height: 2.2;
+  letter-spacing: 1px;
+  white-space: pre-wrap;
+  max-width: 560px;
+}
+
 footer {
   margin-top: 80px;
   border-top: 1px solid #222;
@@ -253,6 +278,40 @@ function sendRequest() {
   `;
 
 }
+
+</script>
+
+<div class="author-overlay" id="authorOverlay">
+  <div class="author-msg" id="authorMsg"></div>
+</div>
+
+<script>
+
+var authorText = "……ここ、咲希が使ってた場所。\nアカウントはまだ残ってるみたい。\nLOGINから入ってみて。";
+var authorOverlay = document.getElementById("authorOverlay");
+var authorMsg = document.getElementById("authorMsg");
+var authorTimer = null;
+
+function showAuthorMessage() {
+  authorOverlay.classList.add("show");
+  var i = 0;
+  authorTimer = setInterval(function() {
+    i++;
+    authorMsg.textContent = authorText.slice(0, i);
+    if (i >= authorText.length) {
+      clearInterval(authorTimer);
+    }
+  }, 45);
+}
+
+setTimeout(showAuthorMessage, 1000);
+
+authorOverlay.addEventListener("click", function() {
+  authorOverlay.classList.remove("show");
+  if (authorTimer) {
+    clearInterval(authorTimer);
+  }
+});
 
 </script>
 
