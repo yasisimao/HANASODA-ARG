@@ -304,7 +304,23 @@ function showAuthorMessage() {
   }, 45);
 }
 
-setTimeout(showAuthorMessage, 1000);
+var authorShown = false;
+
+function checkScrollBottom() {
+  if (authorShown) {
+    return;
+  }
+  var nearBottom = window.innerHeight + window.scrollY >= document.body.scrollHeight - 40;
+  if (nearBottom) {
+    authorShown = true;
+    showAuthorMessage();
+  }
+}
+
+window.addEventListener("scroll", checkScrollBottom);
+window.addEventListener("load", function() {
+  setTimeout(checkScrollBottom, 1500);
+});
 
 authorOverlay.addEventListener("click", function() {
   authorOverlay.classList.remove("show");
