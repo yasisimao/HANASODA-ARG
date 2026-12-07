@@ -87,6 +87,19 @@
   .hint { margin-top:14px; font-size:12px; color:#a08c5a; letter-spacing:.12em; text-align:center; }
   .back { margin-top:34px; font-size:13px; }
   .back a { color:#7a6335; }
+  .vows li.key { font-size:22px; font-weight:bold; color:#a03d55; }
+  .vows li.key .num { color:#a03d55; }
+  .author-overlay {
+    position:fixed; inset:0; background:rgba(8,8,14,.93);
+    display:none; align-items:center; justify-content:center;
+    z-index:50; cursor:pointer; padding:24px;
+  }
+  .author-overlay.show { display:flex; }
+  .author-overlay .msg {
+    color:#f2ead8; font-size:19px; line-height:2.3; letter-spacing:.06em;
+    white-space:pre-wrap; max-width:560px; text-align:left;
+    font-family:"Hiragino Mincho ProN","Yu Mincho","YuMincho",serif;
+  }
 </style>
 </head>
 <body>
@@ -115,7 +128,7 @@ const pages = [
     <li><span class="num">二</span>なみだを わらわないこと</li>
     <li><span class="num">三</span>よわい人を みすてないこと</li>
     <li><span class="num">四</span>つよいときほど、えらそうに しないこと</li>
-    <li><span class="num">五</span>ひとりぼっちの手を はなさないこと</li>
+    <li class="key"><span class="num">五</span>ひとりぼっちの手を はなさないこと</li>
     <li><span class="num">六</span>きれいなものを こわさないこと</li>
     <li><span class="num">七</span>たいせつなものを、まもりぬくこと</li>
   </ol>` },
@@ -140,6 +153,7 @@ function render() {
   prevBtn.disabled = cur === 0;
   nextBtn.disabled = cur === pages.length - 1;
   indicator.textContent = (cur === 0) ? "表紙" : (cur === pages.length - 1 ? "おわり" : "");
+  if (window.__ehonCheckEnd) window.__ehonCheckEnd(cur === pages.length - 1);
 }
 
 function turn(dir) {
@@ -180,6 +194,39 @@ pageEl.addEventListener("touchend", (e) => {
 }, { passive:true });
 
 render();
+</script>
+
+<div class="author-overlay" id="authorOverlay"><div class="msg" id="authorMsg"></div></div>
+<script>
+(function(){
+  var overlay = document.getElementById("authorOverlay");
+  var msgEl = document.getElementById("authorMsg");
+  var text = "妃梨なら、ひとりぼっちの手を離さない。\nあなたも、咲希に触れて。\n手を、離さないで。";
+  var shown = false;
+  var timer = null;
+  function typewrite(){
+    var i = 0;
+    msgEl.textContent = "";
+    timer = setInterval(function(){
+      i++;
+      msgEl.textContent = text.slice(0, i);
+      if (i >= text.length) clearInterval(timer);
+    }, 45);
+  }
+  window.__ehonCheckEnd = function(isLast){
+    if (isLast && !shown) {
+      shown = true;
+      setTimeout(function(){
+        overlay.classList.add("show");
+        typewrite();
+      }, 700);
+    }
+  };
+  overlay.addEventListener("click", function(){
+    overlay.classList.remove("show");
+    if (timer) clearInterval(timer);
+  });
+})();
 </script>
 
 </body>
