@@ -1270,7 +1270,7 @@ if (sessionStorage.getItem("HORNET_deleted") === "true") {
 
 <footer>
 
-    © 花蜥ｲく場所で蟶望を育てて
+    <span id="creatorSkip">© 花蜥ｲく場所で蟶望を育てて</span>
 
 </footer>
 
@@ -1967,6 +1967,33 @@ document.addEventListener("click", function(e){
             overlay.style.display = "none";
         });
     }, 1000);
+})();
+</script>
+
+<script>
+/* 製作者用：フッターの©を10秒長押しでクリア状態へ */
+(function(){
+  var el = document.getElementById("creatorSkip");
+  if (!el) return;
+  el.style.webkitUserSelect = "none";
+  el.style.userSelect = "none";
+  el.style.webkitTouchCallout = "none";
+  var timer = null;
+  function start(e){
+    cancel();
+    timer = setTimeout(function(){
+      sessionStorage.setItem("HORNET_deleted", "true");
+      location.href = "home.html";
+    }, 10000);
+  }
+  function cancel(){
+    if (timer) { clearTimeout(timer); timer = null; }
+  }
+  el.addEventListener("pointerdown", start);
+  el.addEventListener("pointerup", cancel);
+  el.addEventListener("pointerleave", cancel);
+  el.addEventListener("pointercancel", cancel);
+  el.addEventListener("contextmenu", function(e){ e.preventDefault(); });
 })();
 </script>
 </body>
