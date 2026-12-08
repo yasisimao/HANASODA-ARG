@@ -1051,6 +1051,17 @@ html{
     transition:background .25s ease, color .25s ease, box-shadow .25s ease, transform .25s ease;
 }
 
+#resetRunLink{
+    transition:background .25s ease, color .25s ease, box-shadow .25s ease, transform .25s ease;
+}
+
+#resetRunLink:hover{
+    background:#5b7a5e;
+    color:#fff;
+    box-shadow:0 8px 22px rgba(91,122,94,0.28);
+    transform:translateY(-1px);
+}
+
 #storyLinkArea a:hover{
     background:#5b7a5e;
     color:#fff;
@@ -1446,8 +1457,9 @@ html{
 
     © 花咲く場所で希望を育てて
 
-<div style="text-align:center; padding:14px; font-size:11px;">
-  <a href="#" id="resetRunLink" style="color:#8a9a8a;">最初から体験する（IF世界へ戻る）</a>
+<div style="text-align:center; padding:28px 16px 34px;">
+  <a href="#" id="resetRunLink" style="display:inline-block; padding:15px 42px; border:1.5px solid #5b7a5e; color:#47634b; background:#fff; border-radius:999px; text-decoration:none; font-size:16px; letter-spacing:2px; box-shadow:0 4px 14px rgba(91,122,94,0.18);">最初から体験する（IF世界へ戻る）</a>
+  <div style="margin-top:12px; font-size:12px; color:#999;">※次の来場者のために、はじめの状態に戻ります</div>
 </div>
 <script>
 document.getElementById("resetRunLink").addEventListener("click", function(e){
