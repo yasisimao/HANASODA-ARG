@@ -1486,6 +1486,10 @@ function changeCharacter(direction){
 
     const character =
         characters[currentCharacter];
+    if (character.image === "itsukineko.svg") {
+        sessionStorage.setItem("CAT_known", "true");
+    }
+
 
 
     const image =
@@ -2074,9 +2078,11 @@ document.addEventListener("click", function(e){
 });
 </script>
 
-<div id="authorThanks" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.85); z-index:9999; align-items:center; justify-content:center;">
-  <div style="max-width:560px; margin:20px;">
-    <div id="authorThanksText" style="color:#eee; font-family:monospace; font-size:16px; line-height:2.1; white-space:pre-wrap;"></div>
+<div id="authorThanks" style="display:none; position:fixed; left:0; right:0; bottom:0; z-index:9999; justify-content:center; padding:0 12px 22px; pointer-events:none;">
+  <div style="pointer-events:auto; position:relative; width:min(680px,94vw); background:rgba(8,8,14,0.93); border:1px solid rgba(255,255,255,0.4); border-radius:10px; padding:28px 24px 22px; cursor:pointer; box-shadow:0 8px 30px rgba(0,0,0,0.5);">
+    <div id="authorThanksName" style="position:absolute; top:-13px; left:18px; background:#0a0a12; border:1px solid rgba(255,255,255,0.4); border-radius:6px; padding:2px 14px; color:#eee; font-size:13px; letter-spacing:0.2em;">謎の猫</div>
+    <div id="authorThanksText" style="color:#eee; font-family:'Hiragino Mincho ProN','Yu Mincho','YuMincho',serif; font-size:16px; line-height:2.1; white-space:pre-wrap; min-height:100px;"></div>
+    <div style="text-align:right; color:rgba(255,255,255,0.55); font-size:11px; margin-top:6px;">▼</div>
   </div>
 </div>
 <script>
@@ -2086,22 +2092,48 @@ document.addEventListener("click", function(e){
   if(sessionStorage.getItem("HORNET_thanked") === "true") return;
   var area = document.getElementById("storyLinkArea");
   if (area) area.style.display = "block";
-  var msg = "ありがとう。\n\n死亡フラグは、全部消えたよ。\n\nこれで咲希は、無事に帰ってこれる。\n\n続きのストーリーは、ページの上のボタンから読めるよ。\n\n展示にもサイトにも、まだ見どころが残ってるから、よかったら見ていってね。\n\n終わったら、サイトの一番下にある『最初から体験する』を押して、次の人に代わってあげてね。";
+  var catMsg = "ありがとう。\n\n死亡フラグは、全部消えたよ。\n\nこれで咲希は、無事に帰ってこれる。\n\n……にゃー、にゃーにゃー、にゃー……";
+  var authorMsg = "あなたも戻ってこれたみたいだね。\n\n続きのストーリーは、ページの上のボタンから読めるよ。\n\n展示にもサイトにも、まだ見どころが残ってるから、よかったら見ていってね。\n\n終わったら、サイトの一番下にある『最初から体験する』を押して、次の人に代わってあげてね。";
   var overlay = document.getElementById("authorThanks");
   var textEl = document.getElementById("authorThanksText");
+  var nameEl = document.getElementById("authorThanksName");
+  nameEl.textContent = sessionStorage.getItem("CAT_known") === "true" ? "にゃお" : "謎の猫";
   overlay.style.display = "flex";
-  overlay.style.cursor = "pointer";
-  var i = 0;
-  (function tick(){
-    if (i <= msg.length) {
-      textEl.textContent = msg.slice(0, i);
+  var stage = 0;
+  var typing = false;
+  var typeTimer = null;
+  function typeText(text, done){
+    typing = true;
+    var i = 0;
+    textEl.textContent = "";
+    clearInterval(typeTimer);
+    typeTimer = setInterval(function(){
       i++;
-      setTimeout(tick, 45);
-    }
-  })();
+      textEl.textContent = text.slice(0, i);
+      if (i >= text.length) {
+        clearInterval(typeTimer);
+        typing = false;
+        if (done) done();
+      }
+    }, 45);
+  }
+  function currentText(){ return stage === 0 ? catMsg : authorMsg; }
+  typeText(catMsg);
   overlay.addEventListener("click", function(){
-    sessionStorage.setItem("HORNET_thanked", "true");
-    overlay.style.display = "none";
+    if (typing) {
+      clearInterval(typeTimer);
+      typing = false;
+      textEl.textContent = currentText();
+      return;
+    }
+    if (stage === 0) {
+      stage = 1;
+      nameEl.textContent = "やししま。";
+      typeText(authorMsg);
+    } else {
+      sessionStorage.setItem("HORNET_thanked", "true");
+      overlay.style.display = "none";
+    }
   });
 })();
 </script>

@@ -211,7 +211,7 @@ pageEl.addEventListener("touchend", (e) => {
 render();
 </script>
 
-<div class="author-overlay" id="authorOverlay"><div class="box"><div class="name-tag">謎の猫</div><div class="msg" id="authorMsg"></div><div class="next-mark">▼</div></div></div>
+<div class="author-overlay" id="authorOverlay"><div class="box"><div class="name-tag" id="authorNameTag">謎の猫</div><div class="msg" id="authorMsg"></div><div class="next-mark">▼</div></div></div>
 <script>
 (function(){
   var overlay = document.getElementById("authorOverlay");
@@ -232,6 +232,7 @@ render();
     if (isLast && !shown) {
       shown = true;
       setTimeout(function(){
+        document.getElementById("authorNameTag").textContent = sessionStorage.getItem("CAT_known") === "true" ? "にゃお" : "謎の猫";
         overlay.classList.add("show");
         typewrite();
       }, 3000);

@@ -315,7 +315,7 @@ function sendRequest() {
 
 <div class="author-overlay" id="authorOverlay">
   <div class="author-box">
-    <div class="author-name">謎の猫</div>
+    <div class="author-name" id="authorNameTag">謎の猫</div>
     <div class="author-msg" id="authorMsg"></div>
     <div class="author-next">▼</div>
   </div>
@@ -329,6 +329,7 @@ var authorMsg = document.getElementById("authorMsg");
 var authorTimer = null;
 
 function showAuthorMessage() {
+  document.getElementById("authorNameTag").textContent = sessionStorage.getItem("CAT_known") === "true" ? "にゃお" : "謎の猫";
   authorOverlay.classList.add("show");
   var i = 0;
   authorTimer = setInterval(function() {
