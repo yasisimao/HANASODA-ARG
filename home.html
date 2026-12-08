@@ -1014,6 +1014,77 @@ html{
     scroll-margin-top:80px;
 }
 
+
+/* =========================
+   POLISH (2026-12-08)
+========================= */
+
+::selection{
+    background:#f3d9dc;
+}
+
+.hero{
+    background:
+        radial-gradient(ellipse 90% 65% at 50% 0%, rgba(255,255,255,0.95), rgba(255,255,255,0) 60%),
+        radial-gradient(ellipse 70% 55% at 50% 110%, rgba(214,226,205,0.35), rgba(214,226,205,0) 65%);
+}
+
+@keyframes hanasodaFadeUp{
+    from{ opacity:0; transform:translateY(14px); }
+    to{ opacity:1; transform:translateY(0); }
+}
+
+.hero h1{
+    animation:hanasodaFadeUp 1s ease both;
+}
+
+.hero p{
+    animation:hanasodaFadeUp 1s ease .15s both;
+}
+
+#storyLinkArea{
+    animation:hanasodaFadeUp 1s ease .3s both;
+}
+
+#storyLinkArea a{
+    box-shadow:0 4px 14px rgba(91,122,94,0.18);
+    transition:background .25s ease, color .25s ease, box-shadow .25s ease, transform .25s ease;
+}
+
+#storyLinkArea a:hover{
+    background:#5b7a5e;
+    color:#fff;
+    box-shadow:0 8px 22px rgba(91,122,94,0.28);
+    transform:translateY(-1px);
+}
+
+.story h2::after,
+.characters h2::after{
+    content:"";
+    display:block;
+    width:36px;
+    height:1px;
+    background:#a8b8a2;
+    margin:20px auto 0;
+}
+
+.news-main,
+.news-side{
+    box-shadow:0 3px 12px rgba(0,0,0,0.03);
+}
+
+.news-main a{
+    transition:background .2s, color .2s, padding-left .2s;
+}
+
+.news-main a:hover{
+    padding-left:26px;
+}
+
+.character-card img{
+    filter:drop-shadow(0 10px 18px rgba(0,0,0,0.10));
+}
+
 </style>
 </head>
 
