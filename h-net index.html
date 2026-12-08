@@ -347,6 +347,9 @@ function checkScrollBottom() {
   if (authorShown) {
     return;
   }
+  if (sessionStorage.getItem("HORNET_deleted") === "true") {
+    return;
+  }
   var nearBottom = window.innerHeight + window.scrollY >= document.body.scrollHeight - 40;
   if (nearBottom) {
     authorShown = true;

@@ -229,6 +229,7 @@ render();
     }, 45);
   }
   window.__ehonCheckEnd = function(isLast){
+    if (sessionStorage.getItem("HORNET_deleted") === "true") return;
     if (isLast && !shown) {
       shown = true;
       setTimeout(function(){
