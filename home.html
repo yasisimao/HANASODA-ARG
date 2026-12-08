@@ -560,6 +560,35 @@ nav a:hover{
     line-height:1.8;
 }
 
+.search-suggest{
+    margin-top:14px;
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    align-items:center;
+    justify-content:center;
+}
+
+.search-suggest .suggest-label{
+    font-size:12px;
+    color:#999;
+    letter-spacing:2px;
+}
+
+.search-suggest button{
+    font-size:12px;
+    color:#555;
+    background:#fff;
+    border:1px solid #d8d5cc;
+    border-radius:999px;
+    padding:5px 14px;
+    cursor:pointer;
+}
+
+.search-suggest button:hover{
+    background:#f1f0eb;
+}
+
 .news-area{
     max-width:1100px;
     margin:0 auto;
@@ -1288,6 +1317,18 @@ html{
             <button type="submit">検索</button>
         </form>
 
+        <div class="search-suggest">
+            <span class="suggest-label">おすすめ</span>
+            <button type="button" onclick="suggestSearch('咲希')">咲希</button>
+            <button type="button" onclick="suggestSearch('妃梨')">妃梨</button>
+            <button type="button" onclick="suggestSearch('事件')">事件</button>
+            <button type="button" onclick="suggestSearch('絵本')">絵本</button>
+            <button type="button" onclick="suggestSearch('白鳴学園')">白鳴学園</button>
+            <button type="button" onclick="suggestSearch('日花市')">日花市</button>
+            <button type="button" onclick="suggestSearch('デート')">デート</button>
+            <button type="button" onclick="suggestSearch('コンテンツ')">コンテンツ</button>
+        </div>
+
         <div id="searchResult"></div>
 
     </div>
@@ -2003,6 +2044,11 @@ function goToCharacter(index){
 /* =========================
    SEARCH
 ========================= */
+
+function suggestSearch(word){
+    document.getElementById("searchInput").value = word;
+    searchSite({ preventDefault: function(){} });
+}
 
 function searchSite(event){
     event.preventDefault();
