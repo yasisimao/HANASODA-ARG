@@ -90,15 +90,30 @@
   .vows li.key { font-size:22px; font-weight:bold; color:#a03d55; }
   .vows li.key .num { color:#a03d55; }
   .author-overlay {
-    position:fixed; inset:0; background:rgba(8,8,14,.93);
-    display:none; align-items:center; justify-content:center;
-    z-index:50; cursor:pointer; padding:24px;
+    position:fixed; left:0; right:0; bottom:0;
+    display:none; justify-content:center;
+    z-index:50; padding:0 12px 22px; pointer-events:none;
   }
   .author-overlay.show { display:flex; }
-  .author-overlay .msg {
-    color:#f2ead8; font-size:19px; line-height:2.3; letter-spacing:.06em;
-    white-space:pre-wrap; max-width:560px; text-align:left;
+  .author-overlay .box {
+    pointer-events:auto; position:relative; width:min(680px,94vw);
+    background:rgba(8,8,14,0.93); border:1px solid rgba(255,255,255,0.4);
+    border-radius:10px; padding:28px 24px 22px; cursor:pointer;
+    box-shadow:0 8px 30px rgba(0,0,0,0.5);
+  }
+  .author-overlay .name-tag {
+    position:absolute; top:-13px; left:18px; background:#0a0a12;
+    border:1px solid rgba(255,255,255,0.4); border-radius:6px;
+    padding:2px 14px; color:#eee; font-size:13px; letter-spacing:.2em;
     font-family:"Hiragino Mincho ProN","Yu Mincho","YuMincho",serif;
+  }
+  .author-overlay .msg {
+    color:#eee; font-size:16px; line-height:2.1; letter-spacing:.04em;
+    white-space:pre-wrap; min-height:100px; text-align:left;
+    font-family:"Hiragino Mincho ProN","Yu Mincho","YuMincho",serif;
+  }
+  .author-overlay .next-mark {
+    text-align:right; color:rgba(255,255,255,0.55); font-size:11px; margin-top:6px;
   }
 </style>
 </head>
@@ -196,7 +211,7 @@ pageEl.addEventListener("touchend", (e) => {
 render();
 </script>
 
-<div class="author-overlay" id="authorOverlay"><div class="msg" id="authorMsg"></div></div>
+<div class="author-overlay" id="authorOverlay"><div class="box"><div class="name-tag">謎の猫</div><div class="msg" id="authorMsg"></div><div class="next-mark">▼</div></div></div>
 <script>
 (function(){
   var overlay = document.getElementById("authorOverlay");

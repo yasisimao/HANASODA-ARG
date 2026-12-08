@@ -152,27 +152,59 @@ button:hover {
 
 .author-overlay {
   position: fixed;
-  inset: 0;
-  background: rgba(5, 5, 8, .94);
+  left: 0;
+  right: 0;
+  bottom: 0;
   display: none;
-  align-items: center;
   justify-content: center;
   z-index: 50;
-  cursor: pointer;
-  padding: 24px;
+  padding: 0 12px 22px;
+  pointer-events: none;
 }
 
 .author-overlay.show {
   display: flex;
 }
 
+.author-overlay .author-box {
+  pointer-events: auto;
+  position: relative;
+  width: min(680px, 94vw);
+  background: rgba(8, 8, 14, 0.93);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 10px;
+  padding: 28px 24px 22px;
+  cursor: pointer;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
+}
+
+.author-overlay .author-name {
+  position: absolute;
+  top: -13px;
+  left: 18px;
+  background: #0a0a12;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 6px;
+  padding: 2px 14px;
+  color: #eee;
+  font-size: 13px;
+  letter-spacing: 0.2em;
+}
+
 .author-overlay .author-msg {
   color: #eee;
-  font-size: 18px;
-  line-height: 2.2;
+  font-size: 16px;
+  line-height: 2.1;
   letter-spacing: 1px;
   white-space: pre-wrap;
-  max-width: 560px;
+  min-height: 100px;
+}
+
+.author-overlay .author-next {
+  text-align: right;
+  color: rgba(255, 255, 255, 0.55);
+  font-size: 11px;
+  margin-top: 6px;
 }
 
 footer {
@@ -282,7 +314,11 @@ function sendRequest() {
 </script>
 
 <div class="author-overlay" id="authorOverlay">
-  <div class="author-msg" id="authorMsg"></div>
+  <div class="author-box">
+    <div class="author-name">謎の猫</div>
+    <div class="author-msg" id="authorMsg"></div>
+    <div class="author-next">▼</div>
+  </div>
 </div>
 
 <script>
