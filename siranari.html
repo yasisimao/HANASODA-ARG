@@ -934,5 +934,11 @@ img {
 </footer>
 
 
+<script>
+/* 「施設」を検索してこのページを見たら、プロフィールの文字化けが剥がれる */
+if (sessionStorage.getItem("SEARCHED_3") === "true") {
+  sessionStorage.setItem("PEEL_3", "true");
+}
+</script>
 </body>
 </html>

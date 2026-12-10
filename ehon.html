@@ -229,6 +229,10 @@ render();
     }, 45);
   }
   window.__ehonCheckEnd = function(isLast){
+    /* 「絵本」を検索して最後まで読んだら、プロフィールの文字化けが剥がれる */
+    if (isLast && sessionStorage.getItem("SEARCHED_4") === "true") {
+      sessionStorage.setItem("PEEL_4", "true");
+    }
     if (sessionStorage.getItem("HORNET_deleted") === "true") return;
     if (isLast && !shown) {
       shown = true;

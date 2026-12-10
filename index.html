@@ -1200,7 +1200,7 @@ if (sessionStorage.getItem("HORNET_deleted") === "true") {
                         id="characterDescription"
                         class="character-description">
 
-                        クールで<span class="garbled">蜀ｷ髱</span>。どこか<span class="garbled">霑大ｯ繧翫′縺溘＞遨ｺ豌励ｒ郤上＞</span>、<span class="garbled">蠢隕∽ｻ･荳翫↓莉紋ｺｺ縺ｨ</span>関わろうとはしない。「あの事件」をきっかけに、<span class="garbled">譁ｽ險ｭ縺ｧ證ｮ繧峨＠縺ｦ縺縺滄℃蜴ｻ繧呈戟縺､縲螯譴ｨ縺ｮ縺薙→縺悟･ｽ縺阪</span>
+                        クールで<span class="garbled">蜀ｷ髱</span>。どこか<span class="garbled">霑大ｯ繧翫′縺溘＞遨ｺ豌励ｒ郤上＞</span>、<span class="garbled">蠢隕∽ｻ･荳翫↓莉紋ｺｺ縺ｨ</span>関わろうとはしない。<span class="garbled">縲後≠縺ｮ莠倶ｻｶ縲阪ｒ縺阪▲縺九￠縺ｫ縲</span><span class="garbled">譁ｽ險ｭ縺ｧ證ｮ繧峨＠縺ｦ縺縺滄℃蜴ｻ繧呈戟縺､縲螯譴ｨ縺ｮ縺薙→縺悟･ｽ縺阪</span>
 
                     </p>
 
@@ -1334,7 +1334,7 @@ const characters = [
             {t:"、"},
             {s:1, real:"必要以上に他人と", gar:"蠢隕∽ｻ･荳翫↓莉紋ｺｺ縺ｨ"},
             {t:"関わろうとはしない。"},
-            {t:"「あの事件」をきっかけに、"},
+            {s:1, real:"「あの事件」をきっかけに、", gar:"縲後≠縺ｮ莠倶ｻｶ縲阪ｒ縺阪▲縺九￠縺ｫ縲"},
             {s:2,
              real:"施設で暮らしていた過去を持つ。",
              gar:"譁ｽ險ｭ縺ｧ證ｮ繧峨＠縺ｦ縺縺滄℃蜴ｻ繧呈戟縺､縲"},
@@ -1989,11 +1989,15 @@ function searchSite(event){
     for(const key in pages){
         if(keyword === key.toLowerCase()){
             const stage = stageKeys[key];
-            if(stage && !peelDone(stage)){
-                sessionStorage.setItem("PEEL_" + stage, "true");
+            if(stage === 1 && !peelDone(1)){
+                /* 「咲希」の検索でその場で剥がれる */
+                sessionStorage.setItem("PEEL_1", "true");
                 if(!hornetMode){
                     renderCharacterText();
                 }
+            }else if(stage){
+                /* それ以外は、検索したあと行き先のページを見たら剥がれる */
+                sessionStorage.setItem("SEARCHED_" + stage, "true");
             }
             result.innerHTML = '<a href="' + pages[key] + '">「' + key + '」のページを見る</a>';
             return;

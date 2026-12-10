@@ -74,5 +74,11 @@ function checkTime() {
 checkTime();
 </script>
 
+<script>
+/* 「あの事件」を検索して記事を最後まで見たら、プロフィールの文字化けが剥がれる */
+if (sessionStorage.getItem("SEARCHED_2") === "true") {
+  sessionStorage.setItem("PEEL_2", "true");
+}
+</script>
 </body>
 </html>
