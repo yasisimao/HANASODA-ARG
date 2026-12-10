@@ -16,7 +16,7 @@
     .hidden { display: none; }
     .message { text-align:center; padding:50px; font-size:20px; color:#c97b84; }
   </style>
-<style>a{pointer-events:none}.related-link,#notAllowed a{pointer-events:auto}</style>
+<style>a{pointer-events:none}.related-link{pointer-events:auto}</style>
 </head>
 <body>
 
@@ -24,7 +24,7 @@
   <h1>Hanasoda!ニュース</h1>
 </header>
 
-<div id="content" class="hidden">
+<div id="content">
   <main>
     <article>
   <h2>【続報】母は父に刺され死亡か　父にも刺し傷、5歳長女が現場に</h2>
@@ -53,34 +53,7 @@
   </main>
 </div>
 
-<div id="notAllowed" class="message hidden">
-  このページは21:44:13〜翌朝5:59までしか閲覧できません。
-  <p><a href="検索エンジン.html">検索ページに戻る</a></p>
-</div>
 
-<script>
-function checkTime() {
-  const now = new Date();
-  const hours = now.getHours();
-  const minutes = now.getMinutes();
-  const seconds = now.getSeconds();
-
-  const start = 21*3600 + 44*60 + 13; // 21:44:13
-  const end = 5*3600 + 59*60 + 59;    // 5:59:59
-  const current = hours*3600 + minutes*60 + seconds;
-
-  let content = document.getElementById("content");
-  let notAllowed = document.getElementById("notAllowed");
-
-  if(current >= start || current <= end) {
-    content.classList.remove("hidden");
-  } else {
-    notAllowed.classList.remove("hidden");
-  }
-}
-
-checkTime();
-</script>
 
 </body>
 </html>
