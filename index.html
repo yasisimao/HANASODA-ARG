@@ -1182,12 +1182,12 @@ if (sessionStorage.getItem("HORNET_deleted") === "true") {
 
 
                     <p id="characterJob">
-                        大學1年 
+                        大学2年<span class="garbled">蜥</span>
                     </p>
 
 
                     <p id="characterBirthday">
-                        誕生日：5月4 
+                        誕生日：5月4<span class="garbled">蟶</span>
                     </p>
 
 
@@ -1200,17 +1200,14 @@ if (sessionStorage.getItem("HORNET_deleted") === "true") {
                         id="characterDescription"
                         class="character-description">
 
-                        クールで冷靜。
-                        どこか近寄りがたい空氣を纏い、
-                        必要以上に他人と關わろうとはしな 。
+                        <span class="garbled">蜥ｲ蟶闌㍽蜥ｲ蟶。闌㍽蜥ｲ蟶闌㍽蜥ｲ蟶、闌㍽蜥ｲ蟶闌㍽蜥ｲ蟶。蜥ｲ蟶闌㍽蜥ｲ蟶、闌㍽蜥ｲ蟶闌㍽蜥ｲ蟶。蜥ｲ蟶闌㍽蜥ｲ。</span>
 
                     </p>
 
 
                     <p id="characterLikes">
 
-                        好きなもの：甘いもの、貓、
-                        <span class="garbled">蜥ｲ蟶</span>
+                        好きなもの：<span class="garbled">蜥ｲ蟶、闌</span>、<span class="garbled">蜥ｲ蟶</span>
 
                     </p>
 
@@ -1286,96 +1283,141 @@ if (sessionStorage.getItem("HORNET_deleted") === "true") {
    キャラクターデータ
 ========================= */
 
+/* 文字化けが剥がれる段階（検索で進む） */
+let animatedStages = new Set();
+let charactersVisible = false;
+
+function peelDone(stage){
+    return sessionStorage.getItem("PEEL_" + stage) === "true";
+}
+
+function segHTML(seg){
+    if(seg.t !== undefined) return seg.t;
+    const peeled = peelDone(seg.s) && animatedStages.has(seg.s);
+    const text = peeled ? seg.real : seg.gar;
+    const cls = peeled ? "peel-seg" : "peel-seg garbled";
+    return '<span class="' + cls + '" data-stage="' + seg.s +
+           '" data-real="' + seg.real + '" data-garbled="' + seg.gar + '">' +
+           text + '</span>';
+}
+
+function segsHTML(segs){
+    return segs.map(segHTML).join("");
+}
+
+function segsPlainText(segs){
+    return segs.map(function(seg){
+        return seg.t !== undefined ? seg.t : seg.real;
+    }).join("");
+}
+
 const characters = [
 
     {
         image:"saki.svg",
-
-        nameHTML:"<span class='garbled'>闌?㍽蜥ｲ蟶</span>",
-
         en:"SAKI KAYANO",
+        pink:false,
 
-        job:"大學1年 ",
+        name:[{s:1, real:"茅野 咲希", gar:"闌?㍽蜥ｲ蟶"}],
 
-        birthday:"誕生日：5月4 ",
+        job:[{t:"大学2年"}, {s:3, real:"生", gar:"蜥"}],
+
+        birthday:[{t:"誕生日：5月4"}, {s:2, real:"日", gar:"蟶"}],
 
         height:"身長：158㎝",
 
-        descriptionHTML:
-        "クールで冷靜。どこか近寄りがたい空氣を纏い、必要以上に他人と關わろうとはしな 。",
+        description:[
+            {s:1,
+             real:"クールで冷静。どこか近寄りがたい空気を纏い、必要以上に他人と関わろうとはしない。「あの事件」をきっかけに、",
+             gar:"蜥ｲ蟶闌㍽蜥ｲ蟶。闌㍽蜥ｲ蟶闌㍽蜥ｲ蟶、闌㍽蜥ｲ蟶闌㍽蜥ｲ蟶。蜥ｲ蟶闌㍽蜥ｲ蟶、"},
+            {s:2,
+             real:"施設で暮らしていた過去を持つ。",
+             gar:"闌㍽蜥ｲ蟶闌㍽蜥ｲ蟶。"},
+            {s:4,
+             real:"妃梨のことが好き。",
+             gar:"蜥ｲ蟶闌㍽蜥ｲ。"}
+        ],
 
-        likesHTML:
-        "好きなもの：甘いもの、貓、<span class='garbled'>蜥ｲ蟶</span>",
-
-        pink:false
+        likes:[
+            {t:"好きなもの："},
+            {s:1, real:"甘いもの、猫", gar:"蜥ｲ蟶、闌"},
+            {t:"、"},
+            {s:4, real:"妃梨", gar:"蜥ｲ蟶"}
+        ]
     },
 
 
     {
         image:"hina.svg",
+        en:"HINA KURISUGAWA",
+        pink:true,
 
-        nameHTML:"栗栖川 妃梨",
+        name:[{t:"栗栖川 妃梨"}],
 
-        en:"HINA KURISAWA",
+        job:[{t:"大学2年生"}],
 
-        job:"大學1年生",
-
-        birthday:"誕生日：7月24日",
+        birthday:[{t:"誕生日：7月24日"}],
 
         height:"身長：156㎝",
 
-        descriptionHTML:
-        "明るく人懐っこい性格。自然と人の輪の中心にいるタイプで、少しおっちょこちょいなところもあるが、芯は強い。父が大事にしていた絵本『風の王子と七つの誓い』を今でも大切にしており、七つの誓いを暗記している。なかでも「ひとりぼっちの手をはなさないこと」を、大事にしている。その絵本は、このサイトで読むことができる。",
+        description:[
+            {t:"明るく人懐っこく、芯の強い性格。実は裕福な栗栖川家のお嬢様だが、本人はいたって普通の感覚で過ごしている。"},
+            {s:4, real:"咲希", gar:"蜥ｲ"},
+            {t:"のことが好き。"},
+            {s:3,
+             real:"父が大事にしていた絵本『風の王子と七つの誓い』を今でも大切にしており、七つの誓いを暗記している。",
+             gar:"闌㍽蜥ｲ蟶闌㍽蜥ｲ蟶『蜥ｲ蟶闌㍽蜥ｲ蟶』闌㍽蜥ｲ蟶、蜥ｲ蟶闌㍽蜥ｲ蟶。"}
+        ],
 
-        likesHTML:
-        "好きなもの：<span class='garbled'>蜥ｲ蟶</span>、カフェ、ファッション",
-
-        pink:true
+        likes:[
+            {t:"好きなもの："},
+            {s:4, real:"咲希", gar:"蜥ｲ蟶"},
+            {t:"、カフェ、おしゃれ"}
+        ]
     },
 
 
     {
         image:"itsukineko.svg",
+        en:"NYAO",
+        pink:false,
 
-        nameHTML:"イツキネコ",
+        name:[{t:"にゃお"}],
 
-        en:"ITSUKINEKO",
+        job:[{t:"植物の精霊"}],
 
-        job:"植物の精霊",
-
-        birthday:"",
+        birthday:[{t:"数百歳"}],
 
         height:"",
 
-        descriptionHTML:
-        "命芽持ちの頭に直接語りかけるように話す。一般の人からは猫の鳴き声に聞こえる。向こう側に近づいた者にも、その声は届くという。",
+        description:[
+            {t:"咲希にツノの力を与えた張本人。普段は魂だけで移動しており、ツノ持ちにしか姿が見えない。猫の体を借りることで一般人にも姿が見えるようになるが、声は猫の鳴き声にしか聞こえない。向こう側に近づいた者にも、その声は届くという。「にゃお」は幼い咲希がつけた名前。"}
+        ],
 
-        likesHTML:"",
-
-        pink:false
+        likes:[]
     },
 
 
     {
         image:"maya.svg",
-
-        nameHTML:"桜井 麻耶",
-
         en:"MAYA SAKURAI",
+        pink:true,
 
-        job:"花屋の店長",
+        name:[{t:"桜井 麻耶"}],
 
-        birthday:"誕生日：9月15日",
+        job:[{t:"花屋の店長"}],
+
+        birthday:[{t:"誕生日：9月15日"}],
 
         height:"身長：168cm",
 
-        descriptionHTML:
-        "おっとり、ちょっと天然。人懐っこく感情豊かな大型犬系。",
+        description:[
+            {t:"おっとり、ちょっと天然。人懐っこく感情豊かな大型犬系。"}
+        ],
 
-        likesHTML:
-        "好きなもの：植物、猫、ブラウン",
-
-        pink:true
+        likes:[
+            {t:"好きなもの：植物、猫、ブラウン"}
+        ]
     }
 
 ];
@@ -1390,106 +1432,44 @@ let hornetMode = false;
    キャラクター切り替え
 ========================= */
 
-function changeCharacter(direction){
-
-    currentCharacter += direction;
-
-
-    if(currentCharacter >= characters.length){
-        currentCharacter = 0;
-    }
-
-
-    if(currentCharacter < 0){
-        currentCharacter = characters.length - 1;
-    }
-
-
-    hornetMode = false;
-
-
-    document
-        .getElementById("characterCard")
-        .classList
-        .remove("hornet-mode");
-
-
-    document
-        .querySelector(".character-info")
-        .classList
-        .remove("hornet-mode");
-
+function renderCharacterText(){
 
     const character =
         characters[currentCharacter];
-    if (character.image === "itsukineko.svg") {
-        sessionStorage.setItem("CAT_known", "true");
-    }
-
-
-
-    const image =
-        document.getElementById("characterImage");
-
-
-    image.style.opacity = "0";
-
-
-    setTimeout(function(){
-
-        image.src = character.image;
-
-        image.alt = character.nameHTML
-            .replace(/<[^>]*>/g,"");
-
-        image.style.opacity = "1";
-
-    },120);
-
-
 
     const name =
         document.getElementById("characterName");
 
     name.innerHTML =
-        character.nameHTML;
-
+        segsHTML(character.name);
 
     name.classList.toggle(
         "pink-character",
         character.pink
     );
 
-
-
     document
         .getElementById("characterEn")
         .textContent =
         character.en;
 
-
-
     document
         .getElementById("characterJob")
-        .textContent =
-        character.job;
-
-
+        .innerHTML =
+        segsHTML(character.job);
 
     const birthday =
         document.getElementById(
             "characterBirthday"
         );
 
-    birthday.textContent =
-        character.birthday;
+    birthday.innerHTML =
+        segsHTML(character.birthday);
 
     birthday.style.display =
-        character.birthday
+        character.birthday.length
         ? "block"
         : "none";
-
-
 
     const height =
         document.getElementById(
@@ -1504,16 +1484,12 @@ function changeCharacter(direction){
         ? "block"
         : "none";
 
-
-
     document
         .getElementById(
             "characterDescription"
         )
         .innerHTML =
-        character.descriptionHTML;
-
-
+        segsHTML(character.description);
 
     const likes =
         document.getElementById(
@@ -1521,14 +1497,12 @@ function changeCharacter(direction){
         );
 
     likes.innerHTML =
-        character.likesHTML;
+        segsHTML(character.likes);
 
     likes.style.display =
-        character.likesHTML
+        character.likes.length
         ? "block"
         : "none";
-
-
 
     for(
         let i = 0;
@@ -1540,7 +1514,6 @@ function changeCharacter(direction){
             document.getElementById(
                 "dot" + i
             );
-
 
         if(i === currentCharacter){
 
@@ -1562,7 +1535,164 @@ function changeCharacter(direction){
 
     }
 
+    maybeAnimatePeels();
+
 }
+
+
+/* 文字化けが剥がれる演出 */
+function animateStage(stage){
+
+    animatedStages.add(stage);
+
+    const glyphs = "蜥ｲ蟶闌㍽?ｱｲｳｴｵ";
+
+    document
+        .querySelectorAll(
+            '.peel-seg[data-stage="' + stage + '"]'
+        )
+        .forEach(function(el){
+
+            const real = el.dataset.real;
+            const steps = Math.max(10, real.length);
+            let step = 0;
+
+            const timer = setInterval(function(){
+
+                step++;
+
+                const reveal =
+                    Math.floor(real.length * step / steps);
+
+                let text = real.slice(0, reveal);
+
+                for(
+                    let i = reveal;
+                    i < real.length;
+                    i++
+                ){
+                    text += glyphs[
+                        Math.floor(
+                            Math.random() * glyphs.length
+                        )
+                    ];
+                }
+
+                el.textContent = text;
+
+                if(step >= steps){
+                    clearInterval(timer);
+                    el.textContent = real;
+                    el.classList.remove("garbled");
+                }
+
+            }, 45);
+
+        });
+
+}
+
+
+function maybeAnimatePeels(){
+
+    if(!charactersVisible) return;
+
+    for(let stage = 1; stage <= 4; stage++){
+
+        if(
+            peelDone(stage) &&
+            !animatedStages.has(stage) &&
+            document.querySelector(
+                '.peel-seg[data-stage="' + stage + '"]'
+            )
+        ){
+            animateStage(stage);
+        }
+
+    }
+
+}
+
+
+function changeCharacter(direction){
+
+    currentCharacter += direction;
+
+
+    if(currentCharacter >= characters.length){
+
+        currentCharacter = 0;
+
+    }
+
+
+    if(currentCharacter < 0){
+
+        currentCharacter = characters.length - 1;
+
+    }
+
+
+    hornetMode = false;
+
+
+    document
+        .getElementById("characterCard")
+        .classList
+        .remove("hornet-mode");
+
+
+    document
+        .querySelector(".character-info")
+        .classList
+        .remove("hornet-mode");
+
+
+    const character =
+        characters[currentCharacter];
+
+    if (character.image === "itsukineko.svg") {
+        sessionStorage.setItem("CAT_known", "true");
+    }
+
+
+    const image =
+        document.getElementById("characterImage");
+
+
+    image.style.opacity = "0";
+
+
+    setTimeout(function(){
+
+        image.src = character.image;
+
+        image.alt = segsPlainText(character.name);
+
+        image.style.opacity = "1";
+
+    },120);
+
+
+    renderCharacterText();
+
+}
+
+
+/* 初期表示と、剥がれる演出の見張り */
+renderCharacterText();
+
+new IntersectionObserver(function(entries){
+
+    charactersVisible = entries[0].isIntersecting;
+
+    if(charactersVisible){
+        maybeAnimatePeels();
+    }
+
+}, {threshold: 0.2}).observe(
+    document.getElementById("characters")
+);
 
 
 
@@ -1840,7 +1970,32 @@ characterImage.addEventListener(
 
 
 /* SEARCH */
-function searchSite(event){event.preventDefault();const keyword=document.getElementById("searchInput").value.trim().toLowerCase();const result=document.getElementById("searchResult");const pages={"さき":"#characters","咲希":"#characters","茅野咲希":"#characters","茅野":"#characters","ひな":"#characters","妃梨":"#characters","栗栖川妃梨":"#characters","栗栖川":"#characters","sodatter":"Sodatter.html","そだったー":"Sodatter.html","ニュース":"#search","news":"#search","事件":"Hanasoda!ニュース.html","あの日":"Hanasoda!ニュース.html","5月8日":"Hanasoda!ニュース.html","トップページ":"index.html","花咲く場所で希望を育てて":"index.html","はなそだ":"index.html","くろすけとももた":"くろすけとももた.html","アニメ":"くろすけとももた.html","花屋":"フローライツキ.html","フローライツキ":"フローライツキ.html","flora itsuki":"フローライツキ.html","日花市":"map.html","地図":"map.html","マップ":"map.html","絵本":"ehon.html","デート":"はなそだデート編.html","tiktok":"はなそだTikTok.html","路線図":"https://muse.ai/s/san-hua-tie-dao-lu-xian-tu-xey6xypxcgnxoxts/qEsYYAEKCsODscqAb_nGh9tIyVEmgVkdHY2aW_OkNPI","鉄道":"https://muse.ai/s/san-hua-tie-dao-lu-xian-tu-xey6xypxcgnxoxts/qEsYYAEKCsODscqAb_nGh9tIyVEmgVkdHY2aW_OkNPI","三華鉄道":"https://muse.ai/s/san-hua-tie-dao-lu-xian-tu-xey6xypxcgnxoxts/qEsYYAEKCsODscqAb_nGh9tIyVEmgVkdHY2aW_OkNPI","ティックトック":"はなそだTikTok.html","高校デート":"はなそだデート編.html","ノベルゲーム":"はなそだデート編.html","ゲーム":"はなそだデート編.html","風の王子":"ehon.html","七つの誓い":"ehon.html","施設":"siranari.html","白鳴学園":"siranari.html"};if(!keyword){result.textContent="";return;}for(const key in pages){if(keyword===key.toLowerCase()){result.innerHTML='<a href="'+pages[key]+'">「'+key+'」のページを見る</a>';return;}}result.textContent="該当するページが見つかりません。";}
+function searchSite(event){
+    event.preventDefault();
+    const keyword = document.getElementById("searchInput").value.trim().toLowerCase();
+    const result = document.getElementById("searchResult");
+    const pages = {"さき":"#characters","咲希":"#characters","茅野咲希":"#characters","茅野":"#characters","ひな":"#characters","妃梨":"#characters","栗栖川妃梨":"#characters","栗栖川":"#characters","sodatter":"Sodatter.html","そだったー":"Sodatter.html","ニュース":"#search","news":"#search","事件":"事件2.html","あの事件":"事件2.html","あの日":"事件2.html","5月8日":"事件2.html","トップページ":"index.html","花咲く場所で希望を育てて":"index.html","はなそだ":"index.html","くろすけとももた":"くろすけとももた.html","アニメ":"くろすけとももた.html","花屋":"フローライツキ.html","フローライツキ":"フローライツキ.html","flora itsuki":"フローライツキ.html","日花市":"map.html","地図":"map.html","マップ":"map.html","絵本":"ehon.html","デート":"はなそだデート編.html","tiktok":"はなそだTikTok.html","路線図":"https://muse.ai/s/san-hua-tie-dao-lu-xian-tu-xey6xypxcgnxoxts/qEsYYAEKCsODscqAb_nGh9tIyVEmgVkdHY2aW_OkNPI","鉄道":"https://muse.ai/s/san-hua-tie-dao-lu-xian-tu-xey6xypxcgnxoxts/qEsYYAEKCsODscqAb_nGh9tIyVEmgVkdHY2aW_OkNPI","三華鉄道":"https://muse.ai/s/san-hua-tie-dao-lu-xian-tu-xey6xypxcgnxoxts/qEsYYAEKCsODscqAb_nGh9tIyVEmgVkdHY2aW_OkNPI","ティックトック":"はなそだTikTok.html","高校デート":"はなそだデート編.html","ノベルゲーム":"はなそだデート編.html","ゲーム":"はなそだデート編.html","風の王子":"ehon.html","七つの誓い":"ehon.html","施設":"siranari.html","白鳴学園":"siranari.html"};
+    /* 検索で文字化けが剥がれる段階 */
+    const stageKeys = {"さき":1,"咲希":1,"茅野咲希":1,"茅野":1,"あの事件":2,"事件":2,"あの日":2,"5月8日":2,"施設":3,"白鳴学園":3,"絵本":4,"風の王子":4,"七つの誓い":4};
+    if(!keyword){
+        result.textContent = "";
+        return;
+    }
+    for(const key in pages){
+        if(keyword === key.toLowerCase()){
+            const stage = stageKeys[key];
+            if(stage && !peelDone(stage)){
+                sessionStorage.setItem("PEEL_" + stage, "true");
+                if(!hornetMode){
+                    renderCharacterText();
+                }
+            }
+            result.innerHTML = '<a href="' + pages[key] + '">「' + key + '」のページを見る</a>';
+            return;
+        }
+    }
+    result.textContent = "該当するページが見つかりません。";
+}
 
 /* =========================
    IF世界のランダムな異常
