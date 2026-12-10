@@ -1744,7 +1744,7 @@ function startSakiLongPress(){
 
     isLongPressing = true;
 
-    /* 揺れは2秒目から始まる */
+    /* 揺れは1秒目から始まる */
     pressNoiseDelayTimer =
         setTimeout(function(){
 
@@ -1752,7 +1752,7 @@ function startSakiLongPress(){
                 startPressNoise();
             }
 
-        },2000);
+        },1000);
 
 
     longpressTimer =
