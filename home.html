@@ -1468,6 +1468,7 @@ document.getElementById("resetRunLink").addEventListener("click", function(e){
     e.preventDefault();
     sessionStorage.removeItem("HORNET_deleted");
     sessionStorage.removeItem("HORNET_thanked");
+    sessionStorage.removeItem("CAT_known");
     localStorage.removeItem("HORNET_deleted");
     location.href = "index.html";
 });
@@ -1514,7 +1515,7 @@ const characters = [
         height:"身長：156㎝",
 
         description:
-        "明るく人懐っこく、芯の強い性格。実は裕福な栗栖川家のお嬢様だが、本人はいたって普通の感覚で過ごしている。咲希とは恋人同士。 絵本『風の王子と七つの誓い』の七つの誓いを暗記しているほどを今でも大切にしている。",
+        "明るく人懐っこく、芯の強い性格。実は裕福な栗栖川家のお嬢様だが、本人はいたって普通の感覚で過ごしている。咲希とは恋人同士。 父が大事にしていた絵本『風の王子と七つの誓い』を今でも大切にしており、七つの誓いを暗記している。なかでも「ひとりぼっちの手をはなさないこと」を、大事にしている。",
 
         likes:
         "好きなもの：咲希、カフェ、おしゃれ",
@@ -1828,7 +1829,7 @@ function startSakiLongPress(){
 
     isLongPressing = true;
 
-    /* 揺れは1秒目から始まる */
+    /* 揺れは2秒目から始まる */
     pressNoiseDelayTimer =
         setTimeout(function(){
 
@@ -1836,7 +1837,7 @@ function startSakiLongPress(){
                 startPressNoise();
             }
 
-        },1000);
+        },2000);
 
 
     /*
@@ -2147,7 +2148,7 @@ function searchSite(event){
 
         { words:["まや","麻耶","桜井","さくらい","店長"], text:"桜井 麻耶 — キャラクター", action:"character", index:3 },
 
-        { words:["sodatter","そだったー","sns","SNS"], text:"Sodatter", url:"Sodatter.html" },
+        { words:["sodatter","そだったー"], text:"Sodatter", url:"Sodatter.html" },
 
         { words:["ニュース","news"], text:"主要ニュース", url:"#news" },
 
@@ -2155,9 +2156,9 @@ function searchSite(event){
 
         { words:["トップページ","花咲く場所で希望を育てて","はなそだ"], text:"花咲く場所で希望を育てて — トップページ", url:"index.html" },
 
-        { words:["くろすけとももた","アニメ","くろもも"], text:"くろすけとももた", url:"くろすけとももた.html" },
+        { words:["くろすけとももた","アニメ"], text:"くろすけとももた", url:"くろすけとももた.html" },
 
-        { words:["花屋","フローライツキ","flora itsuki","アルバイト","バイト"], text:"フローライツキ — ホームページ", url:"フローライツキ.html" },
+        { words:["花屋","フローライツキ","flora itsuki"], text:"フローライツキ — ホームページ", url:"フローライツキ.html" },
 
 
         { words:["施設","児童養護施設","白鳴学園","白鳴"], text:"児童養護施設 白鳴学園 — ホームページ", url:"siranari.html" },
