@@ -327,16 +327,19 @@ var authorText = "……ここは、咲希が使ってた場所だ。\nアカウ
 var authorOverlay = document.getElementById("authorOverlay");
 var authorMsg = document.getElementById("authorMsg");
 var authorTimer = null;
+var authorTyping = false;
 
 function showAuthorMessage() {
   document.getElementById("authorNameTag").textContent = sessionStorage.getItem("CAT_known") === "true" ? "にゃお" : "謎の猫";
   authorOverlay.classList.add("show");
   var i = 0;
+  authorTyping = true;
   authorTimer = setInterval(function() {
     i++;
     authorMsg.textContent = authorText.slice(0, i);
     if (i >= authorText.length) {
       clearInterval(authorTimer);
+      authorTyping = false;
     }
   }, 45);
 }
@@ -363,10 +366,14 @@ window.addEventListener("load", function() {
 });
 
 authorOverlay.addEventListener("click", function() {
-  authorOverlay.classList.remove("show");
-  if (authorTimer) {
+  /* 1回目のクリックで全文表示、2回目で閉じる */
+  if (authorTyping) {
     clearInterval(authorTimer);
+    authorTyping = false;
+    authorMsg.textContent = authorText;
+    return;
   }
+  authorOverlay.classList.remove("show");
 });
 
 </script>

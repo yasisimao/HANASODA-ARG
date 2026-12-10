@@ -219,13 +219,15 @@ render();
   var text = "妃梨なら、ひとりぼっちの手を離さない。\nあんたも、咲希に触れろ。\n手を、離すな。";
   var shown = false;
   var timer = null;
+  var typing = false;
   function typewrite(){
     var i = 0;
+    typing = true;
     msgEl.textContent = "";
     timer = setInterval(function(){
       i++;
       msgEl.textContent = text.slice(0, i);
-      if (i >= text.length) clearInterval(timer);
+      if (i >= text.length){ clearInterval(timer); typing = false; }
     }, 45);
   }
   window.__ehonCheckEnd = function(isLast){
@@ -244,8 +246,14 @@ render();
     }
   };
   overlay.addEventListener("click", function(){
+    /* 1回目のクリックで全文表示、2回目で閉じる */
+    if (typing) {
+      clearInterval(timer);
+      typing = false;
+      msgEl.textContent = text;
+      return;
+    }
     overlay.classList.remove("show");
-    if (timer) clearInterval(timer);
   });
 })();
 </script>

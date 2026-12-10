@@ -2122,13 +2122,20 @@ document.addEventListener("click", function(e){
         document.getElementById("authorMessageName").textContent = sessionStorage.getItem("CAT_known") === "true" ? "にゃお" : "謎の猫";
         overlay.style.display = "flex";
         var i = 0;
+        var typing = true;
         var timer = setInterval(function(){
             i++;
             textEl.textContent = msg.slice(0, i);
-            if(i >= msg.length){ clearInterval(timer); }
+            if(i >= msg.length){ clearInterval(timer); typing = false; }
         }, 45);
         overlay.addEventListener("click", function(){
-            clearInterval(timer);
+            /* 1回目のクリックで全文表示、2回目で閉じる */
+            if(typing){
+                clearInterval(timer);
+                typing = false;
+                textEl.textContent = msg;
+                return;
+            }
             overlay.style.display = "none";
         });
     }, 1000);

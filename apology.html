@@ -197,19 +197,31 @@ a { color: inherit; }
     var overlay = document.getElementById("authorMessage");
     var textEl = document.getElementById("authorMessageText");
     var shown = false;
+    var typing = false;
+    var typeTimer = null;
     function typeWriter(){
         document.getElementById("authorMessageName").textContent = sessionStorage.getItem("CAT_known") === "true" ? "にゃお" : "謎の猫";
         overlay.style.display = "flex";
         var i = 0;
+        typing = true;
         (function tick(){
             if (i <= msg.length) {
                 textEl.textContent = msg.slice(0, i);
                 i++;
-                setTimeout(tick, 45);
+                typeTimer = setTimeout(tick, 45);
+            } else {
+                typing = false;
             }
         })();
     }
     overlay.addEventListener("click", function(){
+        /* 1回目のクリックで全文表示、2回目で閉じる */
+        if (typing) {
+            clearTimeout(typeTimer);
+            typing = false;
+            textEl.textContent = msg;
+            return;
+        }
         overlay.style.display = "none";
     });
     function onScroll(){
