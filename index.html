@@ -1106,6 +1106,16 @@ if (sessionStorage.getItem("HORNET_deleted") === "true") {
 
 
 
+<!-- SEARCH -->
+<section id="search" class="search-section">
+<div class="search-area">
+<h2>HANASODA Search</h2>
+<form class="search-box" onsubmit="searchSite(event)"><input id="searchInput" type="search" placeholder="入力..." autocomplete="off"><button type="submit">検索</button></form>
+<div id="searchResult"></div>
+</div>
+</section>
+
+
 <!-- =========================
      CHARACTERS
 ========================= -->
@@ -1257,15 +1267,6 @@ if (sessionStorage.getItem("HORNET_deleted") === "true") {
 
     </div>
 
-</section>
-
-<!-- SEARCH -->
-<section id="search" class="search-section">
-<div class="search-area">
-<h2>HANASODA Search</h2>
-<form class="search-box" onsubmit="searchSite(event)"><input id="searchInput" type="search" placeholder="入力..." autocomplete="off"><button type="submit">検索</button></form>
-<div id="searchResult"></div>
-</div>
 </section>
 
 <footer>
