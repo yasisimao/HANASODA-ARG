@@ -1744,7 +1744,7 @@ function startSakiLongPress(){
 
     isLongPressing = true;
 
-    /* 揺れは1秒目から始まる */
+    /* 揺れは2秒目から始まる */
     pressNoiseDelayTimer =
         setTimeout(function(){
 
@@ -1752,7 +1752,7 @@ function startSakiLongPress(){
                 startPressNoise();
             }
 
-        },1000);
+        },2000);
 
 
     longpressTimer =
@@ -1971,7 +1971,7 @@ function searchSite(event){
     event.preventDefault();
     const keyword = document.getElementById("searchInput").value.trim().toLowerCase();
     const result = document.getElementById("searchResult");
-    const pages = {"さき":"#characters","咲希":"#characters","茅野咲希":"#characters","茅野":"#characters","ひな":"#characters","妃梨":"#characters","栗栖川妃梨":"#characters","栗栖川":"#characters","sodatter":"Sodatter.html","そだったー":"Sodatter.html","ニュース":"#search","news":"#search","事件":"事件2.html","あの事件":"事件2.html","あの日":"事件2.html","5月8日":"事件2.html","トップページ":"index.html","花咲く場所で希望を育てて":"index.html","はなそだ":"index.html","くろすけとももた":"くろすけとももた.html","アニメ":"くろすけとももた.html","花屋":"フローライツキ.html","フローライツキ":"フローライツキ.html","flora itsuki":"フローライツキ.html","日花市":"map.html","地図":"map.html","マップ":"map.html","絵本":"ehon.html","デート":"はなそだデート編.html","tiktok":"はなそだTikTok.html","路線図":"https://muse.ai/s/san-hua-tie-dao-lu-xian-tu-xey6xypxcgnxoxts/qEsYYAEKCsODscqAb_nGh9tIyVEmgVkdHY2aW_OkNPI","鉄道":"https://muse.ai/s/san-hua-tie-dao-lu-xian-tu-xey6xypxcgnxoxts/qEsYYAEKCsODscqAb_nGh9tIyVEmgVkdHY2aW_OkNPI","三華鉄道":"https://muse.ai/s/san-hua-tie-dao-lu-xian-tu-xey6xypxcgnxoxts/qEsYYAEKCsODscqAb_nGh9tIyVEmgVkdHY2aW_OkNPI","ティックトック":"はなそだTikTok.html","高校デート":"はなそだデート編.html","ノベルゲーム":"はなそだデート編.html","ゲーム":"はなそだデート編.html","風の王子":"ehon.html","風の王子と七つの誓い":"ehon.html","七つの誓い":"ehon.html","施設":"siranari.html","白鳴学園":"siranari.html"};
+    const pages = {"さき":"#characters","咲希":"#characters","茅野咲希":"#characters","茅野":"#characters","ひな":"#characters","妃梨":"#characters","栗栖川妃梨":"#characters","栗栖川":"#characters","sodatter":"Sodatter.html","そだったー":"Sodatter.html","ニュース":"#search","news":"#search","事件":"事件2.html","あの事件":"事件2.html","あの日":"事件2.html","5月8日":"事件2.html","トップページ":"index.html","花咲く場所で希望を育てて":"index.html","はなそだ":"index.html","くろすけとももた":"くろすけとももた.html","アニメ":"くろすけとももた.html","花屋":"フローライツキ.html","フローライツキ":"フローライツキ.html","flora itsuki":"フローライツキ.html","日花市":"map.html","地図":"map.html","マップ":"map.html","絵本":"ehon.html","デート":"はなそだデート編.html","tiktok":"はなそだTikTok.html","路線図":"https://muse.ai/s/san-hua-tie-dao-lu-xian-tu-xey6xypxcgnxoxts/qEsYYAEKCsODscqAb_nGh9tIyVEmgVkdHY2aW_OkNPI","鉄道":"https://muse.ai/s/san-hua-tie-dao-lu-xian-tu-xey6xypxcgnxoxts/qEsYYAEKCsODscqAb_nGh9tIyVEmgVkdHY2aW_OkNPI","三華鉄道":"https://muse.ai/s/san-hua-tie-dao-lu-xian-tu-xey6xypxcgnxoxts/qEsYYAEKCsODscqAb_nGh9tIyVEmgVkdHY2aW_OkNPI","ティックトック":"はなそだTikTok.html","高校デート":"はなそだデート編.html","ノベルゲーム":"はなそだデート編.html","ゲーム":"はなそだデート編.html","風の王子":"ehon.html","風の王子と七つの誓い":"ehon.html","七つの誓い":"ehon.html","施設":"siranari.html","白鳴学園":"siranari.html","猫":"#characters","にゃお":"#characters","イツキネコ":"#characters","いつきねこ":"#characters"};
     /* 検索で文字化けが剥がれる段階 */
     const stageKeys = {"さき":1,"咲希":1,"茅野咲希":1,"茅野":1,"あの事件":2,"事件":2,"あの日":2,"5月8日":2,"施設":3,"白鳴学園":3,"絵本":4,"風の王子":4,"風の王子と七つの誓い":4,"七つの誓い":4};
     if(!keyword){
@@ -1991,7 +1991,12 @@ function searchSite(event){
                 /* それ以外は、検索したあと行き先のページを見たら剥がれる */
                 sessionStorage.setItem("SEARCHED_" + stage, "true");
             }
-            result.innerHTML = '<a href="' + pages[key] + '">「' + key + '」のページを見る</a>';
+            if(key === "猫" || key === "にゃお" || key === "イツキネコ" || key === "いつきねこ"){
+                /* 猫のカードを表示してからキャラクター欄へ */
+                result.innerHTML = '<a href="#characters" onclick="changeCharacter(2 - currentCharacter)">「' + key + '」のページを見る</a>';
+            }else{
+                result.innerHTML = '<a href="' + pages[key] + '">「' + key + '」のページを見る</a>';
+            }
             return;
         }
     }
