@@ -1280,7 +1280,13 @@ let animatedStages = new Set();
 let charactersVisible = false;
 
 function peelDone(stage){
-    return sessionStorage.getItem("PEEL_" + stage) === "true";
+    /* 順番どおりにしか剥がれない：その段階までの記録が全部そろって初めて剥がれる */
+    for(let s = 1; s <= stage; s++){
+        if(sessionStorage.getItem("PEEL_" + s) !== "true"){
+            return false;
+        }
+    }
+    return true;
 }
 
 function segHTML(seg){
