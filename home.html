@@ -1484,6 +1484,175 @@ body{
 .character-en{
     font-family:"Cormorant Infant","Shippori Mincho",serif;
 }
+
+/* =========================
+   わたたべ公式とのいいとこ取り
+========================= */
+:root{
+    --accent:#d9553f;
+}
+
+/* 黒い丸メニューボタン＋全画面メニュー */
+header nav{
+    display:none;
+}
+
+.menu-button{
+    position:fixed;
+    top:16px;
+    right:16px;
+    width:64px;
+    height:64px;
+    border-radius:50%;
+    border:none;
+    background:#1c1c1c;
+    color:#fff;
+    font-family:"Cormorant Infant",serif;
+    font-size:11px;
+    letter-spacing:0.18em;
+    cursor:pointer;
+    z-index:10001;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:5px;
+}
+
+.menu-button .menu-lines{
+    display:block;
+    width:22px;
+    height:1px;
+    background:#fff;
+    box-shadow:0 6px 0 #fff;
+    margin-bottom:6px;
+}
+
+.menu-overlay{
+    position:fixed;
+    inset:0;
+    background:rgba(255,255,255,0.94);
+    backdrop-filter:blur(6px);
+    z-index:10000;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    opacity:0;
+    pointer-events:none;
+    transition:opacity .35s ease;
+}
+
+.menu-overlay.open{
+    opacity:1;
+    pointer-events:auto;
+}
+
+.menu-overlay a{
+    font-family:"Cormorant Infant","Shippori Mincho",serif;
+    font-size:clamp(30px,7vw,44px);
+    letter-spacing:0.14em;
+    color:#222;
+    text-decoration:none;
+    line-height:1.5;
+}
+
+.menu-overlay a::first-letter{
+    color:var(--accent);
+}
+
+.menu-overlay .menu-sub{
+    font-size:11px;
+    letter-spacing:0.4em;
+    color:#999;
+    margin-bottom:22px;
+}
+
+/* ヒーロー：アーチ型フレーム＋流れる薄文字 */
+.hero > div{
+    border:1px solid #cfe0cc;
+    border-radius:999px 999px 0 0;
+    padding:80px 55px 55px;
+    background:rgba(255,255,255,0.55);
+}
+
+@media(max-width:768px){
+    .hero > div{
+        padding:64px 30px 44px;
+        max-width:88vw;
+    }
+}
+
+.hero::after{
+    animation:heroTextFlow 36s ease-in-out infinite alternate;
+}
+
+@keyframes heroTextFlow{
+    from{ transform:translateX(-46%); }
+    to{ transform:translateX(-56%); }
+}
+
+/* 見出し：巨大セリフ＋頭文字アクセント＋縦書き日本語 */
+.story h2,
+.characters h2,
+.search-area h2,
+.news-heading h2{
+    position:relative;
+    text-align:left;
+    font-size:clamp(42px,9vw,80px);
+    color:#222;
+    letter-spacing:0.08em;
+    line-height:1.1;
+    margin-bottom:60px;
+}
+
+.story h2::first-letter,
+.characters h2::first-letter,
+.search-area h2::first-letter,
+.news-heading h2::first-letter{
+    color:var(--accent);
+}
+
+h2 .h2-sub{
+    position:absolute;
+    right:0;
+    top:6px;
+    writing-mode:vertical-rl;
+    font-size:12px;
+    letter-spacing:0.45em;
+    color:#888;
+    border-left:1px solid #ccc;
+    padding-left:12px;
+    margin:0;
+}
+
+/* ニュース黒パネル（home） */
+#news{
+    background:#ffffff;
+}
+
+#news .news-area{
+    background:#1e1e1e;
+    border-radius:0 0 0 64px;
+    padding:55px 45px 60px;
+}
+
+#news .news-heading h2{
+    color:#fff;
+}
+
+#news .news-main a{
+    color:#f2f2f2;
+    border-bottom:1px solid #3a3a3a;
+}
+
+@media(max-width:768px){
+    #news .news-area{
+        padding:45px 24px 50px;
+        border-radius:0 0 0 44px;
+    }
+}
 </style>
 </head>
 
@@ -2766,6 +2935,29 @@ function goToCharacter(i){
     if(i === currentCharacter) return;
     changeCharacter(i - currentCharacter);
 }
+</script>
+
+<button class="menu-button" id="menuButton" aria-label="メニュー"><span class="menu-lines"></span>MENU</button>
+<div class="menu-overlay" id="menuOverlay">
+    <div class="menu-sub">MENU</div>
+    <a href="#story">Introduction</a>
+    <a href="#search">Search</a>
+    <a href="#characters">Character</a>
+    <a href="#news">News</a>
+</div>
+<script>
+(function(){
+    var btn=document.getElementById("menuButton");
+    var overlay=document.getElementById("menuOverlay");
+    btn.addEventListener("click",function(){
+        overlay.classList.toggle("open");
+    });
+    overlay.querySelectorAll("a").forEach(function(a){
+        a.addEventListener("click",function(){
+            overlay.classList.remove("open");
+        });
+    });
+})();
 </script>
 </body>
 </html>
