@@ -1331,6 +1331,19 @@ footer a{
         text-align:left;
     }
 }
+
+.character-icon.nyao-icon img{
+    object-position:bottom center;
+    transform:scale(1.15);
+    transform-origin:bottom center;
+}
+
+.character-icon.maya-icon{
+    background:#f7ead6;
+    color:#b97f35;
+    font-size:22px;
+    font-family:"Yu Mincho",serif;
+}
 </style>
 <script>
 /* アカウント削除済みのセッションでは、通常トップへ戻す */
@@ -1475,8 +1488,8 @@ if (sessionStorage.getItem("HORNET_deleted") === "true") {
         <div class="character-icons">
             <button class="character-icon active" style="--icon-color:#4c7a58" onclick="goToCharacter(0)" aria-label="茅野咲希"><img src="saki.svg" alt=""></button>
             <button class="character-icon" style="--icon-color:#d97b9c" onclick="goToCharacter(1)" aria-label="栗栖川妃梨"><img src="hina.svg" alt=""></button>
-            <button class="character-icon" style="--icon-color:#3a4a42" onclick="goToCharacter(2)" aria-label="にゃお"><img src="itsukineko.svg" alt=""></button>
-            <button class="character-icon" style="--icon-color:#d99a4e" onclick="goToCharacter(3)" aria-label="桜井麻耶"><img src="maya.svg" alt=""></button>
+            <button class="character-icon nyao-icon" style="--icon-color:#3a4a42" onclick="goToCharacter(2)" aria-label="にゃお"><img src="itsukineko.svg" alt=""></button>
+            <button class="character-icon maya-icon" style="--icon-color:#d99a4e" onclick="goToCharacter(3)" aria-label="桜井麻耶">麻</button>
         </div>
 
         <div class="character-slider">
