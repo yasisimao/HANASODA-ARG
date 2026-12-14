@@ -1856,6 +1856,9 @@ function showHornetProfile(){
        （画像が一瞬上に上がるのを防ぐ） */
     card.style.minHeight = cardRect.height + "px";
 
+    /* 中身が短くなっても画像の位置が上がらないよう、上寄せにする */
+    card.style.justifyContent = "flex-start";
+
 
     /* 切り替わる前のカードを複製して、上に重ねる */
     const clone = card.cloneNode(true);
