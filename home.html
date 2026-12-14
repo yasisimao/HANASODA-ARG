@@ -2327,9 +2327,10 @@ document.addEventListener("click", function(e){
 (function(){
   localStorage.removeItem("HORNET_deleted");
   if(sessionStorage.getItem("HORNET_deleted") !== "true") return;
-  if(sessionStorage.getItem("HORNET_thanked") === "true") return;
+  /* 続きのストーリーのボタンは、読んだ後も消えない */
   var area = document.getElementById("storyLinkArea");
   if (area) area.style.display = "block";
+  if(sessionStorage.getItem("HORNET_thanked") === "true") return;
   var catMsg = "ありがとう。\n\n死亡フラグは、全部消えた。\n\nこれで咲希は、帰ってこれる。\n\n……にゃー、にゃーにゃー、にゃー……";
   var authorMsg = "あなたも戻ってこれたみたいだね。\n\n続きのストーリーは、ページの上のボタンから読めるよ。\n\n展示にもサイトにも、まだ見どころが残ってるから、よかったら見ていってね。\n\n終わったら、サイトの一番下にある『最初から体験する』を押して、次の人に代わってあげてね。";
   var overlay = document.getElementById("authorThanks");
