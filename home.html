@@ -1968,12 +1968,19 @@ function showHornetProfile(){
     clone.classList.remove("hornet-mode");
 
 
+    /* 縁をぼかすための、少し大きくぼかした複製 */
+    const cloneBlur = clone.cloneNode(true);
+    cloneBlur.style.filter = "blur(14px)";
+    cloneBlur.style.zIndex = "6";
+
+
     /* 縁の暗い赤 */
     const seepRed = document.createElement("div");
     seepRed.className = "seep-red";
 
 
     card.appendChild(seepRed);
+    card.appendChild(cloneBlur);
     card.appendChild(clone);
 
 
@@ -2103,6 +2110,8 @@ function showHornetProfile(){
     function setMasks(radius, phase){
         clone.style.clipPath = blobPolygon(radius, phase);
         clone.style.webkitClipPath = clone.style.clipPath;
+        cloneBlur.style.clipPath = blobPolygon(radius * 1.01 + 10, phase);
+        cloneBlur.style.webkitClipPath = cloneBlur.style.clipPath;
         seepRed.style.clipPath = blobPolygon(radius * 1.045 + 6, phase);
         seepRed.style.webkitClipPath = seepRed.style.clipPath;
     }
@@ -2131,6 +2140,7 @@ function showHornetProfile(){
             requestAnimationFrame(seepFrame);
         }else{
             clone.remove();
+            cloneBlur.remove();
             seepRed.remove();
         }
 
