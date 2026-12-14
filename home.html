@@ -2074,85 +2074,23 @@ function showHornetProfile(){
         "block";
 
 
-    /* 縁を不規則にするため、角度ごとに半径の違う多角形で切り抜く */
-    const centerPxX = centerX / 100 * cardRect.width;
-    const centerPxY = centerY / 100 * cardRect.height;
+    /* 最初の版の雰囲気：ぼかした楕円マスクで、外側から真ん中へ滲む */
+    function setMasks(r){
+        const cloneMask =
+            "radial-gradient(ellipse 95% 95% at 50% 50%, black " +
+            r + "%, transparent " + (r + 24) + "%)";
+        clone.style.webkitMaskImage = cloneMask;
+        clone.style.maskImage = cloneMask;
 
-    const maxRadius = Math.max(
-        Math.hypot(centerPxX, centerPxY),
-        Math.hypot(cardRect.width - centerPxX, centerPxY),
-        Math.hypot(centerPxX, cardRect.height - centerPxY),
-        Math.hypot(cardRect.width - centerPxX, cardRect.height - centerPxY)
-    ) * 1.15;
-
-    function blobPolygon(radius, phase){
-        const points = [];
-        const steps = 56;
-        for(let i = 0; i < steps; i++){
-            const angle = i / steps * Math.PI * 2;
-            let wobble =
-                1
-                + 0.27 * Math.sin(3 * angle + 1.7 + phase)
-                + 0.19 * Math.sin(5 * angle + 0.4 - phase * 0.7)
-                + 0.13 * Math.sin(8 * angle + 2.9 + phase * 1.3)
-                + 0.08 * Math.sin(13 * angle + 0.8)
-                + 0.05 * Math.sin(21 * angle + 4.1 - phase);
-
-            /* 血が先に伸びる細い筋 */
-            const tendrils = [0.6, 1.9, 3.4, 4.6, 5.7];
-            for(let k = 0; k < tendrils.length; k++){
-                let diff = angle - tendrils[k];
-                diff = Math.atan2(Math.sin(diff), Math.cos(diff));
-                wobble -= 0.38 * Math.exp(-(diff * diff) / 0.004);
-            }
-            const r = Math.max(radius * wobble, 0);
-            const x = (centerPxX + Math.cos(angle) * r)
-                / cardRect.width * 100;
-            const y = (centerPxY + Math.sin(angle) * r)
-                / cardRect.height * 100;
-            points.push(x.toFixed(2) + "% " + y.toFixed(2) + "%");
-        }
-        return "polygon(" + points.join(", ") + ")";
+        const redMask =
+            "radial-gradient(ellipse 95% 95% at 50% 50%, transparent " +
+            (r - 4) + "%, black " + (r + 7) + "%, transparent " +
+            (r + 26) + "%)";
+        seepRed.style.webkitMaskImage = redMask;
+        seepRed.style.maskImage = redMask;
     }
 
-    function setMasks(radius, phase){
-        clone.style.clipPath = blobPolygon(radius, phase);
-        clone.style.webkitClipPath = clone.style.clipPath;
-        cloneBlur.style.clipPath = blobPolygon(radius * 1.01 + 10, phase);
-        cloneBlur.style.webkitClipPath = cloneBlur.style.clipPath;
-        seepRed.style.clipPath = blobPolygon(radius * 1.045 + 6, phase);
-        seepRed.style.webkitClipPath = seepRed.style.clipPath;
-    }
-
-    /* 縁より先に飛ぶ血のしぶき */
-    const droplets = [];
-    for(let i = 0; i < 30; i++){
-        const dot = document.createElement("div");
-        const size = 3 + Math.random() * 9;
-        dot.style.cssText =
-            "position:absolute;border-radius:50%;pointer-events:none;" +
-            "z-index:8;opacity:0;background:" +
-            (Math.random() < 0.6 ? "#4a0000" : "#111") + ";" +
-            "width:" + size + "px;height:" + size + "px;";
-        const angle = Math.random() * Math.PI * 2;
-        const dist = (0.12 + Math.random() * 0.8) * maxRadius;
-        dot.style.left = (centerPxX + Math.cos(angle) * dist - size / 2) + "px";
-        dot.style.top = (centerPxY + Math.sin(angle) * dist - size / 2) + "px";
-        card.appendChild(dot);
-        droplets.push({ el: dot, dist: dist });
-    }
-
-    function updateDroplets(radius){
-        droplets.forEach(function(d){
-            if(radius < d.dist * 1.18 && radius > d.dist * 0.72){
-                d.el.style.opacity = "0.9";
-            }else{
-                d.el.style.opacity = "0";
-            }
-        });
-    }
-
-    setMasks(maxRadius, 0);
+    setMasks(92);
 
 
     const seepStart = performance.now();
@@ -2170,12 +2108,19 @@ function showHornetProfile(){
                 ? 2 * t * t
                 : 1 - Math.pow(-2 * t + 2, 2) / 2;
 
-        const radius = maxRadius * (1 - eased);
-        setMasks(radius, eased * 1.6);
-        updateDroplets(radius);
+        setMasks(92 - 122 * eased);
 
         if(t < 1){
             requestAnimationFrame(seepFrame);
+        }else{
+            clone.remove();
+            cloneBlur.remove();
+            seepRed.remove();
+        }
+
+    }
+
+    requestAnimationFrame(seepFrame);
         }else{
             clone.remove();
             cloneBlur.remove();
