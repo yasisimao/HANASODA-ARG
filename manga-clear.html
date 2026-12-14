@@ -5,22 +5,219 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>花咲く場所で希望を育てて ― もうひとつの結末</title>
 <style>
-body { margin:0; background:#fffdf8; color:#444; font-family:sans-serif; }
-.wrap { max-width:640px; margin:0 auto; padding:50px 20px 80px; }
-h1 { font-size:22px; text-align:center; font-weight:normal; letter-spacing:2px; }
-.note { text-align:center; color:#999; font-size:13px; margin-bottom:40px; }
-figure { margin:0 0 34px; }
-figure img { width:100%; border-radius:6px; }
-figcaption { font-size:12px; color:#999; text-align:center; margin-top:6px; }
-a { color:#555; }
+* { box-sizing:border-box; }
+body {
+    margin:0;
+    background:#141414;
+    color:#eee;
+    font-family:sans-serif;
+    overflow:hidden;
+    height:100dvh;
+    user-select:none;
+    -webkit-user-select:none;
+}
+.reader {
+    position:relative;
+    width:100%;
+    height:100dvh;
+    overflow:hidden;
+}
+.page {
+    position:absolute;
+    inset:0;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    transition:transform .35s ease, opacity .35s ease;
+    will-change:transform;
+}
+.page img {
+    max-width:100%;
+    max-height:100dvh;
+    object-fit:contain;
+    pointer-events:none;
+    -webkit-user-drag:none;
+}
+.bar {
+    position:fixed;
+    left:0;
+    right:0;
+    z-index:10;
+    background:rgba(10,10,10,0.85);
+    transition:opacity .25s ease, transform .25s ease;
+}
+.bar.hidden { opacity:0; pointer-events:none; }
+.bar-top {
+    top:0;
+    padding:14px 18px;
+    display:flex;
+    align-items:center;
+    gap:16px;
+}
+.bar-top.hidden { transform:translateY(-100%); }
+.bar-top a { color:#eee; text-decoration:none; font-size:14px; }
+.bar-top .title { font-size:14px; letter-spacing:1px; }
+.bar-bottom {
+    bottom:0;
+    padding:12px 18px 18px;
+}
+.bar-bottom.hidden { transform:translateY(100%); }
+.counter {
+    text-align:center;
+    font-size:13px;
+    color:#ccc;
+    margin-bottom:8px;
+    letter-spacing:2px;
+}
+input[type="range"] {
+    width:100%;
+    accent-color:#c8d8b8;
+    direction:rtl;
+}
+.end-screen {
+    position:absolute;
+    inset:0;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:30px;
+    background:#fffdf8;
+    color:#444;
+    transition:transform .35s ease, opacity .35s ease;
+}
+.end-screen h1 { font-size:20px; font-weight:normal; letter-spacing:2px; line-height:1.8; }
+.end-screen p { color:#888; font-size:14px; line-height:2; }
+.end-screen a { color:#555; margin-top:30px; }
 </style>
 </head>
 <body>
-<div class="wrap">
-<h1>花咲く場所で希望を育てて ― もうひとつの結末</h1>
-<p class="note">死亡フラグは消去されました。これは、咲希が生きていられる未来の物語です。</p>
-<figure><img src="placeholder.svg" alt="漫画ページ1（仮）"><figcaption>1ページ目（仮）差し替え予定</figcaption></figure><figure><img src="placeholder.svg" alt="漫画ページ2（仮）"><figcaption>2ページ目（仮）差し替え予定</figcaption></figure><figure><img src="placeholder.svg" alt="漫画ページ3（仮）"><figcaption>3ページ目（仮）差し替え予定</figcaption></figure><figure><img src="placeholder.svg" alt="漫画ページ4（仮）"><figcaption>4ページ目（仮）差し替え予定</figcaption></figure><figure><img src="placeholder.svg" alt="漫画ページ5（仮）"><figcaption>5ページ目（仮）差し替え予定</figcaption></figure><figure><img src="placeholder.svg" alt="漫画ページ6（仮）"><figcaption>6ページ目（仮）差し替え予定</figcaption></figure><figure><img src="placeholder.svg" alt="漫画ページ7（仮）"><figcaption>7ページ目（仮）差し替え予定</figcaption></figure><figure><img src="placeholder.svg" alt="漫画ページ8（仮）"><figcaption>8ページ目（仮）差し替え予定</figcaption></figure>
-<p style="text-align:center; margin-top:50px;"><a href="home.html">← トップページへ</a></p>
+
+<div class="reader" id="reader"></div>
+
+<div class="bar bar-top" id="barTop">
+    <a href="home.html">← トップページへ</a>
+    <span class="title">もうひとつの結末</span>
 </div>
+
+<div class="bar bar-bottom" id="barBottom">
+    <div class="counter" id="counter"></div>
+    <input type="range" id="slider" min="0" step="1" value="0">
+</div>
+
+<script>
+/* 漫画ページの画像。差し替えるときはここのファイル名を替える */
+const pages = [
+    "placeholder.svg",
+    "placeholder.svg",
+    "placeholder.svg",
+    "placeholder.svg",
+    "placeholder.svg",
+    "placeholder.svg",
+    "placeholder.svg",
+    "placeholder.svg"
+];
+
+const reader = document.getElementById("reader");
+const counter = document.getElementById("counter");
+const slider = document.getElementById("slider");
+const barTop = document.getElementById("barTop");
+const barBottom = document.getElementById("barBottom");
+
+const pageEls = pages.map(function(src, i){
+    const div = document.createElement("div");
+    div.className = "page";
+    const img = document.createElement("img");
+    img.src = src;
+    img.alt = "漫画ページ" + (i + 1);
+    div.appendChild(img);
+    reader.appendChild(div);
+    return div;
+});
+
+const endEl = document.createElement("div");
+endEl.className = "end-screen";
+endEl.innerHTML =
+    "<h1>花咲く場所で希望を育てて<br>― もうひとつの結末 ―</h1>" +
+    "<p>死亡フラグは消去されました。<br>これは、咲希が生きていられる未来の物語です。</p>" +
+    "<a href=\"home.html\">← トップページへ</a>";
+reader.appendChild(endEl);
+pageEls.push(endEl);
+
+const total = pages.length;
+slider.max = total;
+let current = 0;
+
+/* 右から左へ読む：次のページは左側に待機する */
+function render(){
+    pageEls.forEach(function(el, i){
+        const diff = i - current;
+        el.style.transform = "translateX(" + (-diff * 100) + "%)";
+        el.style.opacity = diff === 0 ? "1" : "0";
+        el.style.zIndex = diff === 0 ? "2" : "1";
+    });
+    counter.textContent =
+        current < total
+            ? (current + 1) + " / " + total
+            : total + " / " + total;
+    slider.value = current;
+}
+
+function goTo(n){
+    current = Math.max(0, Math.min(total, n));
+    render();
+}
+function next(){ goTo(current + 1); }
+function prev(){ goTo(current - 1); }
+
+let barsVisible = true;
+function toggleBars(){
+    barsVisible = !barsVisible;
+    barTop.classList.toggle("hidden", !barsVisible);
+    barBottom.classList.toggle("hidden", !barsVisible);
+}
+
+/* タップ：左側＝次へ、右側＝前へ、真ん中＝バー表示切替 */
+reader.addEventListener("click", function(e){
+    const x = e.clientX / window.innerWidth;
+    if(x < 0.35){
+        next();
+    }else if(x > 0.65){
+        prev();
+    }else{
+        toggleBars();
+    }
+});
+
+/* スワイプ：右へ払う＝次へ（右開き）、左へ払う＝前へ */
+let touchStartX = null;
+reader.addEventListener("touchstart", function(e){
+    touchStartX = e.touches[0].clientX;
+}, { passive:true });
+reader.addEventListener("touchend", function(e){
+    if(touchStartX === null) return;
+    const dx = e.changedTouches[0].clientX - touchStartX;
+    if(Math.abs(dx) > 50){
+        if(dx > 0){
+            next();
+        }else{
+            prev();
+        }
+    }
+    touchStartX = null;
+}, { passive:true });
+
+document.addEventListener("keydown", function(e){
+    if(e.key === "ArrowLeft") next();
+    if(e.key === "ArrowRight") prev();
+});
+
+slider.addEventListener("input", function(){
+    goTo(Number(slider.value));
+});
+
+render();
+</script>
 </body>
 </html>
