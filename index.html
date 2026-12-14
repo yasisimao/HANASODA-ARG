@@ -657,20 +657,23 @@ nav a:hover{
 }
 
 /* 血が滲むマスク（HORNETへの切り替わり） */
-.blood-seep{
+.seep-clone{
     position:absolute;
     inset:0;
+    width:100% !important;
+    height:100%;
+    box-sizing:border-box;
+    margin:0;
+    z-index:7;
     pointer-events:none;
 }
 
-.blood-seep-red{
+.seep-red{
+    position:absolute;
+    inset:0;
     background:#5a0000;
-    z-index:5;
-}
-
-.blood-seep-black{
-    background:#111;
     z-index:6;
+    pointer-events:none;
 }
 
 
@@ -1836,35 +1839,180 @@ function showHornetProfile(){
             "characterCard"
         );
 
+    const image =
+        document.getElementById(
+            "characterImage"
+        );
 
-    /* 外側から真ん中へ、血が滲むように黒が広がるマスク */
+
+    /* 画像の中心を、カードの中の位置（%）で求める */
+    const cardRect = card.getBoundingClientRect();
+    const imageRect = image.getBoundingClientRect();
+
+    const centerX =
+        (imageRect.left + imageRect.width / 2 - cardRect.left)
+        / cardRect.width * 100;
+
+    const centerY =
+        (imageRect.top + imageRect.height / 2 - cardRect.top)
+        / cardRect.height * 100;
+
+
+    /* 切り替わる前のカードを複製して、上に重ねる */
+    const clone = card.cloneNode(true);
+
+    clone.removeAttribute("id");
+
+    clone.querySelectorAll("[id]").forEach(function(el){
+        el.removeAttribute("id");
+    });
+
+    clone.classList.add("seep-clone");
+    clone.classList.remove("hornet-mode");
+
+
+    /* 縁の暗い赤 */
     const seepRed = document.createElement("div");
-    seepRed.className = "blood-seep blood-seep-red";
+    seepRed.className = "seep-red";
 
-    const seepBlack = document.createElement("div");
-    seepBlack.className = "blood-seep blood-seep-black";
-
-    function setSeepMask(r){
-        const maskBlack =
-            "radial-gradient(ellipse 95% 95% at 50% 50%, transparent " +
-            r + "%, black " + (r + 20) + "%)";
-        const maskRed =
-            "radial-gradient(ellipse 95% 95% at 50% 50%, transparent " +
-            (r - 7) + "%, black " + (r + 13) + "%)";
-        seepBlack.style.webkitMaskImage = maskBlack;
-        seepBlack.style.maskImage = maskBlack;
-        seepRed.style.webkitMaskImage = maskRed;
-        seepRed.style.maskImage = maskRed;
-    }
-
-    setSeepMask(80);
 
     card.appendChild(seepRed);
-    card.appendChild(seepBlack);
+    card.appendChild(clone);
+
+
+    /* 下の本物は先にHORNETに替えておく。
+       黒くなったところからHORNETが見える */
+    image.src = "hornet.svg";
+
+    image.alt = "HORNET";
+
+    card.classList.add(
+        "hornet-mode"
+    );
+
+
+    const info =
+        document.querySelector(
+            ".character-info"
+        );
+
+    info.classList.add(
+        "hornet-mode"
+    );
+
+
+    const name =
+        document.getElementById(
+            "characterName"
+        );
+
+    name.textContent =
+        "HORNET";
+
+    name.classList.remove(
+        "pink-character"
+    );
+
+
+    document
+        .getElementById(
+            "characterEn"
+        )
+        .textContent =
+        "CODE NAME : HORNET";
+
+
+    document
+        .getElementById(
+            "characterJob"
+        )
+        .textContent =
+        "殺し屋";
+
+
+    const birthday =
+        document.getElementById(
+            "characterBirthday"
+        );
+
+    birthday.textContent =
+        "識別番号：H-01";
+
+    birthday.style.display =
+        "block";
+
+
+    document
+        .getElementById(
+            "characterHeight"
+        )
+        .style
+        .display =
+        "none";
+
+
+    document
+        .getElementById(
+            "characterDescription"
+        )
+        .textContent =
+        "感情を表に出すことは少なく、任務を淡々と遂行する。";
+
+
+    const likes =
+        document.getElementById(
+            "characterLikes"
+        );
+
+    likes.textContent =
+        "武器：刃物";
+
+    likes.style.display =
+        "block";
+
+
+    /* 縁を不規則にするため、中心と大きさのずれた楕円を重ねる */
+    const blobs = [
+        { dx: 0,  dy: 0,  sx: 1.00, sy: 1.00 },
+        { dx: -7, dy: -5, sx: 0.88, sy: 1.12 },
+        { dx: 8,  dy: -4, sx: 1.10, sy: 0.90 },
+        { dx: -5, dy: 7,  sx: 1.14, sy: 0.86 },
+        { dx: 6,  dy: 6,  sx: 0.92, sy: 1.08 },
+        { dx: -11, dy: 2, sx: 0.82, sy: 0.95 },
+        { dx: 11, dy: 1,  sx: 0.95, sy: 0.84 },
+        { dx: 1,  dy: -10, sx: 0.90, sy: 0.88 }
+    ];
+
+    function maskFor(r, innerStop, outerStop){
+        return blobs.map(function(b){
+            const rx = Math.max(r * b.sx, 0);
+            const ry = Math.max(r * b.sy, 0);
+            return "radial-gradient(ellipse " + rx + "% " + ry +
+                "% at " + (centerX + b.dx * r / 100) + "% " +
+                (centerY + b.dy * r / 100) + "%, black " +
+                innerStop + "%, transparent " + outerStop + "%)";
+        }).join(", ");
+    }
+
+    function setMasks(r){
+        const cloneMask = maskFor(r, 58, 82);
+        clone.style.webkitMaskImage = cloneMask;
+        clone.style.maskImage = cloneMask;
+        clone.style.webkitMaskComposite = "source-over";
+        clone.style.maskComposite = "add";
+
+        const redMask = maskFor(r * 1.05, 66, 92);
+        seepRed.style.webkitMaskImage = redMask;
+        seepRed.style.maskImage = redMask;
+        seepRed.style.webkitMaskComposite = "source-over";
+        seepRed.style.maskComposite = "add";
+    }
+
+    setMasks(130);
 
 
     const seepStart = performance.now();
-    const seepDuration = 1500;
+    const seepDuration = 1700;
 
     function seepFrame(now){
 
@@ -1878,128 +2026,18 @@ function showHornetProfile(){
                 ? 2 * t * t
                 : 1 - Math.pow(-2 * t + 2, 2) / 2;
 
-        setSeepMask(80 - 105 * eased);
+        setMasks(130 - 145 * eased);
 
         if(t < 1){
             requestAnimationFrame(seepFrame);
         }else{
-            applyHornetProfile();
+            clone.remove();
+            seepRed.remove();
         }
 
     }
 
     requestAnimationFrame(seepFrame);
-
-
-    /* 黒に覆われたところで中身を替え、覆いを消して見せる */
-    function applyHornetProfile(){
-
-        const hornetImage =
-            document.getElementById(
-                "characterImage"
-            );
-
-        hornetImage.src = "hornet.svg";
-
-        hornetImage.alt = "HORNET";
-
-
-        card.classList.add(
-            "hornet-mode"
-        );
-
-
-        const info =
-            document.querySelector(
-                ".character-info"
-            );
-
-        info.classList.add(
-            "hornet-mode"
-        );
-
-
-        const name =
-            document.getElementById(
-                "characterName"
-            );
-
-        name.textContent =
-            "HORNET";
-
-        name.classList.remove(
-            "pink-character"
-        );
-
-
-        document
-            .getElementById(
-                "characterEn"
-            )
-            .textContent =
-            "CODE NAME : HORNET";
-
-
-        document
-            .getElementById(
-                "characterJob"
-            )
-            .textContent =
-            "殺し屋";
-
-
-        const birthday =
-            document.getElementById(
-                "characterBirthday"
-            );
-
-        birthday.textContent =
-            "識別番号：H-01";
-
-        birthday.style.display =
-            "block";
-
-
-        document
-            .getElementById(
-                "characterHeight"
-            )
-            .style
-            .display =
-            "none";
-
-
-        document
-            .getElementById(
-                "characterDescription"
-            )
-            .textContent =
-            "感情を表に出すことは少なく、任務を淡々と遂行する。";
-
-
-        const likes =
-            document.getElementById(
-                "characterLikes"
-            );
-
-        likes.textContent =
-            "武器：刃物";
-
-        likes.style.display =
-            "block";
-
-
-        seepRed.style.transition = "opacity .9s ease";
-        seepBlack.style.transition = "opacity .9s ease";
-        seepRed.style.opacity = "0";
-        seepBlack.style.opacity = "0";
-
-        setTimeout(function(){
-            seepRed.remove();
-            seepBlack.remove();
-        },950);
-
-    }
 
 }
 
