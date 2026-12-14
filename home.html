@@ -892,7 +892,9 @@ footer{
 
     .character-card{
 
-        width:100%;
+        width:100vw;
+
+        margin-left:calc(50% - 50vw);
 
         border-left:none;
 
@@ -983,6 +985,18 @@ footer{
     .character-arrow.right{
 
         right:2px;
+
+    }
+
+    .character-arrow.left:hover{
+
+        transform:translateY(-50%) translateX(-4px);
+
+    }
+
+    .character-arrow.right:hover{
+
+        transform:translateY(-50%) translateX(4px);
 
     }
 
