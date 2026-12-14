@@ -1942,17 +1942,11 @@ function showHornetProfile(){
         );
 
 
-    /* 画像の中心を、カードの中の位置（%）で求める */
+    /* 滲む中心はカードの真ん中 */
     const cardRect = card.getBoundingClientRect();
-    const imageRect = image.getBoundingClientRect();
 
-    const centerX =
-        (imageRect.left + imageRect.width / 2 - cardRect.left)
-        / cardRect.width * 100;
-
-    const centerY =
-        (imageRect.top + imageRect.height / 2 - cardRect.top)
-        / cardRect.height * 100;
+    const centerX = 50;
+    const centerY = 50;
 
 
     /* 中身が替わってもカードの高さが変わらないように固定する
@@ -2096,12 +2090,21 @@ function showHornetProfile(){
         const steps = 56;
         for(let i = 0; i < steps; i++){
             const angle = i / steps * Math.PI * 2;
-            const wobble =
+            let wobble =
                 1
-                + 0.17 * Math.sin(3 * angle + 1.7 + phase)
-                + 0.12 * Math.sin(5 * angle + 0.4 - phase * 0.7)
-                + 0.09 * Math.sin(8 * angle + 2.9 + phase * 1.3)
-                + 0.05 * Math.sin(13 * angle + 0.8);
+                + 0.27 * Math.sin(3 * angle + 1.7 + phase)
+                + 0.19 * Math.sin(5 * angle + 0.4 - phase * 0.7)
+                + 0.13 * Math.sin(8 * angle + 2.9 + phase * 1.3)
+                + 0.08 * Math.sin(13 * angle + 0.8)
+                + 0.05 * Math.sin(21 * angle + 4.1 - phase);
+
+            /* 血が先に伸びる細い筋 */
+            const tendrils = [0.6, 1.9, 3.4, 4.6, 5.7];
+            for(let k = 0; k < tendrils.length; k++){
+                let diff = angle - tendrils[k];
+                diff = Math.atan2(Math.sin(diff), Math.cos(diff));
+                wobble -= 0.38 * Math.exp(-(diff * diff) / 0.004);
+            }
             const r = Math.max(radius * wobble, 0);
             const x = (centerPxX + Math.cos(angle) * r)
                 / cardRect.width * 100;
@@ -2119,6 +2122,34 @@ function showHornetProfile(){
         cloneBlur.style.webkitClipPath = cloneBlur.style.clipPath;
         seepRed.style.clipPath = blobPolygon(radius * 1.045 + 6, phase);
         seepRed.style.webkitClipPath = seepRed.style.clipPath;
+    }
+
+    /* 縁より先に飛ぶ血のしぶき */
+    const droplets = [];
+    for(let i = 0; i < 30; i++){
+        const dot = document.createElement("div");
+        const size = 3 + Math.random() * 9;
+        dot.style.cssText =
+            "position:absolute;border-radius:50%;pointer-events:none;" +
+            "z-index:8;opacity:0;background:" +
+            (Math.random() < 0.6 ? "#4a0000" : "#111") + ";" +
+            "width:" + size + "px;height:" + size + "px;";
+        const angle = Math.random() * Math.PI * 2;
+        const dist = (0.12 + Math.random() * 0.8) * maxRadius;
+        dot.style.left = (centerPxX + Math.cos(angle) * dist - size / 2) + "px";
+        dot.style.top = (centerPxY + Math.sin(angle) * dist - size / 2) + "px";
+        card.appendChild(dot);
+        droplets.push({ el: dot, dist: dist });
+    }
+
+    function updateDroplets(radius){
+        droplets.forEach(function(d){
+            if(radius < d.dist * 1.18 && radius > d.dist * 0.72){
+                d.el.style.opacity = "0.9";
+            }else{
+                d.el.style.opacity = "0";
+            }
+        });
     }
 
     setMasks(maxRadius, 0);
@@ -2139,7 +2170,9 @@ function showHornetProfile(){
                 ? 2 * t * t
                 : 1 - Math.pow(-2 * t + 2, 2) / 2;
 
-        setMasks(maxRadius * (1 - eased), eased * 1.6);
+        const radius = maxRadius * (1 - eased);
+        setMasks(radius, eased * 1.6);
+        updateDroplets(radius);
 
         if(t < 1){
             requestAnimationFrame(seepFrame);
@@ -2147,6 +2180,7 @@ function showHornetProfile(){
             clone.remove();
             cloneBlur.remove();
             seepRed.remove();
+            droplets.forEach(function(d){ d.el.remove(); });
         }
 
     }
