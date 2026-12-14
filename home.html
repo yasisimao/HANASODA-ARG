@@ -2068,44 +2068,46 @@ function showHornetProfile(){
         "block";
 
 
-    /* 縁を不規則にするため、中心と大きさのずれた楕円を重ねる */
-    const blobs = [
-        { dx: 0,  dy: 0,  sx: 1.00, sy: 1.00 },
-        { dx: -7, dy: -5, sx: 0.88, sy: 1.12 },
-        { dx: 8,  dy: -4, sx: 1.10, sy: 0.90 },
-        { dx: -5, dy: 7,  sx: 1.14, sy: 0.86 },
-        { dx: 6,  dy: 6,  sx: 0.92, sy: 1.08 },
-        { dx: -11, dy: 2, sx: 0.82, sy: 0.95 },
-        { dx: 11, dy: 1,  sx: 0.95, sy: 0.84 },
-        { dx: 1,  dy: -10, sx: 0.90, sy: 0.88 }
-    ];
+    /* 縁を不規則にするため、角度ごとに半径の違う多角形で切り抜く */
+    const centerPxX = centerX / 100 * cardRect.width;
+    const centerPxY = centerY / 100 * cardRect.height;
 
-    function maskFor(r, innerStop, outerStop){
-        return blobs.map(function(b){
-            const rx = Math.max(r * b.sx, 0);
-            const ry = Math.max(r * b.sy, 0);
-            return "radial-gradient(ellipse " + rx + "% " + ry +
-                "% at " + (centerX + b.dx * r / 100) + "% " +
-                (centerY + b.dy * r / 100) + "%, black " +
-                innerStop + "%, transparent " + outerStop + "%)";
-        }).join(", ");
+    const maxRadius = Math.max(
+        Math.hypot(centerPxX, centerPxY),
+        Math.hypot(cardRect.width - centerPxX, centerPxY),
+        Math.hypot(centerPxX, cardRect.height - centerPxY),
+        Math.hypot(cardRect.width - centerPxX, cardRect.height - centerPxY)
+    ) * 1.15;
+
+    function blobPolygon(radius, phase){
+        const points = [];
+        const steps = 56;
+        for(let i = 0; i < steps; i++){
+            const angle = i / steps * Math.PI * 2;
+            const wobble =
+                1
+                + 0.17 * Math.sin(3 * angle + 1.7 + phase)
+                + 0.12 * Math.sin(5 * angle + 0.4 - phase * 0.7)
+                + 0.09 * Math.sin(8 * angle + 2.9 + phase * 1.3)
+                + 0.05 * Math.sin(13 * angle + 0.8);
+            const r = Math.max(radius * wobble, 0);
+            const x = (centerPxX + Math.cos(angle) * r)
+                / cardRect.width * 100;
+            const y = (centerPxY + Math.sin(angle) * r)
+                / cardRect.height * 100;
+            points.push(x.toFixed(2) + "% " + y.toFixed(2) + "%");
+        }
+        return "polygon(" + points.join(", ") + ")";
     }
 
-    function setMasks(r){
-        const cloneMask = maskFor(r, 58, 82);
-        clone.style.webkitMaskImage = cloneMask;
-        clone.style.maskImage = cloneMask;
-        clone.style.webkitMaskComposite = "source-over";
-        clone.style.maskComposite = "add";
-
-        const redMask = maskFor(r * 1.05, 66, 92);
-        seepRed.style.webkitMaskImage = redMask;
-        seepRed.style.maskImage = redMask;
-        seepRed.style.webkitMaskComposite = "source-over";
-        seepRed.style.maskComposite = "add";
+    function setMasks(radius, phase){
+        clone.style.clipPath = blobPolygon(radius, phase);
+        clone.style.webkitClipPath = clone.style.clipPath;
+        seepRed.style.clipPath = blobPolygon(radius * 1.045 + 6, phase);
+        seepRed.style.webkitClipPath = seepRed.style.clipPath;
     }
 
-    setMasks(130);
+    setMasks(maxRadius, 0);
 
 
     const seepStart = performance.now();
@@ -2123,7 +2125,7 @@ function showHornetProfile(){
                 ? 2 * t * t
                 : 1 - Math.pow(-2 * t + 2, 2) / 2;
 
-        setMasks(130 - 145 * eased);
+        setMasks(maxRadius * (1 - eased), eased * 1.6);
 
         if(t < 1){
             requestAnimationFrame(seepFrame);
