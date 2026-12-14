@@ -1955,6 +1955,11 @@ function showHornetProfile(){
         / cardRect.height * 100;
 
 
+    /* 中身が替わってもカードの高さが変わらないように固定する
+       （画像が一瞬上に上がるのを防ぐ） */
+    card.style.minHeight = cardRect.height + "px";
+
+
     /* 切り替わる前のカードを複製して、上に重ねる */
     const clone = card.cloneNode(true);
 
