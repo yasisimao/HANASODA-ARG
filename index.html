@@ -1038,6 +1038,162 @@ footer{
 
 }
 
+
+/* =========================
+   公式サイト風デザイン（参考：きみしぬ公式）
+========================= */
+body{
+    background:#fbfcf9;
+}
+
+header{
+    background:rgba(255,255,255,0.82);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid #e3eadf;
+}
+
+nav a{
+    letter-spacing:0.18em;
+    font-size:12px;
+}
+
+/* ヒーロー：大きな薄文字のはみ出し＋縦書き帯 */
+.hero{
+    overflow:hidden;
+    background:linear-gradient(180deg,#ffffff 0%,#f2f7f0 100%);
+}
+
+.hero::after{
+    content:"Where Hope Blooms. Where Hope Blooms.";
+    position:absolute;
+    left:50%;
+    bottom:4%;
+    transform:translateX(-50%);
+    white-space:nowrap;
+    font-family:Georgia,"Times New Roman",serif;
+    font-size:clamp(56px,11vw,150px);
+    letter-spacing:0.04em;
+    color:rgba(91,140,105,0.13);
+    pointer-events:none;
+    z-index:0;
+}
+
+.hero > div{
+    position:relative;
+    z-index:1;
+}
+
+.hero-vertical{
+    position:absolute;
+    right:26px;
+    top:50%;
+    transform:translateY(-50%);
+    writing-mode:vertical-rl;
+    background:#1c1c1c;
+    color:#fff;
+    font-size:13px;
+    letter-spacing:0.35em;
+    padding:26px 10px;
+    z-index:2;
+}
+
+@media(max-width:768px){
+    .hero-vertical{
+        right:10px;
+        font-size:11px;
+        padding:18px 7px;
+    }
+}
+
+/* 見出し：大きな英語＋小さい日本語 */
+.story h2,
+.characters h2,
+.search-area h2,
+.news-heading h2{
+    font-family:Georgia,"Times New Roman","Yu Mincho",serif;
+    font-size:clamp(26px,4.5vw,40px);
+    font-weight:normal;
+    letter-spacing:0.22em;
+    color:#3f6b4f;
+    text-align:center;
+}
+
+h2 .h2-sub{
+    display:block;
+    margin-top:12px;
+    font-size:12px;
+    letter-spacing:0.4em;
+    color:#8aa58d;
+}
+
+/* セクション背景の色分け */
+.story{
+    background:linear-gradient(180deg,#eef5ee 0%,#f7faf4 100%);
+}
+
+.characters{
+    background:linear-gradient(180deg,#f4f7f2 0%,#eaf2ec 100%);
+}
+
+.search-section,
+.search-news{
+    background:#ffffff;
+}
+
+/* ずらして重ねた枠 */
+.story-box{
+    border:none;
+    background:rgba(255,255,255,0.85);
+    box-shadow:
+        0 0 0 1px #d8e2d4,
+        16px -16px 0 -1px #f7faf4,
+        16px -16px 0 0 #c9dec6;
+}
+
+.character-card{
+    box-shadow:
+        0 0 0 1px #d8e2d4,
+        16px -16px 0 -1px #eef4ee,
+        16px -16px 0 0 #c9dec6;
+}
+
+@media(max-width:768px){
+    .character-card{
+        box-shadow:0 0 0 1px #d8e2d4;
+    }
+    .story-box{
+        box-shadow:
+            0 0 0 1px #d8e2d4,
+            10px -10px 0 -1px #f7faf4,
+            10px -10px 0 0 #c9dec6;
+    }
+}
+
+/* 検索 */
+.search-box{
+    border-radius:999px;
+    overflow:hidden;
+    border-color:#cfdcc9;
+}
+
+.search-box button{
+    background:#4c7a58;
+    color:#fff;
+    letter-spacing:0.2em;
+}
+
+/* フッター色反転 */
+footer{
+    background:#33523d;
+    color:#eef4ee;
+    padding:50px 20px 60px;
+    text-align:center;
+    letter-spacing:0.15em;
+}
+
+footer a{
+    color:#eef4ee;
+}
 </style>
 <script>
 /* アカウント削除済みのセッションでは、通常トップへ戻す */
@@ -1089,6 +1245,7 @@ if (sessionStorage.getItem("HORNET_deleted") === "true") {
 ========================= -->
 
 <section class="hero">
+    <div class="hero-vertical">傷ついた少女と、彼女に手を差し伸べた少女の物語。</div>
 
     <div>
 
@@ -1117,7 +1274,8 @@ if (sessionStorage.getItem("HORNET_deleted") === "true") {
     <div class="story-inner">
 
         <h2>
-            繧｢繧峨せ縺ｿ
+            INTRODUCTION
+            <span class="h2-sub">- 繧｢繧峨せ縺ｿ -</span>
         </h2>
 
         <div class="story-box">
@@ -1155,7 +1313,7 @@ if (sessionStorage.getItem("HORNET_deleted") === "true") {
 <!-- SEARCH -->
 <section id="search" class="search-section">
 <div class="search-area">
-<h2>HANASODA Search</h2>
+<h2>SEARCH<span class="h2-sub">- 検索 -</span></h2>
 <form class="search-box" onsubmit="searchSite(event)"><input id="searchInput" type="search" placeholder="入力..." autocomplete="off"><button type="submit">検索</button></form>
 <div id="searchResult"></div>
 </div>
@@ -1172,6 +1330,7 @@ if (sessionStorage.getItem("HORNET_deleted") === "true") {
 
         <h2>
             CHARACTER
+            <span class="h2-sub">- 繧ｭ繝｣繝ｩ繧ｯ繧ｿ繝ｼ -</span>
         </h2>
 
 
