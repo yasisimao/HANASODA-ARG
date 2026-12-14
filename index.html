@@ -1195,6 +1195,142 @@ footer{
 footer a{
     color:#eef4ee;
 }
+
+/* =========================
+   キャラクター欄（きみしぬ公式風）
+========================= */
+.character-icons{
+    display:flex;
+    justify-content:center;
+    gap:18px;
+    margin:0 0 55px;
+}
+
+.character-icon{
+    width:64px;
+    height:64px;
+    border-radius:50%;
+    border:2px solid var(--icon-color,#999);
+    background:#fff;
+    padding:0;
+    overflow:hidden;
+    cursor:pointer;
+    opacity:.55;
+    transition:opacity .25s ease, transform .25s ease, box-shadow .25s ease;
+}
+
+.character-icon img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    object-position:top center;
+    transform:scale(1.6);
+    transform-origin:top center;
+    display:block;
+}
+
+.character-icon.active{
+    opacity:1;
+    transform:scale(1.12);
+    box-shadow:0 0 0 4px color-mix(in srgb, var(--icon-color) 25%, transparent);
+}
+
+.character-card{
+    --theme:#4c7a58;
+    background:transparent;
+    border:none;
+    box-shadow:none;
+    align-items:flex-start;
+}
+
+.character-image-area{
+    position:relative;
+}
+
+.character-image-area::before{
+    content:"";
+    position:absolute;
+    left:-8%;
+    bottom:-4%;
+    width:88%;
+    height:78%;
+    background:linear-gradient(160deg,#fdf6e3,#f7ecd2);
+    z-index:0;
+}
+
+.character-image-area::after{
+    content:"";
+    position:absolute;
+    right:-10%;
+    top:-4%;
+    width:88%;
+    height:78%;
+    background:linear-gradient(160deg,
+        color-mix(in srgb, var(--theme) 16%, #ffffff),
+        color-mix(in srgb, var(--theme) 34%, #ffffff));
+    z-index:0;
+    transition:background .4s ease;
+}
+
+.saki-image-wrap{
+    position:relative;
+    z-index:1;
+}
+
+.character-info{
+    display:flex;
+    flex-direction:column;
+    text-align:left;
+}
+
+.character-en{
+    order:-1;
+    color:var(--theme);
+    font-family:Georgia,"Times New Roman",serif;
+    letter-spacing:0.3em;
+    font-size:13px;
+    margin-bottom:10px;
+    transition:color .4s ease;
+}
+
+.character-info h3{
+    font-size:clamp(30px,4.5vw,44px);
+    letter-spacing:0.12em;
+    margin:0 0 26px;
+}
+
+.character-info p{
+    line-height:2.1;
+}
+
+.character-description{
+    margin-top:18px;
+}
+
+.character-arrow{
+    color:var(--theme,#999);
+}
+
+@media(max-width:768px){
+    .character-icons{
+        gap:14px;
+        margin-bottom:40px;
+    }
+    .character-icon{
+        width:56px;
+        height:56px;
+    }
+    .character-card{
+        box-shadow:none;
+        padding:30px 24px 45px;
+    }
+    .character-info{
+        text-align:left;
+    }
+    .character-info h3{
+        text-align:left;
+    }
+}
 </style>
 <script>
 /* アカウント削除済みのセッションでは、通常トップへ戻す */
@@ -1334,6 +1470,14 @@ if (sessionStorage.getItem("HORNET_deleted") === "true") {
             <span class="h2-sub">- 繧ｭ繝｣繝ｩ繧ｯ繧ｿ繝ｼ -</span>
         </h2>
 
+
+        
+        <div class="character-icons">
+            <button class="character-icon active" style="--icon-color:#4c7a58" onclick="goToCharacter(0)" aria-label="茅野咲希"><img src="saki.svg" alt=""></button>
+            <button class="character-icon" style="--icon-color:#d97b9c" onclick="goToCharacter(1)" aria-label="栗栖川妃梨"><img src="hina.svg" alt=""></button>
+            <button class="character-icon" style="--icon-color:#3a4a42" onclick="goToCharacter(2)" aria-label="にゃお"><img src="itsukineko.svg" alt=""></button>
+            <button class="character-icon" style="--icon-color:#d99a4e" onclick="goToCharacter(3)" aria-label="桜井麻耶"><img src="maya.svg" alt=""></button>
+        </div>
 
         <div class="character-slider">
 
@@ -1892,6 +2036,8 @@ function changeCharacter(direction){
 
 
     renderCharacterText();
+
+    syncCharacterTheme();
 
 }
 
@@ -2482,6 +2628,21 @@ document.addEventListener("click", function(e){
   el.addEventListener("pointercancel", cancel);
   el.addEventListener("contextmenu", function(e){ e.preventDefault(); });
 })();
+</script>
+<script>
+/* キャラアイコン・テーマカラー */
+const characterThemes = ["#4c7a58", "#d97b9c", "#3a4a42", "#d99a4e"];
+function syncCharacterTheme(){
+    document.getElementById("characterCard")
+        .style.setProperty("--theme", characterThemes[currentCharacter]);
+    document.querySelectorAll(".character-icon").forEach(function(el, i){
+        el.classList.toggle("active", i === currentCharacter);
+    });
+}
+function goToCharacter(i){
+    if(i === currentCharacter) return;
+    changeCharacter(i - currentCharacter);
+}
 </script>
 </body>
 </html>
