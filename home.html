@@ -1944,6 +1944,28 @@ h2 .h2-sub{
         padding-right:0;
     }
 }
+
+.hero-visual{
+    width:min(96vw,760px);
+    border-radius:0;
+}
+.hero-visual img{
+    object-fit:contain;
+}
+.hero-band{
+    top:0;
+    right:0;
+}
+@media(max-width:768px){
+    .hero-visual{
+        width:100vw;
+        margin-left:calc(50% - 50vw);
+    }
+    .hero-band{
+        top:0;
+        right:0;
+    }
+}
 </style>
 </head>
 
