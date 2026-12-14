@@ -1529,6 +1529,77 @@ h2 .h2-sub{
         border-radius:0 0 0 44px;
     }
 }
+
+/* =========================
+   INTRODUCTION（わたたべ風）
+========================= */
+.story{
+    background:
+        radial-gradient(420px 300px at 12% 30%, rgba(244,194,205,0.45), transparent 70%),
+        radial-gradient(520px 360px at 88% 70%, rgba(168,205,180,0.5), transparent 70%),
+        radial-gradient(300px 220px at 70% 15%, rgba(190,190,190,0.28), transparent 70%),
+        #fbfcf9;
+    overflow:hidden;
+}
+
+.story-inner{
+    display:grid;
+    grid-template-columns:1.15fr 0.85fr;
+    column-gap:40px;
+    align-items:start;
+    max-width:1100px;
+}
+
+.story h2{
+    grid-column:1 / -1;
+}
+
+.story-box{
+    background:transparent;
+    box-shadow:none;
+    padding:10px 0;
+    text-align:left;
+}
+
+.story-box p{
+    display:inline;
+    background:rgba(255,255,255,0.88);
+    -webkit-box-decoration-break:clone;
+    box-decoration-break:clone;
+    padding:3px 12px;
+    line-height:2.7;
+    font-size:15px;
+    letter-spacing:0.08em;
+}
+
+.story-box .accent-line{
+    color:var(--accent);
+}
+
+.story-visual{
+    width:100%;
+    max-height:560px;
+    object-fit:contain;
+    object-position:top center;
+    margin-top:-30px;
+    filter:drop-shadow(0 18px 30px rgba(60,90,70,0.18));
+}
+
+@media(max-width:768px){
+    .story-inner{
+        grid-template-columns:1fr;
+    }
+    .story-visual{
+        order:-1;
+        max-height:380px;
+        margin:-10px 0 25px auto;
+        width:72%;
+    }
+    .story-box p{
+        font-size:13.5px;
+        line-height:2.6;
+    }
+}
 </style>
 <script>
 /* アカウント削除済みのセッションでは、通常トップへ戻す */
@@ -1632,12 +1703,14 @@ if (sessionStorage.getItem("HORNET_deleted") === "true") {
                 初めての安らぎとなり、
                 少しずつ心を開いていく。<br><br>
 
-                これは、過去に傷ついた少女が、
-                <span class="garbled">蟶</span>望を見つける物語。
+                <span class="accent-line">これは、過去に傷ついた少女が、
+                <span class="garbled">蟶</span>望を見つける物語。</span>
 
             </p>
 
         </div>
+
+        <img class="story-visual" src="hina.svg" alt="栗栖川妃梨">
 
     </div>
 
