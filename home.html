@@ -872,7 +872,7 @@ footer{
 
     .characters{
 
-        padding:90px 15px 110px;
+        padding:90px 0 110px;
 
     }
 
@@ -892,7 +892,11 @@ footer{
 
     .character-card{
 
-        width:calc(100% - 70px);
+        width:100%;
+
+        border-left:none;
+
+        border-right:none;
 
         min-height:auto;
 
@@ -912,15 +916,15 @@ footer{
 
         width:100%;
 
-        height:300px;
+        height:440px;
 
     }
 
     .normal-character-image{
 
-        height:300px;
+        height:440px;
 
-        max-width:80vw;
+        max-width:92vw;
 
     }
 
@@ -950,9 +954,35 @@ footer{
 
     .character-arrow{
 
-        width:35px;
+        position:absolute;
 
-        font-size:20px;
+        top:50%;
+
+        transform:translateY(-50%);
+
+        z-index:5;
+
+        width:44px;
+
+        height:90px;
+
+        font-size:22px;
+
+        background:rgba(255,255,255,0.55);
+
+        border-radius:8px;
+
+    }
+
+    .character-arrow.left{
+
+        left:2px;
+
+    }
+
+    .character-arrow.right{
+
+        right:2px;
 
     }
 
