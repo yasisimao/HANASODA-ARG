@@ -1870,11 +1870,6 @@ function showHornetProfile(){
     clone.classList.remove("hornet-mode");
 
 
-    /* 縁をぼかすための、少し大きくぼかした複製 */
-    const cloneBlur = clone.cloneNode(true);
-    cloneBlur.style.filter = "blur(14px)";
-    cloneBlur.style.zIndex = "6";
-
 
     /* 縁の暗い赤 */
     const seepRed = document.createElement("div");
@@ -1882,7 +1877,6 @@ function showHornetProfile(){
 
 
     card.appendChild(seepRed);
-    card.appendChild(cloneBlur);
     card.appendChild(clone);
 
 
@@ -2017,7 +2011,6 @@ function showHornetProfile(){
             requestAnimationFrame(seepFrame);
         }else{
             clone.remove();
-            cloneBlur.remove();
             seepRed.remove();
         }
 
@@ -2026,7 +2019,6 @@ function showHornetProfile(){
     requestAnimationFrame(seepFrame);
         }else{
             clone.remove();
-            cloneBlur.remove();
             seepRed.remove();
             droplets.forEach(function(d){ d.el.remove(); });
         }
