@@ -353,6 +353,23 @@ nav a:hover{
 
 }
 
+/* 血が滲むマスク（HORNETへの切り替わり） */
+.blood-seep{
+    position:absolute;
+    inset:0;
+    pointer-events:none;
+}
+
+.blood-seep-red{
+    background:#5a0000;
+    z-index:5;
+}
+
+.blood-seep-black{
+    background:#111;
+    z-index:6;
+}
+
 
 /* =========================
    裏社会ボタン
@@ -1902,158 +1919,184 @@ function cancelSakiLongPress(){
 function showHornetProfile(){
 
     if(currentCharacter !== 0){
-
         return;
-
     }
 
 
     hornetMode = true;
 
-    const hornetImage =
-        document.getElementById(
-            "characterImage"
-        );
-
-    /* じわっと消えて、HORNETの立ち絵に替わる */
-    hornetImage.style.transition = "opacity .6s ease";
-
-    hornetImage.style.opacity = "0";
-
-    setTimeout(function(){
-
-        hornetImage.src = "hornet.svg";
-
-        hornetImage.alt = "HORNET";
-
-        hornetImage.style.opacity = "1";
-
-        setTimeout(function(){
-
-            hornetImage.style.transition = "";
-
-        },650);
-
-    },620);
-
     stopPressNoise();
 
-
-
-    /* カードを黒にする */
 
     const card =
         document.getElementById(
             "characterCard"
         );
 
-    card.classList.add(
-        "hornet-mode"
-    );
+
+    /* 外側から真ん中へ、血が滲むように黒が広がるマスク */
+    const seepRed = document.createElement("div");
+    seepRed.className = "blood-seep blood-seep-red";
+
+    const seepBlack = document.createElement("div");
+    seepBlack.className = "blood-seep blood-seep-black";
+
+    function setSeepMask(r){
+        const maskBlack =
+            "radial-gradient(ellipse 95% 95% at 50% 50%, transparent " +
+            r + "%, black " + (r + 20) + "%)";
+        const maskRed =
+            "radial-gradient(ellipse 95% 95% at 50% 50%, transparent " +
+            (r - 7) + "%, black " + (r + 13) + "%)";
+        seepBlack.style.webkitMaskImage = maskBlack;
+        seepBlack.style.maskImage = maskBlack;
+        seepRed.style.webkitMaskImage = maskRed;
+        seepRed.style.maskImage = maskRed;
+    }
+
+    setSeepMask(80);
+
+    card.appendChild(seepRed);
+    card.appendChild(seepBlack);
 
 
+    const seepStart = performance.now();
+    const seepDuration = 1500;
 
-    /* プロフィール演出 */
+    function seepFrame(now){
 
-    const info =
-        document.querySelector(
-            ".character-info"
+        const t = Math.min(
+            (now - seepStart) / seepDuration,
+            1
         );
 
-    info.classList.add(
-        "hornet-mode"
-    );
+        const eased =
+            t < 0.5
+                ? 2 * t * t
+                : 1 - Math.pow(-2 * t + 2, 2) / 2;
+
+        setSeepMask(80 - 105 * eased);
+
+        if(t < 1){
+            requestAnimationFrame(seepFrame);
+        }else{
+            applyHornetProfile();
+        }
+
+    }
+
+    requestAnimationFrame(seepFrame);
 
 
+    /* 黒に覆われたところで中身を替え、覆いを消して見せる */
+    function applyHornetProfile(){
 
-    /* 名前 */
+        const hornetImage =
+            document.getElementById(
+                "characterImage"
+            );
 
-    const name =
-        document.getElementById(
-            "characterName"
+        hornetImage.src = "hornet.svg";
+
+        hornetImage.alt = "HORNET";
+
+
+        card.classList.add(
+            "hornet-mode"
         );
 
-    name.textContent =
-        "HORNET";
 
-    name.classList.remove(
-        "pink-character"
-    );
+        const info =
+            document.querySelector(
+                ".character-info"
+            );
 
-
-
-    /* 英語 */
-
-    document
-        .getElementById(
-            "characterEn"
-        )
-        .textContent =
-        "CODE NAME : HORNET";
-
-
-
-    /* 職業 */
-
-    document
-        .getElementById(
-            "characterJob"
-        )
-        .textContent =
-        "殺し屋";
-
-
-
-    /* 識別番号 */
-
-    const birthday =
-        document.getElementById(
-            "characterBirthday"
+        info.classList.add(
+            "hornet-mode"
         );
 
-    birthday.textContent =
-        "識別番号：H-01";
 
-    birthday.style.display =
-        "block";
+        const name =
+            document.getElementById(
+                "characterName"
+            );
 
+        name.textContent =
+            "HORNET";
 
-
-    /* 身長を隠す */
-
-    document
-        .getElementById(
-            "characterHeight"
-        )
-        .style
-        .display =
-        "none";
-
-
-
-    /* 説明 */
-
-    document
-        .getElementById(
-            "characterDescription"
-        )
-        .textContent =
-        "感情を表に出すことは少なく、任務を淡々と遂行する。";
-
-
-
-    /* 武器 */
-
-    const likes =
-        document.getElementById(
-            "characterLikes"
+        name.classList.remove(
+            "pink-character"
         );
 
-    likes.textContent =
-        "武器：刃物";
 
-    likes.style.display =
-        "block";
+        document
+            .getElementById(
+                "characterEn"
+            )
+            .textContent =
+            "CODE NAME : HORNET";
+
+
+        document
+            .getElementById(
+                "characterJob"
+            )
+            .textContent =
+            "殺し屋";
+
+
+        const birthday =
+            document.getElementById(
+                "characterBirthday"
+            );
+
+        birthday.textContent =
+            "識別番号：H-01";
+
+        birthday.style.display =
+            "block";
+
+
+        document
+            .getElementById(
+                "characterHeight"
+            )
+            .style
+            .display =
+            "none";
+
+
+        document
+            .getElementById(
+                "characterDescription"
+            )
+            .textContent =
+            "感情を表に出すことは少なく、任務を淡々と遂行する。";
+
+
+        const likes =
+            document.getElementById(
+                "characterLikes"
+            );
+
+        likes.textContent =
+            "武器：刃物";
+
+        likes.style.display =
+            "block";
+
+
+        seepRed.style.transition = "opacity .9s ease";
+        seepBlack.style.transition = "opacity .9s ease";
+        seepRed.style.opacity = "0";
+        seepBlack.style.opacity = "0";
+
+        setTimeout(function(){
+            seepRed.remove();
+            seepBlack.remove();
+        },950);
+
+    }
 
 }
 
