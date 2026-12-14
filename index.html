@@ -1994,7 +1994,7 @@ function searchSite(event){
         return;
     }
     for(const key in pages){
-        if(keyword === key.toLowerCase()){
+        if(keyword === key.replace(/[\s　]+/g, "").toLowerCase()){
             const stage = stageKeys[key];
             if(stage === 1 && !peelDone(1)){
                 /* 「咲希」の検索でその場で剥がれる */
