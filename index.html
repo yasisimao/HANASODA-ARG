@@ -2070,6 +2070,46 @@ html,body{
 .character-card.hornet-mode .character-image-area::after{
     display:none;
 }
+
+/* 矢印ボタンなし・タイトル中央・キャラ順序 */
+.character-arrow{
+    display:none;
+}
+
+.story h2,.characters h2,.search-area h2,.news-heading h2{
+    text-align:center;
+    padding-right:0;
+}
+
+.story h2 .h2-sub,.characters h2 .h2-sub,.search-area h2 .h2-sub,.news-heading h2 .h2-sub{
+    position:static;
+    display:block;
+    writing-mode:horizontal-tb;
+    text-align:center;
+    border:none;
+    margin-top:10px;
+    font-size:13px;
+    letter-spacing:0.35em;
+}
+
+.character-card{
+    flex-direction:column;
+    align-items:center;
+}
+
+.character-info{
+    display:contents;
+}
+
+.character-info .character-en{order:1;}
+.character-info h3{order:2;text-align:center;}
+.character-image-area{order:3;}
+.character-info p{order:4;width:min(640px,100%);}
+.character-info .underworld-button{order:5;}
+
+.character-card.hornet-mode{
+    background:#111;
+}
 </style>
 <script>
 /* アカウント削除済みのセッションでは、通常トップへ戻す */
