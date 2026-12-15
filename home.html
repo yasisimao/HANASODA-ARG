@@ -2352,6 +2352,26 @@ html,body{
     margin:3px 14px 3px 0;
     line-height:1.9;
 }
+
+/* 上3項目は横並び */
+.character-card{
+    flex-direction:row;
+    flex-wrap:wrap;
+    justify-content:center;
+}
+
+.character-info .character-en,
+.character-info h3,
+.character-image-area,
+.character-info #characterDescription,
+.character-info #characterLikes,
+.character-info .underworld-button{
+    flex:0 0 100%;
+}
+
+.character-info #characterLikes{
+    text-align:center;
+}
 </style>
 </head>
 
