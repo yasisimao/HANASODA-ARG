@@ -1842,6 +1842,64 @@ h2 .h2-sub{
         right:0;
     }
 }
+
+/* 見出し特大・INTRODUCTION画像小・黒帯隙間・検索統一 */
+.story h2,.characters h2,.search-area h2,.news-heading h2{
+    font-size:clamp(52px,12.5vw,118px);
+    letter-spacing:0.03em;
+    white-space:nowrap;
+}
+
+.hero-band{
+    right:14px;
+}
+
+.story-visual-bg{
+    top:400px;
+    right:0;
+    width:min(52%,620px);
+}
+
+.story-box{
+    margin-top:30px;
+    max-width:760px;
+}
+
+.search-section,.search-news{
+    padding:0 20px 100px;
+}
+
+.search-area{
+    max-width:1100px;
+    margin:0 auto;
+    padding:55px 0 75px;
+    text-align:left;
+}
+
+.search-box{
+    max-width:620px;
+    margin:0 auto;
+}
+
+@media(max-width:768px){
+    .story h2,.characters h2,.search-area h2,.news-heading h2{
+        font-size:50px;
+        padding-right:44px;
+    }
+    .hero-band{
+        right:12px;
+    }
+    .story-visual-bg{
+        top:430px;
+        width:60%;
+    }
+    .story-box{
+        margin-top:20px;
+    }
+    .search-area{
+        padding:45px 0 55px;
+    }
+}
 </style>
 <script>
 /* アカウント削除済みのセッションでは、通常トップへ戻す */
