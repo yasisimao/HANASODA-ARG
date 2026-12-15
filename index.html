@@ -2060,6 +2060,11 @@ html,body{
     text-combine-upright:all;
     -webkit-text-combine:horizontal;
 }
+
+.hero-band.band-white{
+    background:#fff;
+    color:#222;
+}
 </style>
 <script>
 /* アカウント削除済みのセッションでは、通常トップへ戻す */
@@ -3415,12 +3420,12 @@ function goToCharacter(i){
     var band=document.getElementById("heroBand");
     var bandTexts=[
         '咲希、<span class="band-red"><span class="band-if">IF</span>ルート</span>からの脱出',
-        '過去も<span class="band-red">未来</span>も、二人で'
+        '過去も未来も、ふたりで'
     ];
     var cur=0, timer=null;
     function show(i){
         cur=i;
-        if(band){ band.innerHTML=bandTexts[cur] || bandTexts[0]; }
+        if(band){ band.innerHTML=bandTexts[cur] || bandTexts[0]; band.classList.toggle("band-white", cur===1); }
         imgs.forEach(function(el,j){ el.classList.toggle("active", j===cur); });
         dots.forEach(function(el,j){ el.classList.toggle("active", j===cur); });
     }
