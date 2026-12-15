@@ -2218,6 +2218,18 @@ html,body{
         margin-right:auto;
     }
 }
+
+/* 見出しさらに特大（わたたべ級） */
+.story h2,.characters h2,.search-area h2,.news-heading h2{
+    font-size:clamp(72px,15vw,168px);
+    line-height:0.98;
+}
+
+@media(max-width:768px){
+    .story h2,.characters h2,.search-area h2,.news-heading h2{
+        font-size:15.5vw;
+    }
+}
 </style>
 </head>
 
@@ -2310,7 +2322,7 @@ html,body{
     <div class="story-inner">
 
         <h2>
-            INTRODUCTION
+            Intro<br>duction
             <span class="h2-sub">- あらすじ -</span>
         </h2>
 
