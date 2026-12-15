@@ -2188,6 +2188,23 @@ html,body{
         padding:16px 2px;
     }
 }
+
+/* 右空白の原因になる横はみ出しを止める */
+html,body{
+    width:100%;
+    max-width:100%;
+    overflow-x:clip;
+}
+
+.hero,.story,.characters,.search-section,.search-news,footer{
+    max-width:100vw;
+    overflow-x:clip;
+}
+
+.story h2,.characters h2,.search-area h2,.news-heading h2{
+    max-width:100%;
+    overflow:hidden;
+}
 </style>
 </head>
 
