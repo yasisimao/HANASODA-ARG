@@ -2313,6 +2313,37 @@ html,body{
 .character-card.hornet-mode{
     background:#111;
 }
+
+/* プロフィール項目（わたなれ風タグ） */
+.character-info #characterDescription{order:4;}
+.character-info #characterJob,
+.character-info #characterBirthday,
+.character-info #characterHeight,
+.character-info #characterLikes{
+    order:5;
+    width:auto;
+    margin:6px 14px 6px 0;
+    font-size:14px;
+}
+
+.character-info #characterJob::before,
+.character-info #characterBirthday::before,
+.character-info #characterHeight::before,
+.character-info #characterLikes::before{
+    display:inline-block;
+    background:var(--theme,#4c7a58);
+    color:#fff;
+    padding:2px 10px;
+    margin-right:10px;
+    border-radius:2px;
+    font-size:12px;
+    letter-spacing:0.1em;
+}
+
+.character-info #characterJob::before{content:"肩書き";}
+.character-info #characterBirthday::before{content:"誕生日";}
+.character-info #characterHeight::before{content:"身長";}
+.character-info #characterLikes::before{content:"好きなもの";}
 </style>
 </head>
 
@@ -2565,12 +2596,12 @@ html,body{
 
 
                     <p id="characterBirthday">
-                        誕生日：5月4日
+                        5月4日
                     </p>
 
 
                     <p id="characterHeight">
-                        身長：158㎝
+                        158㎝
                     </p>
 
 
@@ -2585,7 +2616,7 @@ html,body{
 
                     <p id="characterLikes">
 
-                        好きなもの：甘いもの、猫、妃梨
+                        甘いもの、猫、妃梨
 
                     </p>
 
@@ -2748,14 +2779,14 @@ const characters = [
         name:"茅野 咲希",
         en:"SAKI KAYANO",
         job:"大学2年生",
-        birthday:"誕生日：5月4日",
-        height:"身長：158㎝",
+        birthday:"5月4日",
+        height:"158㎝",
 
         description:
         "クールで冷静。どこか近寄りがたい空気を纏い、必要以上に他人と関わろうとはしない。「あの事件」をきっかけに、施設で暮らしていた過去を持つ。妃梨とは恋人同士。",
 
         likes:
-        "好きなもの：甘いもの、猫、妃梨",
+        "甘いもの、猫、妃梨",
 
         pink:false
     },
@@ -2766,14 +2797,14 @@ const characters = [
         name:"栗栖川 妃梨",
         en:"HINA KURISUGAWA",
         job:"大学2年生",
-        birthday:"誕生日：7月24日",
-        height:"身長：156㎝",
+        birthday:"7月24日",
+        height:"156㎝",
 
         description:
         "明るく人懐っこく、芯の強い性格。実は裕福な栗栖川家のお嬢様だが、本人はいたって普通の感覚で過ごしている。咲希とは恋人同士。 父が大事にしていた絵本『風の王子と七つの誓い』を今でも大切にしており、七つの誓いを暗記している。",
 
         likes:
-        "好きなもの：咲希、カフェ、おしゃれ",
+        "咲希、カフェ、おしゃれ",
 
         pink:true
     },
@@ -2801,14 +2832,14 @@ const characters = [
         name:"桜井 麻耶",
         en:"MAYA SAKURAI",
         job:"花屋の店長",
-        birthday:"誕生日：9月15日",
-        height:"身長：168cm",
+        birthday:"9月15日",
+        height:"168cm",
 
         description:
         "おっとり、ちょっと天然。人懐っこく感情豊かな大型犬系。",
 
         likes:
-        "好きなもの：植物、猫、ブラウン",
+        "植物、猫、ブラウン",
 
         pink:true
     }
