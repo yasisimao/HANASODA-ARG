@@ -2199,6 +2199,29 @@ html,body{
         letter-spacing:0;
     }
 }
+
+/* HORNET欄・依頼ボタン */
+.character-card.hornet-mode #characterJob,
+.character-card.hornet-mode #characterBirthday,
+.character-card.hornet-mode #characterLikes{
+    display:none;
+}
+
+.character-card.hornet-mode #characterDescription{
+    text-align:center;
+}
+
+.character-info .underworld-button{
+    flex:0 0 auto;
+    width:auto;
+    padding:10px 34px;
+    margin:18px auto 0;
+    text-align:center;
+}
+
+#characterImage{
+    touch-action:pan-y;
+}
 </style>
 <script>
 /* アカウント削除済みのセッションでは、通常トップへ戻す */
@@ -3214,7 +3237,7 @@ function showHornetProfile(){
 
 
     const seepStart = performance.now();
-    const seepDuration = 1700;
+    const seepDuration = 900;
 
     function seepFrame(now){
 
@@ -3282,13 +3305,11 @@ characterImage.addEventListener(
     "touchstart",
     function(e){
 
-        e.preventDefault();
-
         startSakiLongPress();
 
     },
     {
-        passive:false
+        passive:true
     }
 );
 
