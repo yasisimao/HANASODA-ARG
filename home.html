@@ -2318,7 +2318,7 @@ html,body{
 
         
         <div class="hero-visual" id="heroVisual">
-            <div class="hero-band">咲希、<span class="band-red"><span class="band-if">IF</span>ルート</span>からの脱出</div>
+            <div class="hero-band" id="heroBand">咲希、<span class="band-red"><span class="band-if">IF</span>ルート</span>からの脱出</div>
             <img src="keyvisual1.svg" alt="花咲く場所で希望を育てて キービジュアル" class="active">
             <img src="keyvisual2.svg" alt="Memories キービジュアル">
         </div>
@@ -3593,9 +3593,15 @@ function goToCharacter(i){
 (function(){
     var imgs=document.querySelectorAll("#heroVisual img");
     var dots=document.querySelectorAll("#heroDots .hero-dot");
+    var band=document.getElementById("heroBand");
+    var bandTexts=[
+        '咲希、<span class="band-red"><span class="band-if">IF</span>ルート</span>からの脱出',
+        '過去も<span class="band-red">未来</span>も、二人で'
+    ];
     var cur=0, timer=null;
     function show(i){
         cur=i;
+        if(band){ band.innerHTML=bandTexts[cur] || bandTexts[0]; }
         imgs.forEach(function(el,j){ el.classList.toggle("active", j===cur); });
         dots.forEach(function(el,j){ el.classList.toggle("active", j===cur); });
     }
