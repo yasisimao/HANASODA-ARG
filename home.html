@@ -2230,6 +2230,19 @@ html,body{
         font-size:15.5vw;
     }
 }
+
+/* 横スクロール再発防止 */
+html,body{
+    overflow-x:hidden;
+    position:relative;
+    width:100%;
+}
+
+@media(max-width:768px){
+    .story h2,.characters h2,.search-area h2,.news-heading h2{
+        font-size:13.2vw;
+    }
+}
 </style>
 </head>
 
