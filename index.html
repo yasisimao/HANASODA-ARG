@@ -2186,6 +2186,28 @@ html,body{
         font-size:10px;
     }
 }
+
+@media(max-width:768px){
+    .character-card{
+        padding-left:8px;
+        padding-right:8px;
+    }
+    .character-info #characterJob,
+    .character-info #characterBirthday,
+    .character-info #characterHeight{
+        font-size:10px;
+        margin:3px 4px 3px 0;
+        letter-spacing:0;
+    }
+    .character-info #characterJob::before,
+    .character-info #characterBirthday::before,
+    .character-info #characterHeight::before{
+        padding:2px 4px;
+        margin-right:3px;
+        font-size:9px;
+        letter-spacing:0;
+    }
+}
 </style>
 <script>
 /* アカウント削除済みのセッションでは、通常トップへ戻す */
