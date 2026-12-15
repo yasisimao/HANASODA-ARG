@@ -2243,6 +2243,21 @@ html,body{
         font-size:13.2vw;
     }
 }
+
+/* HORNET時は背景四角なし・ルビ・黒帯赤文字 */
+.character-card.hornet-mode::before,
+.character-card.hornet-mode::after{
+    display:none;
+}
+
+.story-box rt{
+    font-size:0.5em;
+    letter-spacing:0.08em;
+}
+
+.hero-band .band-red{
+    color:#e05a41;
+}
 </style>
 </head>
 
@@ -2292,13 +2307,13 @@ html,body{
 ========================= -->
 
 <section class="hero">
-    <div class="hero-vertical">咲希、IFルートからの脱出</div>
+    <div class="hero-vertical">咲希、<span class="band-red">IFルート</span>からの脱出</div>
 
     <div>
 
         
         <div class="hero-visual" id="heroVisual">
-            <div class="hero-band">咲希、IFルートからの脱出</div>
+            <div class="hero-band">咲希、<span class="band-red">IFルート</span>からの脱出</div>
             <img src="keyvisual1.svg" alt="花咲く場所で希望を育てて キービジュアル" class="active">
             <img src="keyvisual2.svg" alt="Memories キービジュアル">
         </div>
@@ -2343,10 +2358,10 @@ html,body{
 
             <p>
 
-                孤独と後悔を抱えながら生きる茅野咲希(かやのさき)。<br>
+                孤独と後悔を抱えながら生きる<ruby>茅野咲希<rt>かやのさき</rt></ruby>。<br>
 
                 彼女の前に現れたのは、
-                太陽のように明るい栗栖川妃梨(くりすがわひな)だった。<br>
+                太陽のように明るい<ruby>栗栖川妃梨<rt>くりすがわひな</rt></ruby>だった。<br>
 
                 過去に囚われ続ける咲希を、
                 妃梨はそばで支えようと決意する。<br>
@@ -2758,6 +2773,8 @@ let hornetMode = false;
 
 function changeCharacter(direction){
 
+    document.getElementById("characterCard").classList.remove("hornet-mode");
+
     currentCharacter += direction;
 
 
@@ -3085,6 +3102,8 @@ function showHornetProfile(){
 
 
     hornetMode = true;
+
+    document.getElementById("characterCard").classList.add("hornet-mode");
 
     stopPressNoise();
 
