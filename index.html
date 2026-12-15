@@ -2169,6 +2169,23 @@ html,body{
 .character-info #characterLikes{
     text-align:center;
 }
+
+@media(max-width:768px){
+    .character-info #characterJob,
+    .character-info #characterBirthday,
+    .character-info #characterHeight{
+        font-size:11px;
+        margin:3px 6px 3px 0;
+        white-space:nowrap;
+    }
+    .character-info #characterJob::before,
+    .character-info #characterBirthday::before,
+    .character-info #characterHeight::before{
+        padding:2px 6px;
+        margin-right:5px;
+        font-size:10px;
+    }
+}
 </style>
 <script>
 /* アカウント削除済みのセッションでは、通常トップへ戻す */
