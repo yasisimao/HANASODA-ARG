@@ -1908,6 +1908,19 @@ h2 .h2-sub{
         padding-right:40px;
     }
 }
+
+/* 背景は全体で固定 */
+body{
+    background:
+        radial-gradient(700px 500px at 15% 20%, rgba(244,194,205,0.35), transparent 70%),
+        radial-gradient(800px 560px at 85% 80%, rgba(168,205,180,0.42), transparent 70%),
+        #fbfcf9;
+    background-attachment:fixed;
+}
+
+.hero,.story,.characters,.search-section,.search-news,#news{
+    background:transparent;
+}
 </style>
 <script>
 /* アカウント削除済みのセッションでは、通常トップへ戻す */
