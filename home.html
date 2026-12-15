@@ -2110,6 +2110,84 @@ html,body{
     max-width:1100px;
     box-sizing:border-box;
 }
+
+/* NEWS（きみしぬ風）＋右空白解消 */
+#news .news-area{
+    background:transparent;
+    border:none;
+    border-radius:0;
+    padding:55px 0 60px;
+}
+
+#news .news-main{
+    background:transparent;
+    border:none;
+}
+
+#news .news-main a{
+    display:flex;
+    gap:26px;
+    align-items:baseline;
+    padding:20px 4px;
+    border-bottom:1px solid #cfe0d2;
+    color:#2b2b2b;
+    font-size:14px;
+    line-height:1.9;
+    text-decoration:none;
+}
+
+#news .news-date{
+    flex:0 0 auto;
+    color:#3f7a55;
+    font-family:"Cormorant Infant",serif;
+    font-size:15px;
+    letter-spacing:0.12em;
+}
+
+.news-more{
+    display:flex;
+    align-items:center;
+    justify-content:flex-end;
+    gap:14px;
+    margin-top:30px;
+    color:#3f7a55;
+    text-decoration:none;
+    font-family:"Cormorant Infant",serif;
+    letter-spacing:0.3em;
+    font-size:14px;
+}
+
+.news-more::after{
+    content:"";
+    width:64px;
+    height:1px;
+    background:#3f7a55;
+}
+
+.news-more .more-circle{
+    width:10px;
+    height:10px;
+    border:1px solid #3f7a55;
+    border-radius:50%;
+    margin-left:-8px;
+}
+
+@media(max-width:768px){
+    .hero{
+        padding-left:0;
+        padding-right:0;
+    }
+    .hero-visual{
+        width:100%;
+        margin-left:0;
+        margin-right:0;
+    }
+    #news .news-main a{
+        flex-direction:column;
+        gap:4px;
+        padding:16px 2px;
+    }
+}
 </style>
 </head>
 
@@ -2465,23 +2543,30 @@ html,body{
 
             <div class="news-main">
                 <a href="はなそだcomico.html">
+                    <span class="news-date">2026.03.23</span><span>
                     【新作公開】“何気ない昼休み”に隠れた距離の変化　縦読み漫画『花咲く場所で希望を育てて〜高校昼休み編〜』が公開
-                </a>
+                </span></a>
                 <a href="はなそだデート編.html">
+                    <span class="news-date">2026.08.09</span><span>
                     【新作公開】ノベルゲーム『花咲く場所で希望を育てて〜高校デート編〜』が公開
-                </a>
+                </span></a>
                 <a href="はなそだTikTok.html">
+                    <span class="news-date">2026.05.30</span><span>
                     【お知らせ】『花咲く場所で希望を育てて』公式TikTokアカウントが開設
-                </a>
+                </span></a>
                 <a href="やさいーズ.html">
+                    <span class="news-date">2026.01.21</span><span>
                     【話題】“意味がわからないのに使いたくなる”　ふざけすぎたLINEスタンプ『おかしなやさいーズ』が登場
-                </a>
+                </span></a>
                 <a href="Hanasoda!ニュース.html">
+                    <span class="news-date">2009.05.08</span><span>
                     【速報】自宅で両親死亡、5歳女児を保護　近隣住民が通報
-                </a>
+                </span></a>
             </div>
 
         </div>
+
+        <a class="news-more" href="Hanasoda!ニュース.html">MORE<span class="more-circle"></span></a>
 
     </div>
 
