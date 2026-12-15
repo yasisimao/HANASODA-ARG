@@ -1921,6 +1921,65 @@ body{
 .hero,.story,.characters,.search-section,.search-news,#news{
     background:transparent;
 }
+
+/* 中央寄せ・INTRODUCTION可読性・ニュース文字色 */
+html,body{
+    overflow-x:hidden;
+}
+
+.hero,.story,.characters,.search-section,.search-news{
+    width:100%;
+    margin-left:auto;
+    margin-right:auto;
+}
+
+.story-inner,.characters-inner,.search-area,.news-area{
+    margin-left:auto;
+    margin-right:auto;
+}
+
+.story-box{
+    width:min(680px,100%);
+    max-width:100%;
+    box-sizing:border-box;
+}
+
+.story-box p{
+    max-width:100%;
+    overflow-wrap:anywhere;
+    word-break:normal;
+}
+
+#news .news-area{
+    background:rgba(255,255,255,0.88);
+    border:1px solid #d8e2d4;
+    border-radius:0 0 0 64px;
+}
+
+#news .news-heading h2{
+    color:#222;
+}
+
+#news .news-main a{
+    color:#333;
+    border-bottom:1px solid #dde5da;
+}
+
+@media(max-width:768px){
+    .story-box{
+        width:100%;
+        padding-right:6px;
+    }
+    .story-box p{
+        font-size:13px;
+        line-height:2.5;
+        letter-spacing:0.04em;
+    }
+    .story-visual-bg{
+        width:56%;
+        opacity:0.92;
+    }
+}
 </style>
 <script>
 /* アカウント削除済みのセッションでは、通常トップへ戻す */
