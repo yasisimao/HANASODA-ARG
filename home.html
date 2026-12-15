@@ -2418,6 +2418,22 @@ html,body{
     flex:0 0 auto;
     width:auto;
 }
+
+@media(max-width:768px){
+    .character-info #characterJob,
+    .character-info #characterBirthday,
+    .character-info #characterHeight{
+        font-size:13px;
+        margin:4px 10px 4px 0;
+    }
+    .character-info #characterJob::before,
+    .character-info #characterBirthday::before,
+    .character-info #characterHeight::before{
+        padding:2px 8px;
+        margin-right:7px;
+        font-size:11px;
+    }
+}
 </style>
 </head>
 
