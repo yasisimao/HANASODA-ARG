@@ -3344,6 +3344,16 @@ characterImage.addEventListener(
 
 
 
+/* 「咲希」の検索結果を押したときに剥がれる */
+function peelStage1(){
+    if(!peelDone(1)){
+        sessionStorage.setItem("PEEL_1", "true");
+        if(!hornetMode){
+            renderCharacterText();
+        }
+    }
+}
+
 /* SEARCH */
 function searchSite(event){
     event.preventDefault();
@@ -3359,12 +3369,8 @@ function searchSite(event){
     for(const key in pages){
         if(keyword === key.replace(/[\s　]+/g, "").toLowerCase()){
             const stage = stageKeys[key];
-            if(stage === 1 && !peelDone(1)){
-                /* 「咲希」の検索でその場で剥がれる */
-                sessionStorage.setItem("PEEL_1", "true");
-                if(!hornetMode){
-                    renderCharacterText();
-                }
+            if(stage === 1){
+                /* 「咲希」は検索結果を押したら剥がれる（下のリンクのonclick） */
             }else if(stage){
                 /* それ以外は、検索したあと行き先のページを見たら剥がれる */
                 sessionStorage.setItem("SEARCHED_" + stage, "true");
@@ -3373,7 +3379,7 @@ function searchSite(event){
                 /* 猫のカードを表示してからキャラクター欄へ */
                 result.innerHTML = '<a href="#characters" onclick="changeCharacter(2 - currentCharacter)">「' + key + '」のページを見る</a>';
             }else{
-                result.innerHTML = '<a href="' + pages[key] + '">「' + key + '」のページを見る</a>';
+                result.innerHTML = '<a href="' + pages[key] + '"' + (stage === 1 ? ' onclick="peelStage1()"' : '') + '>「' + key + '」のページを見る</a>';
             }
             return;
         }
