@@ -2404,12 +2404,6 @@ html,body{
 }
 
 /* HORNET欄・依頼ボタン */
-.character-card.hornet-mode #characterJob,
-.character-card.hornet-mode #characterBirthday,
-.character-card.hornet-mode #characterLikes{
-    display:none;
-}
-
 .character-card.hornet-mode #characterDescription{
     text-align:center;
 }
@@ -2424,6 +2418,30 @@ html,body{
 
 #characterImage{
     touch-action:pan-y;
+}
+
+/* HORNET欄はタグなし・縦並び中央 */
+.character-card.hornet-mode #characterEn{
+    display:none;
+}
+
+.character-card.hornet-mode #characterJob,
+.character-card.hornet-mode #characterBirthday,
+.character-card.hornet-mode #characterHeight,
+.character-card.hornet-mode #characterLikes{
+    display:block;
+    flex:0 0 100%;
+    width:100%;
+    text-align:center;
+    margin:4px 0;
+}
+
+.character-card.hornet-mode #characterJob::before,
+.character-card.hornet-mode #characterBirthday::before,
+.character-card.hornet-mode #characterHeight::before,
+.character-card.hornet-mode #characterLikes::before{
+    display:none;
+    content:none;
 }
 </style>
 </head>
@@ -3380,19 +3398,14 @@ function showHornetProfile(){
         );
 
     birthday.textContent =
-        "識別番号：H-01";
+        "コードネーム：HORNET";
 
     birthday.style.display =
         "block";
 
 
-    document
-        .getElementById(
-            "characterHeight"
-        )
-        .style
-        .display =
-        "none";
+    document.getElementById("characterHeight").textContent = "識別番号：H-01";
+    document.getElementById("characterHeight").style.display = "block";
 
 
     document
@@ -3400,7 +3413,7 @@ function showHornetProfile(){
             "characterDescription"
         )
         .textContent =
-        "感情を表に出すことは少なく、任務を淡々と遂行する。";
+        "単独行動に特化した実働要員。卓越した身体能力と瞬間判断力を持ち、標的に気付かれることなく任務を完遂する。無駄のない動作と極めて低い感情表出により、ターゲットへの干渉リスクは最小限。";
 
 
     const likes =
