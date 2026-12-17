@@ -2275,6 +2275,18 @@ html,body{
 .search-box input{
     font-size:16px;
 }
+
+/* 英語名はローマ字ルビに */
+.character-en{
+    display:none;
+}
+
+#characterName ruby rt{
+    font-family:"Cormorant Infant",serif;
+    font-size:13px;
+    letter-spacing:0.25em;
+    color:var(--theme,#4c7a58);
+}
 </style>
 <script>
 /* アカウント削除済みのセッションでは、通常トップへ戻す */
@@ -2754,7 +2766,7 @@ function renderCharacterText(){
         document.getElementById("characterName");
 
     name.innerHTML =
-        segsHTML(character.name);
+        "<ruby>" + segsHTML(character.name) + "<rt>" + character.en + "</rt></ruby>";
 
     name.classList.toggle(
         "pink-character",
@@ -2802,7 +2814,7 @@ function renderCharacterText(){
             "characterDescription"
         )
         .innerHTML =
-        segsHTML(character.description);
+        segsHTML(character.description).replace(/([。、])/g, "$1<br>").replace(/<br>$/, "");
 
     const likes =
         document.getElementById(
