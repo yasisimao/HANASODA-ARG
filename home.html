@@ -2497,6 +2497,31 @@ html,body{
         color-mix(in srgb, var(--theme2,#7fc4d8) 18%, #ffffff),
         color-mix(in srgb, var(--theme2,#7fc4d8) 38%, #ffffff));
 }
+
+/* HORNET欄の隙間を詰める */
+.character-card.hornet-mode .character-image-area{
+    min-height:0;
+    height:auto;
+}
+
+.character-card.hornet-mode #characterImage{
+    max-height:440px;
+    width:auto;
+    margin:0 auto;
+}
+
+.character-card.hornet-mode #characterDescription{
+    margin:10px 0 14px;
+    line-height:1.9;
+}
+
+.character-card.hornet-mode #characterJob,
+.character-card.hornet-mode #characterBirthday,
+.character-card.hornet-mode #characterHeight,
+.character-card.hornet-mode #characterLikes{
+    margin:2px 0;
+    line-height:1.6;
+}
 </style>
 </head>
 
@@ -3467,8 +3492,8 @@ function showHornetProfile(){
         .getElementById(
             "characterDescription"
         )
-        .textContent =
-        "単独行動に特化した実働要員。卓越した身体能力と瞬間判断力を持ち、標的に気付かれることなく任務を完遂する。無駄のない動作と極めて低い感情表出により、ターゲットへの干渉リスクは最小限。";
+        .innerHTML =
+        "単独行動に特化した実働要員。<br>卓越した身体能力と瞬間判断力を持ち、標的に気付かれることなく任務を完遂する。<br>無駄のない動作と極めて低い感情表出により、ターゲットへの干渉リスクは最小限。";
 
 
     const likes =
