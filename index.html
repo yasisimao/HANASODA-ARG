@@ -3619,6 +3619,7 @@ function syncCharacterTheme(){
         el.classList.toggle("active", i === currentCharacter);
     });
 }
+syncCharacterTheme();
 function goToCharacter(i){
     if(i === currentCharacter) return;
     changeCharacter(i - currentCharacter);
