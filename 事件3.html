@@ -2,19 +2,32 @@
 <html lang="ja">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Hanasoda!ニュース</title>
    <style>
-    body { font-family: 'Helvetica', sans-serif; background-color: #1a1a1a; color: #fdfaf6; margin:0; padding:0; }
-    header { background-color: #222; padding:20px; text-align:center; }
-    header h1 { margin:0; font-size:28px; color:#fdfaf6; }
-    main { display:flex; max-width:1000px; margin:20px auto; gap:30px; padding: 0 20px; }
-    article { flex:3; background-color:#1f1f1f; padding:20px; border-radius:5px; line-height:1.6; text-align:left; }
-    article h2 { font-size:24px; margin-bottom:15px; }
-    aside { flex:1; background-color:#2a2a2a; padding:15px; border-radius:5px; }
-    aside h3 { font-size:18px; margin-bottom:10px; }
-    a { color: #c97b84; text-decoration: underline; }
-    .hidden { display: none; }
-    .message { text-align:center; padding:50px; font-size:20px; color:#c97b84; }
+    *{box-sizing:border-box}
+    body{font-family:"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;background:#fff;color:#333;margin:0;padding:0}
+    header{background:#fff;border-bottom:1px solid #e5e5e5;padding:14px 20px;text-align:left}
+    header h1{margin:0;font-size:26px;font-weight:900;color:#333;letter-spacing:-.02em}
+    header h1::first-letter{color:#e60012}
+    main{display:flex;max-width:1080px;margin:0 auto;gap:40px;padding:28px 20px 60px}
+    article{flex:1;min-width:0;max-width:720px;line-height:1.9;text-align:left;font-size:17px}
+    article h2{font-size:28px;line-height:1.45;margin:0 0 14px;font-weight:700;color:#222}
+    article p:first-of-type{color:#777;font-size:14px;border-bottom:1px solid #e5e5e5;padding-bottom:14px;margin-bottom:22px}
+    article h6{color:#999;font-weight:normal;font-size:12px;margin-top:36px}
+    aside{width:300px;flex:none}
+    aside h3{font-size:16px;border-bottom:2px solid #333;padding-bottom:8px;margin:0 0 12px}
+    aside ul{list-style:none;margin:0;padding:0}
+    aside li{border-bottom:1px solid #eee;padding:12px 0;font-size:15px;line-height:1.5}
+    a{color:#06c;text-decoration:none}
+    aside a{color:#333}
+    .hidden{display:none}
+    .message{text-align:center;padding:50px;font-size:20px;color:#c97b84}
+    @media(max-width:768px){
+      main{flex-direction:column;gap:32px;padding:20px 16px 48px}
+      article h2{font-size:23px}
+      aside{width:auto}
+    }
   </style>
 <style>a{pointer-events:none}.related-link{pointer-events:auto}</style>
 </head>
