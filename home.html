@@ -2490,6 +2490,13 @@ html,body{
     letter-spacing:0.25em;
     color:var(--theme,#4c7a58);
 }
+
+/* キャラの2色目 */
+.character-image-area::before{
+    background:linear-gradient(160deg,
+        color-mix(in srgb, var(--theme2,#7fc4d8) 18%, #ffffff),
+        color-mix(in srgb, var(--theme2,#7fc4d8) 38%, #ffffff));
+}
 </style>
 </head>
 
@@ -3773,9 +3780,12 @@ document.addEventListener("click", function(e){
 <script>
 /* キャラアイコン・テーマカラー */
 const characterThemes = ["#4c7a58", "#d97b9c", "#3a4a42", "#d99a4e"];
+const characterThemes2 = ["#7fc4d8", "#f2d06b", "#7fc4d8", "#4c7a58"];
 function syncCharacterTheme(){
     document.getElementById("characterCard")
         .style.setProperty("--theme", characterThemes[currentCharacter]);
+    document.getElementById("characterCard")
+        .style.setProperty("--theme2", characterThemes2[currentCharacter]);
     document.querySelectorAll(".character-icon").forEach(function(el, i){
         el.classList.toggle("active", i === currentCharacter);
     });
