@@ -2,100 +2,33 @@
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>くろすけとももた</title>
 
 <!-- 子ども向け丸フォント -->
 <link href="https://fonts.googleapis.com/css2?family=Kosugi+Maru&display=swap" rel="stylesheet">
 
 <style>
-html{
-  scroll-behavior:smooth;
-}
-
-body{
-  margin:0;
-  font-family:'Kosugi Maru',"Hiragino Maru Gothic ProN",sans-serif;
-  background:#f8f5ec;
-  color:#4a4a4a;
-}
-
-header{
-  text-align:center;
-  padding:80px 20px 40px;
-}
-
-.logo{
-  font-size:44px;
-  letter-spacing:2px;
-  color:#3f3f3f;
-}
-
-.sub{
-  margin-top:12px;
-  font-size:15px;
-  color:#d6a5af;
-}
-
-nav{
-  text-align:center;
-  margin:50px 0;
-}
-
-nav a{
-  margin:0 18px;
-  text-decoration:none;
-  color:#5a5a5a;
-  font-size:16px;
-}
-
-nav a:hover{
-  opacity:0.6;
-}
-
-section{
-  max-width:680px;
-  margin:140px auto;
-  padding:0 20px;
-  text-align:center;
-  line-height:2.4;
-}
-
-h2{
-  font-size:24px;
-  margin-bottom:35px;
-  color:#6a6a6a;
-}
-
-p{
-  font-size:17px;
-}
-
-ruby rt{
-  font-size:11px;
-  color:#c79aa5;
-}
-
-.back-top{
-  text-align:center;
-  margin:120px 0 40px;
-}
-
-.back-top a{
-  text-decoration:none;
-  font-size:14px;
-  color:#9a9a9a;
-}
-
-.back-top a:hover{
-  opacity:0.6;
-}
-
-footer{
-  text-align:center;
-  padding:40px 20px 60px;
-  font-size:12px;
-  color:#b5b5b5;
-}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;background:#fff;color:#222}
+header{background:#29b6e8;text-align:center;padding:56px 20px 48px}
+.logo{display:inline-block;background:#bfeafb;border-radius:50%;padding:34px 54px;font-size:40px;font-weight:900;letter-spacing:2px;color:#111}
+.sub{margin-top:20px;font-size:15px;font-weight:700;color:#fff;letter-spacing:.2em}
+nav{text-align:center;margin:36px 0 0;padding:0 16px}
+nav a{display:inline-block;margin:4px;padding:12px 22px;background:#111;color:#fff;text-decoration:none;font-size:15px;font-weight:700}
+nav a:hover{background:#29b6e8}
+section{max-width:760px;margin:0 auto;padding:90px 24px;text-align:center;line-height:2.2}
+section:nth-of-type(even){background:#f4f4f4;max-width:none}
+section:nth-of-type(even)>*{max-width:760px;margin-left:auto;margin-right:auto}
+h2{font-size:44px;font-weight:900;letter-spacing:.08em;margin:0 0 8px;color:#111}
+h2 .jp{display:block;font-size:15px;font-weight:700;letter-spacing:.3em;color:#555;margin-top:6px}
+p{font-size:17px}
+ruby rt{font-size:11px;color:#888}
+.tag{display:inline-block;background:#ffd83d;color:#111;font-size:12px;font-weight:700;padding:3px 12px;margin-bottom:18px}
+.back-top{text-align:center;margin:0 0 60px}
+.back-top a{display:inline-block;width:72px;height:72px;line-height:72px;border-radius:50%;background:#ffd83d;color:#111;text-decoration:none;font-size:12px;font-weight:700}
+footer{background:#29b6e8;text-align:center;padding:44px 20px 52px;font-size:13px;color:#fff}
+@media(max-width:768px){.logo{font-size:28px;padding:26px 36px}h2{font-size:34px}section{padding:64px 20px}}
 </style>
 </head>
 
@@ -115,7 +48,7 @@ footer{
 </nav>
 
 <section id="story">
-  <h2>あらすじ</h2>
+  <h2>STORY<span class="jp">あらすじ</span></h2>
   <p>
   のびたり、ちぢんだり。<br><br>
 
@@ -145,7 +78,7 @@ footer{
 </section>
 
 <section id="character">
-  <h2>キャラクター</h2>
+  <h2>CHARACTER<span class="jp">キャラクター</span></h2>
   <p>
   くろすけ —<br>
   のびたり ちぢんだり できる くろねこ。<br><br>
@@ -157,7 +90,7 @@ footer{
 </section>
 
 <section id="info">
-  <h2><ruby>放送情報<rt>ほうそうじょうほう</rt></h2>
+  <h2>INFO<span class="jp"><ruby>放送情報<rt>ほうそうじょうほう</rt></ruby></span></h2>
   <p>
   <ruby>毎週<rt>まいしゅう</rt></ruby>
   <ruby>金曜日<rt>きんようび</rt></ruby>
@@ -168,7 +101,7 @@ footer{
 </section>
 
 <section id="goods">
-  <h2>グッズ</h2>
+  <h2>GOODS<span class="jp">グッズ</span></h2>
   <p>
   <ruby>情報<rt>じょうほう</rt></ruby>は
   <ruby>順次公開<rt>じゅんじこうかい</rt></ruby>
@@ -177,7 +110,7 @@ footer{
 </section>
 
 <section id="op">
-  <h2>OP</h2>
+  <h2>OP<span class="jp">オープニング</span></h2>
   <div style="position:relative; width:100%; padding-top:56.25%; margin-top:20px;">
     <iframe src="https://www.youtube.com/embed/KNpw5YsMmxM" style="position:absolute; inset:0; width:100%; height:100%; border:0;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen title="くろすけとももた OP"></iframe>
   </div>
