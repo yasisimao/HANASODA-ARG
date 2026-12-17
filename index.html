@@ -2263,6 +2263,13 @@ html,body{
     text-decoration:underline;
     text-underline-offset:3px;
 }
+
+.search-box button:hover,
+.search-box button:focus,
+.search-box button:active{
+    background:#4c7a58;
+    color:#fff;
+}
 </style>
 <script>
 /* アカウント削除済みのセッションでは、通常トップへ戻す */
@@ -3398,9 +3405,10 @@ function searchSite(event){
                 /* それ以外は、検索したあと行き先のページを見たら剥がれる */
                 sessionStorage.setItem("SEARCHED_" + stage, "true");
             }
-            if(key === "猫" || key === "にゃお" || key === "イツキネコ" || key === "いつきねこ"){
-                /* 猫のカードを表示してからキャラクター欄へ */
-                result.innerHTML = '<a href="#characters" onclick="changeCharacter(2 - currentCharacter)">「' + key + '」のページを見る</a>';
+            var charIndex = {"さき":0,"咲希":0,"茅野咲希":0,"茅野":0,"かやの":0,"かやのさき":0,"ひな":1,"妃梨":1,"栗栖川妃梨":1,"栗栖川":1,"くりすがわ":1,"くりすがわひな":1,"猫":2,"にゃお":2,"イツキネコ":2,"いつきねこ":2,"まや":3,"麻耶":3,"桜井":3,"さくらい":3}[key];
+            if(charIndex !== undefined){
+                /* そのキャラのカードを表示してからキャラクター欄へ */
+                result.innerHTML = '<a href="#characters" onclick="' + (stage === 1 ? 'peelStage1();' : '') + 'goToCharacter(' + charIndex + ')">「' + key + '」のページを見る</a>';
             }else{
                 result.innerHTML = '<a href="' + pages[key] + '"' + (stage === 1 ? ' onclick="peelStage1()"' : '') + '>「' + key + '」のページを見る</a>';
             }
