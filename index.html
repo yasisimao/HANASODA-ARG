@@ -2814,7 +2814,7 @@ function renderCharacterText(){
             "characterDescription"
         )
         .innerHTML =
-        segsHTML(character.description).replace(/([。、])/g, "$1<br>").replace(/<br>$/, "");
+        segsHTML(character.description).replace(/(。)/g, "$1<br>").replace(/<br>$/, "");
 
     const likes =
         document.getElementById(
