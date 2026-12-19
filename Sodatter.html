@@ -453,6 +453,15 @@ window.addEventListener("DOMContentLoaded", function() {
 }, 30000);
 
 });
+
+/* 作者の実際の投稿 */
+const authorPosts=["#花咲く場所で希望を育てて のイラストとグッズを展示してもらいました🌱✨️<br><br>12/27まで展示しております！<br>よろしくお願いいたします✨", "明日、デザマで販売していたグッズ+アクリルスタンド(10cm)を販売します！<br>アクスタは数が少ないのでお早めに！", "✨️📢 おしらせ❕✨️<br>原宿で開催される｢２１世紀アカデメイア イラストレーション&amp;グッズ・パーク｣にて私のイラスト・グッズが展示されます！！🥳<br>12/12(土)の12:00〜17:30のみグッズ販売をします！<br>良ければ遊びに来てください🙌✨️", "咲希と妃梨もメイドルになってみました💚🩷️<br>#もきゅドル<br>#花咲く場所で希望を育てて", "パネルにしてた咲希ちゃんのアクスタ、とりあえず5つ発注したのでそのうちBOOTHに置きます", "欲しい人いたら2月のデザコレにでも売ろうかな", "\\ 縦読み漫画投稿しました！ /<br>#花咲く場所で希望を育てて 〜高校昼休み編〜<br>#創作百合"];
+authorPosts.slice().reverse().forEach(function(content){
+  const p=document.createElement("div");
+  p.className="post";
+  p.innerHTML=createPostHTML("やししま。",content);
+  posts.prepend(p);
+});
 </script>
 
 </body>
