@@ -2,6 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sodatter</title>
 
 <style>
@@ -127,6 +128,26 @@ body {
   font-weight: bold;
 }
 
+
+/* X風UI */
+body{background:#fff;color:#0f1419;font-family:-apple-system,"Hiragino Kaku Gothic ProN",sans-serif}
+.container{grid-template-columns:275px minmax(0,600px) 350px;max-width:1265px}
+.sidebar{border-right:1px solid #eff3f4;padding:12px}
+.sidebar h2{font-size:28px;font-weight:900;padding:8px 12px}
+.menu-item{font-size:20px;font-weight:400;padding:12px;border-radius:9999px}
+.menu-item:hover{background:#f7f9f9;color:#0f1419}
+.timeline{border-right:1px solid #eff3f4}
+.post-box{border-bottom:1px solid #eff3f4;padding:16px}
+.post-box textarea{font-size:20px}
+.post-btn{background:#1d9bf0;font-weight:700;padding:8px 20px;border-radius:9999px}
+.post{border-bottom:1px solid #eff3f4;padding:12px 16px;font-size:15px;line-height:1.5;white-space:pre-wrap;word-break:break-word}
+.post strong{display:inline;font-size:15px}
+.post-meta{color:#536471;font-size:13px;gap:56px;margin-top:12px}
+.post-meta button{color:#536471;font-size:13px}
+.rightbar{background:#fff}
+.card{background:#f7f9f9;border-radius:16px}
+@media(max-width:1000px){.container{grid-template-columns:88px minmax(0,600px)}.rightbar{display:none}}
+@media(max-width:600px){.container{grid-template-columns:minmax(0,1fr)}.sidebar{display:none}}
 </style>
 </head>
 
@@ -145,7 +166,7 @@ body {
 <div class="timeline">
 
   <div class="post-box">
-    <textarea id="postInput" placeholder="いまどうしてる？"></textarea>
+    <textarea id="postInput" placeholder="感想を書いてみよう"></textarea>
     <button class="post-btn" onclick="addPost()">投稿</button>
     <div style="clear: both;"></div>
   </div>
@@ -218,7 +239,8 @@ function addPost() {
 
   const newPost = document.createElement("div");
   newPost.className = "post";
-  newPost.innerHTML = createPostHTML("あなた", input.value);
+  newPost.innerHTML = createPostHTML("あなた", input.value.replace(/</g,"&lt;").replace(/\n/g,"<br>"));
+  saveImpression(input.value);
 
   posts.prepend(newPost);
   input.value = "";
@@ -462,6 +484,26 @@ authorPosts.slice().reverse().forEach(function(content){
   p.innerHTML=createPostHTML("やししま。",content);
   posts.prepend(p);
 });
+
+/* 感想を残す */
+function saveImpression(text){
+  try{
+    const list=JSON.parse(localStorage.getItem("sodatter_impressions")||"[]");
+    list.unshift({text:text,at:Date.now()});
+    localStorage.setItem("sodatter_impressions",JSON.stringify(list.slice(0,100)));
+  }catch(e){}
+}
+(function restoreImpressions(){
+  try{
+    const list=JSON.parse(localStorage.getItem("sodatter_impressions")||"[]");
+    list.slice().reverse().forEach(function(item){
+      const p=document.createElement("div");
+      p.className="post";
+      p.innerHTML=createPostHTML("あなた",item.text.replace(/</g,"&lt;").replace(/\n/g,"<br>"));
+      posts.prepend(p);
+    });
+  }catch(e){}
+})();
 </script>
 
 </body>
