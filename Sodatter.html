@@ -248,7 +248,7 @@ function createPostHTML(username, content, verified=false, date, fixedLikes) {
     <div>${content}</div>
     <div class="post-meta">
 
-      <button class="like-btn" onclick="likePost(this)">
+      <button class="like-btn" data-id="${username}|${content.replace(/<[^>]*>/g,"").slice(0,80)}" onclick="likePost(this)">
         ❤️ <span class="like-count">${initialLikes}</span>
       </button>
     </div>
@@ -291,6 +291,7 @@ function likePost(button) {
   }
 
   countSpan.textContent = count;
+  fetch("https://script.google.com/macros/s/AKfycbxeVRcpM0AihM2d3kNTXz0ZSespl1veL498om70sapC88g8djOfALQl3E_puQdY2RpI/exec",{method:"POST",body:new URLSearchParams({like:button.dataset.id,delta:liked?-1:1})}).catch(function(){});
 }
 
 /* リプ */
@@ -347,6 +348,7 @@ function retweetPost(btn) {
   }
 
   countSpan.textContent = count;
+  fetch("https://script.google.com/macros/s/AKfycbxeVRcpM0AihM2d3kNTXz0ZSespl1veL498om70sapC88g8djOfALQl3E_puQdY2RpI/exec",{method:"POST",body:new URLSearchParams({like:button.dataset.id,delta:liked?-1:1})}).catch(function(){});
 }
 
 /* 公式投稿 */
@@ -520,6 +522,8 @@ function saveImpression(text){
 fetch("https://script.google.com/macros/s/AKfycbxeVRcpM0AihM2d3kNTXz0ZSespl1veL498om70sapC88g8djOfALQl3E_puQdY2RpI/exec")
 .then(function(r){return r.json();})
 .then(function(data){
+  const likes=data.likes||{};
+  document.querySelectorAll('.like-btn').forEach(function(b){const n=likes[b.dataset.id]||0;if(n){const c=b.querySelector('.like-count');c.textContent=parseInt(c.textContent)+n;}});
   (data.posts||[]).slice().reverse().forEach(function(item){
     const p=document.createElement("div");
     p.className="post";
