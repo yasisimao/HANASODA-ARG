@@ -418,10 +418,6 @@ window.addEventListener("DOMContentLoaded", function() {
     document.body.classList.add("night");
   }
 
-  for(let i=0;i<5;i++){
-    createRandomPost();
-  }
-
   postOfficialAd();
 
   // ⏳ 30秒後にもう1投稿（生きてる感）
@@ -438,11 +434,6 @@ window.addEventListener("DOMContentLoaded", function() {
 
   posts.prepend(extraPost);
 }, 30000);
-
-
-  setInterval(function(){
-    createRandomPost();
-  },30000);
 
 
    /* 自然増加 */
