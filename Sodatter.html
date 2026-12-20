@@ -229,9 +229,11 @@ function createPostHTML(username, content, verified=false, date) {
   let initialLikes = 0;
   let initialRTs = 0;
 
-  if(isOfficial) {
-    initialLikes = Math.floor(Math.random() * 600) + 200;
-    initialRTs = Math.floor(Math.random() * 200) + 50;
+  const ageMin=Math.max(0,(Date.now()-new Date(date||Date.now()))/60000);
+  const seed=(username+content).split("").reduce((a,c)=>a+c.charCodeAt(0),0);
+  if(isOfficial||username==="やししま。") {
+    initialLikes = Math.min(2000, Math.floor(ageMin*(seed%5+2)));
+    initialRTs = Math.floor(initialLikes/4);
   }
 
   const timeLabel = formatTime(date||new Date());
