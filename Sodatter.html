@@ -239,11 +239,11 @@ function createPostHTML(username, content, verified=false, date, fixedLikes) {
   const timeLabel = formatTime(date||new Date());
 
   return `
-    <div class="avatar">${username.includes("公式")?'<img src="kurosuke.svg" alt="">':username==="やししま。"?'<img src="kurosuke-logo.svg" alt="">':username.slice(0,1)}</div><div>
+    <div class="avatar">${username.includes("くろすけ")?'<img src="kurosuke.svg" alt="">':username==="やししま。"?'<img src="kurosuke-logo.svg" alt="">':username.includes("Flora")?'<img src="maya.svg" alt="">':username.slice(0,1)}</div><div>
     <strong class="username" data-name="${username}">
       ${username}
       ${verified ? '<span style="color:#00a651;"> ✔</span>' : ''}
-      <span class="handle">@${username.includes("公式")?"kuromomo_official":username==="やししま。"?"yasisima_o":username.replace(/[^a-zA-Z0-9]/g,"")||"sodatter"+username.split("").reduce((a,c)=>a+c.charCodeAt(0),0)} · ${timeLabel}</span>
+      <span class="handle">@${username.includes("くろすけ")?"kuromomo_official":username==="やししま。"?"yasisima_o":username.includes("Flora")?"flora_itsuki":username.replace(/[^a-zA-Z0-9]/g,"")||"sodatter"+username.split("").reduce((a,c)=>a+c.charCodeAt(0),0)} · ${timeLabel}</span>
     </strong>
     <div>${content.replace(/(#[^\s<]+)/g,'<span style="color:#00a651">$1</span>')}</div>
     <div class="post-meta">
@@ -448,6 +448,7 @@ window.addEventListener("DOMContentLoaded", function() {
   }
 
   postOfficialAd();
+  ["本日もFlora Itsuki、開店しております🌼<br>季節のお花を取り揃えてお待ちしております。","店猫のイツキ、今日も店先でお昼寝中です🐱<br>#FloraItsuki"].forEach(function(c){const fp=document.createElement("div");fp.className="post";fp.innerHTML=createPostHTML("Flora Itsuki【公式】",c,true);posts.prepend(fp);});
 
   // ⏳ 30秒後にもう1投稿（生きてる感）
  setTimeout(function() {
@@ -533,7 +534,7 @@ function switchTab(el,following){
   el.classList.add('active');
   document.querySelectorAll('#posts .post').forEach(post=>{
     const name=post.querySelector('.username')?.dataset.name||'';
-    post.style.display=(!following||name.includes('公式')||name==='やししま。')?'':'none';
+    post.style.display=(!following||name.includes('公式')||name==='やししま。'||name.includes('Flora'))?'':'none';
   });
 }
 </script>
