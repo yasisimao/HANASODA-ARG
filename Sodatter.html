@@ -221,7 +221,7 @@ function formatTime(date){
 }
 
 /* 投稿HTML生成（改良版） */
-function createPostHTML(username, content, verified=false, date) {
+function createPostHTML(username, content, verified=false, date, fixedLikes) {
 
   const isMe = (username === "あなた");
   const isOfficial = username.includes("公式");
@@ -232,7 +232,7 @@ function createPostHTML(username, content, verified=false, date) {
   const ageMin=Math.max(0,(Date.now()-new Date(date||Date.now()))/60000);
   const seed=(username+content).split("").reduce((a,c)=>a+c.charCodeAt(0),0);
   if(isOfficial||username==="やししま。") {
-    initialLikes = Math.min(5000, Math.floor(ageMin*(seed%5+2)*(isOfficial?3:1)));
+    initialLikes = fixedLikes!==undefined?fixedLikes:Math.min(5000, Math.floor(ageMin*(seed%5+2)*(isOfficial?3:1)));
     initialRTs = Math.floor(initialLikes/4);
   }
 
@@ -499,11 +499,12 @@ window.addEventListener("DOMContentLoaded", function() {
 
 /* 作者の実際の投稿 */
 const authorPosts=["#花咲く場所で希望を育てて のイラストとグッズを展示してもらいました🌱✨️<br><br>12/27まで展示しております！<br>よろしくお願いいたします✨", "明日、デザマで販売していたグッズ+アクリルスタンド(10cm)を販売します！<br>アクスタは数が少ないのでお早めに！", "✨️📢 おしらせ❕✨️<br>原宿で開催される｢２１世紀アカデメイア イラストレーション&amp;グッズ・パーク｣にて私のイラスト・グッズが展示されます！！🥳<br>12/12(土)の12:00〜17:30のみグッズ販売をします！<br>良ければ遊びに来てください🙌✨️", "咲希と妃梨もメイドルになってみました💚🩷️<br>#もきゅドル<br>#花咲く場所で希望を育てて", "パネルにしてた咲希ちゃんのアクスタ、とりあえず5つ発注したのでそのうちBOOTHに置きます", "欲しい人いたら2月のデザコレにでも売ろうかな", "\\ 縦読み漫画投稿しました！ /<br>#花咲く場所で希望を育てて 〜高校昼休み編〜<br>#創作百合"];
+const authorLikes=[2,11,15,7,3,0,0];
 const authorDates=['2026-12-12', '2026-12-11', '2026-12-02', '2026-11-27', '2026-11-12', '2026-11-12', '2026-03-23'];
 authorPosts.slice().reverse().forEach(function(content,i){
   const p=document.createElement("div");
   p.className="post";
-  p.innerHTML=createPostHTML("やししま。",content,true,authorDates[authorDates.length-1-i]);
+  p.innerHTML=createPostHTML("やししま。",content,true,authorDates[authorDates.length-1-i],authorLikes[authorLikes.length-1-i]);
   posts.prepend(p);
 });
 
