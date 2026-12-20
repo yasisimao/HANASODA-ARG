@@ -241,6 +241,7 @@ function addPost() {
   newPost.className = "post";
   newPost.innerHTML = createPostHTML("あなた", input.value.replace(/</g,"&lt;").replace(/\n/g,"<br>"));
   saveImpression(input.value);
+  fetch("https://script.google.com/macros/s/AKfycbxeVRcpM0AihM2d3kNTXz0ZSespl1veL498om70sapC88g8djOfALQl3E_puQdY2RpI/exec",{method:"POST",body:new URLSearchParams({name:"あなた",text:input.value})}).catch(function(){});
 
   posts.prepend(newPost);
   input.value = "";
@@ -504,6 +505,17 @@ function saveImpression(text){
     });
   }catch(e){}
 })();
+/* みんなの感想 */
+fetch("https://script.google.com/macros/s/AKfycbxeVRcpM0AihM2d3kNTXz0ZSespl1veL498om70sapC88g8djOfALQl3E_puQdY2RpI/exec")
+.then(function(r){return r.json();})
+.then(function(data){
+  (data.posts||[]).slice().reverse().forEach(function(item){
+    const p=document.createElement("div");
+    p.className="post";
+    p.innerHTML=createPostHTML(String(item.name||"名無し").replace(/</g,"&lt;"),String(item.text||"").replace(/</g,"&lt;").replace(/\n/g,"<br>"));
+    posts.prepend(p);
+  });
+}).catch(function(){});
 </script>
 
 </body>
