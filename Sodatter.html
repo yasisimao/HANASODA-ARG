@@ -264,9 +264,7 @@ function myName(){
 }
 function addPost() {
   const input = document.getElementById("postInput");
-  if(localStorage.getItem("sodatter_posted")){alert("感想は一人一回までです");return;}
   if(input.value.trim() === "") return;
-  localStorage.setItem("sodatter_posted","1");
 
   const newPost = document.createElement("div");
   newPost.className = "post";
