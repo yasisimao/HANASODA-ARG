@@ -494,17 +494,6 @@ function saveImpression(text){
     localStorage.setItem("sodatter_impressions",JSON.stringify(list.slice(0,100)));
   }catch(e){}
 }
-(function restoreImpressions(){
-  try{
-    const list=JSON.parse(localStorage.getItem("sodatter_impressions")||"[]");
-    list.slice().reverse().forEach(function(item){
-      const p=document.createElement("div");
-      p.className="post";
-      p.innerHTML=createPostHTML("あなた",item.text.replace(/</g,"&lt;").replace(/\n/g,"<br>"));
-      posts.prepend(p);
-    });
-  }catch(e){}
-})();
 /* みんなの感想 */
 fetch("https://script.google.com/macros/s/AKfycbxeVRcpM0AihM2d3kNTXz0ZSespl1veL498om70sapC88g8djOfALQl3E_puQdY2RpI/exec")
 .then(function(r){return r.json();})
