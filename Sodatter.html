@@ -245,7 +245,7 @@ function createPostHTML(username, content, verified=false, date, fixedLikes) {
       ${verified ? '<span style="color:#1d9bf0;"> ✔</span>' : ''}
       <span class="handle">@${username.includes("公式")?"kuromomo_official":username==="やししま。"?"yasisima_o":username.replace(/[^a-zA-Z0-9]/g,"")||"sodatter"+username.split("").reduce((a,c)=>a+c.charCodeAt(0),0)} · ${timeLabel}</span>
     </strong>
-    <div>${content}</div>
+    <div>${content.replace(/(#[^\s<]+)/g,'<span style="color:#1d9bf0">$1</span>')}</div>
     <div class="post-meta">
 
       <button class="like-btn" data-id="${username}|${content.replace(/<[^>]*>/g,"").slice(0,80)}" onclick="likePost(this)">
