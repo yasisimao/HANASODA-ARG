@@ -157,6 +157,14 @@ body{background:#fff;color:#0f1419;font-family:-apple-system,"Hiragino Kaku Goth
 .post-box{display:grid;grid-template-columns:40px 1fr;column-gap:12px}
 .post-box .post-btn{grid-column:2;justify-self:end;float:none}
 @media(max-width:600px){.post-meta{gap:32px}}
+.post:hover{background:#f7f9f9;transition:background .2s}
+.post-box textarea{font-family:inherit}
+.post-btn:disabled{opacity:.5}
+.sidebar h2{letter-spacing:-.5px}
+.menu-item{display:flex;gap:16px;align-items:center}
+.card p{color:#1d9bf0;margin:10px 0}
+.post-meta button{padding:6px 10px;border-radius:9999px}
+.post-meta button:hover{background:#e8f5fe}
 </style>
 </head>
 
@@ -199,12 +207,17 @@ body{background:#fff;color:#0f1419;font-family:-apple-system,"Hiragino Kaku Goth
 const posts = document.getElementById("posts");
 
 /* 時間＆いいね */
-function getTimeAgo() {
-  return Math.floor(Math.random() * 5) + 1 + "分前";
+function formatTime(date){
+  if(!date) return "";
+  const d=new Date(date), diff=Date.now()-d;
+  if(diff<60000) return "今";
+  if(diff<3600000) return Math.floor(diff/60000)+"分前";
+  if(diff<86400000) return Math.floor(diff/3600000)+"時間前";
+  return (d.getMonth()+1)+"月"+d.getDate()+"日";
 }
 
 /* 投稿HTML生成（改良版） */
-function createPostHTML(username, content, verified=false) {
+function createPostHTML(username, content, verified=false, date) {
 
   const isMe = (username === "あなた");
   const isOfficial = username.includes("公式");
@@ -217,7 +230,7 @@ function createPostHTML(username, content, verified=false) {
     initialRTs = Math.floor(Math.random() * 200) + 50;
   }
 
-  const timeLabel = isMe ? "今" : getTimeAgo();
+  const timeLabel = formatTime(date||new Date());
 
   return `
     <div class="avatar">${username.includes("公式")?'<img src="kurosuke.svg" alt="">':username==="やししま。"?'<img src="kurosuke-logo.svg" alt="">':username.slice(0,1)}</div><div>
@@ -228,7 +241,6 @@ function createPostHTML(username, content, verified=false) {
     </strong>
     <div>${content}</div>
     <div class="post-meta">
-      <span>${timeLabel}</span>
 
       <button class="like-btn" onclick="likePost(this)">
         ❤️ <span class="like-count">${initialLikes}</span>
@@ -486,10 +498,11 @@ window.addEventListener("DOMContentLoaded", function() {
 
 /* 作者の実際の投稿 */
 const authorPosts=["#花咲く場所で希望を育てて のイラストとグッズを展示してもらいました🌱✨️<br><br>12/27まで展示しております！<br>よろしくお願いいたします✨", "明日、デザマで販売していたグッズ+アクリルスタンド(10cm)を販売します！<br>アクスタは数が少ないのでお早めに！", "✨️📢 おしらせ❕✨️<br>原宿で開催される｢２１世紀アカデメイア イラストレーション&amp;グッズ・パーク｣にて私のイラスト・グッズが展示されます！！🥳<br>12/12(土)の12:00〜17:30のみグッズ販売をします！<br>良ければ遊びに来てください🙌✨️", "咲希と妃梨もメイドルになってみました💚🩷️<br>#もきゅドル<br>#花咲く場所で希望を育てて", "パネルにしてた咲希ちゃんのアクスタ、とりあえず5つ発注したのでそのうちBOOTHに置きます", "欲しい人いたら2月のデザコレにでも売ろうかな", "\\ 縦読み漫画投稿しました！ /<br>#花咲く場所で希望を育てて 〜高校昼休み編〜<br>#創作百合"];
-authorPosts.slice().reverse().forEach(function(content){
+const authorDates=['2026-12-12', '2026-12-11', '2026-12-02', '2026-11-27', '2026-11-12', '2026-11-12', '2026-03-23'];
+authorPosts.slice().reverse().forEach(function(content,i){
   const p=document.createElement("div");
   p.className="post";
-  p.innerHTML=createPostHTML("やししま。",content,true);
+  p.innerHTML=createPostHTML("やししま。",content,true,authorDates[authorDates.length-1-i]);
   posts.prepend(p);
 });
 
@@ -508,7 +521,7 @@ fetch("https://script.google.com/macros/s/AKfycbxeVRcpM0AihM2d3kNTXz0ZSespl1veL4
   (data.posts||[]).slice().reverse().forEach(function(item){
     const p=document.createElement("div");
     p.className="post";
-    p.innerHTML=createPostHTML(String(item.name||"名無し").replace(/</g,"&lt;"),String(item.text||"").replace(/</g,"&lt;").replace(/\n/g,"<br>"));
+    p.innerHTML=createPostHTML(String(item.name||"名無し").replace(/</g,"&lt;"),String(item.text||"").replace(/</g,"&lt;").replace(/\n/g,"<br>"),false,item.date);
     posts.prepend(p);
   });
 }).catch(function(){});
