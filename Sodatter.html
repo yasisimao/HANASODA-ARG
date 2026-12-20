@@ -241,7 +241,7 @@ function createPostHTML(username, content, verified=false, date) {
     <strong class="username" data-name="${username}">
       ${username}
       ${verified ? '<span style="color:#1d9bf0;"> ✔</span>' : ''}
-      <span class="handle">@sodatter · ${timeLabel}</span>
+      <span class="handle">@${username.includes("公式")?"kuromomo_official":username==="やししま。"?"yasisima_o":username.replace(/[^a-zA-Z0-9]/g,"")||"sodatter"+username.split("").reduce((a,c)=>a+c.charCodeAt(0),0)} · ${timeLabel}</span>
     </strong>
     <div>${content}</div>
     <div class="post-meta">
