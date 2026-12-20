@@ -245,15 +245,20 @@ function createPostHTML(username, content, verified=false) {
   `;
 }
 /* 自分投稿 */
+function myName(){
+  let n=localStorage.getItem('sodatter_name');
+  if(!n){const a=['ねこ','はな','そら','ゆき','もも','くろ','あめ','ほし','つき','かぜ'];n=a[Math.floor(Math.random()*a.length)]+Math.floor(Math.random()*900+100);localStorage.setItem('sodatter_name',n);}
+  return n;
+}
 function addPost() {
   const input = document.getElementById("postInput");
   if(input.value.trim() === "") return;
 
   const newPost = document.createElement("div");
   newPost.className = "post";
-  newPost.innerHTML = createPostHTML("あなた", input.value.replace(/</g,"&lt;").replace(/\n/g,"<br>"));
+  newPost.innerHTML = createPostHTML(myName(), input.value.replace(/</g,"&lt;").replace(/\n/g,"<br>"));
   saveImpression(input.value);
-  fetch("https://script.google.com/macros/s/AKfycbxeVRcpM0AihM2d3kNTXz0ZSespl1veL498om70sapC88g8djOfALQl3E_puQdY2RpI/exec",{method:"POST",body:new URLSearchParams({name:"あなた",text:input.value})}).catch(function(){});
+  fetch("https://script.google.com/macros/s/AKfycbxeVRcpM0AihM2d3kNTXz0ZSespl1veL498om70sapC88g8djOfALQl3E_puQdY2RpI/exec",{method:"POST",body:new URLSearchParams({name:myName(),text:input.value})}).catch(function(){});
 
   posts.prepend(newPost);
   input.value = "";
