@@ -172,7 +172,7 @@ body{background:#fff;color:#0f1419;font-family:-apple-system,"Hiragino Kaku Goth
   <div class="menu-item">プロフィール</div>
 </div>
 
-<div class="timeline"><div class="tabs"><div class="tab active">おすすめ</div><div class="tab">フォロー中</div></div>
+<div class="timeline"><div class="tabs"><div class="tab active" onclick="switchTab(this,false)">おすすめ</div><div class="tab" onclick="switchTab(this,true)">フォロー中</div></div>
 
   <div class="post-box"><div class="avatar">あ</div>
     <textarea id="postInput" placeholder="感想を書いてみよう"></textarea>
@@ -508,6 +508,14 @@ fetch("https://script.google.com/macros/s/AKfycbxeVRcpM0AihM2d3kNTXz0ZSespl1veL4
     posts.prepend(p);
   });
 }).catch(function(){});
+function switchTab(el,following){
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  el.classList.add('active');
+  document.querySelectorAll('#posts .post').forEach(post=>{
+    const name=post.querySelector('.username')?.dataset.name||'';
+    post.style.display=(!following||name.includes('公式')||name==='やししま。')?'':'none';
+  });
+}
 </script>
 
 </body>
