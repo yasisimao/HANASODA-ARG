@@ -3796,41 +3796,45 @@ document.addEventListener("click", function(e){
   var meowing = false;
   var meowed = false;
   var meowMsg = "にゃーにゃ。\n\nにゃんにゃー、にゃにゃん。\n\nにゃーにゃ、にゃにゃにゃ。";
-  function meowFrame(converted){
+  /* 言葉が崩れるように、文字がばらばらの順番で鳴き声に変わっていく */
+  function meowCells(){
     var fromParts = catMsg.split(/([。、\n])/);
     var toParts = meowMsg.split(/([。、\n])/);
-    var rest = converted;
-    var out = "";
+    var cells = [];
     for (var j = 0; j < fromParts.length; j++) {
       var seg = fromParts[j];
-      if (seg === "。" || seg === "、" || seg === "\n") { out += seg; continue; }
-      var take = Math.max(0, Math.min(seg.length, rest));
-      rest -= take;
-      out += (toParts[j] || "").slice(0, take) + seg.slice(take);
-      if (take >= seg.length) out = out.slice(0, out.length - 0); /* 区切りまで変換済み */
-      if (take >= seg.length && (toParts[j] || "").length !== seg.length) {
-        /* 文字数が違う区切りは、変換し終わったら鳴き声の文字数に合わせる */
-        out = out.slice(0, out.length - (toParts[j] || "").slice(0, take).length) + (toParts[j] || "");
+      if (seg === "。" || seg === "、" || seg === "\n") { cells.push({ from: seg, to: seg, fixed: true }); continue; }
+      for (var c = 0; c < seg.length; c++) {
+        cells.push({ from: seg[c], to: (toParts[j] || "")[c] || "", fixed: false });
       }
     }
-    return out;
+    return cells;
   }
   function startMeow(){
     if (stage !== 0 || meowing || meowed) return;
     meowing = true;
-    var total = catMsg.replace(/[。、\n]/g, "").length;
-    var i = 0;
+    var cells = meowCells();
+    var order = cells.map(function(cell, idx){ return idx; }).filter(function(idx){ return !cells[idx].fixed; });
+    for (var s2 = order.length - 1; s2 > 0; s2--) {
+      var r = Math.floor(Math.random() * (s2 + 1));
+      var tmp = order[s2]; order[s2] = order[r]; order[r] = tmp;
+    }
+    var done = {};
+    var k = 0;
     clearInterval(meowTimer);
     meowTimer = setInterval(function(){
-      i++;
-      textEl.textContent = meowFrame(i);
-      if (i >= total) {
+      done[order[k]] = true;
+      k++;
+      textEl.textContent = cells.map(function(cell, idx){
+        return done[idx] ? cell.to : cell.from;
+      }).join("");
+      if (k >= order.length) {
         clearInterval(meowTimer);
         meowing = false;
         meowed = true;
         textEl.textContent = meowMsg;
       }
-    }, 35);
+    }, 85);
   }
   typeText(catMsg, function(){ setTimeout(startMeow, 600); });
   overlay.addEventListener("click", function(){
