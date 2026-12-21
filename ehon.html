@@ -6,89 +6,164 @@
 <title>風の王子と七つの誓い</title>
 <style>
   * { margin:0; padding:0; box-sizing:border-box; }
+  html { background:#f3ead8; color-scheme:light; }
   body {
-    background:#e9dfc9;
+    background:#f3ead8;
     font-family:"Hiragino Mincho ProN","Yu Mincho","YuMincho",serif;
-    color:#4a3f2a;
-    min-height:100vh;
+    color:#3d3830;
+    min-height:100dvh;
+    overflow:hidden;
+  }
+  .stage {
+    min-height:100dvh;
     display:flex;
     flex-direction:column;
     align-items:center;
-    padding:28px 14px 40px;
+    justify-content:center;
+    gap:18px;
+    padding:24px 12px 56px;
   }
   .book {
-    width:min(620px, 94vw);
-    perspective:1400px;
+    position:relative;
+    width:min(1080px, 96vw, calc((100dvh - 150px) * 4 / 3));
+    aspect-ratio:4 / 3;
+    perspective:1800px;
+    container-type:inline-size;
+    touch-action:none;
+    user-select:none;
+    -webkit-user-select:none;
+    -webkit-tap-highlight-color:transparent;
+    cursor:pointer;
   }
-  .page {
-    background:linear-gradient(160deg,#fdf8ec 0%,#f7efdb 100%);
-    border:1px solid #d8c9a3;
-    border-radius:6px 14px 14px 6px;
-    box-shadow:0 10px 30px rgba(90,70,30,.25), inset 6px 0 12px rgba(160,130,70,.12);
-    min-height:430px;
-    padding:52px 46px 44px;
+  .spread {
+    position:absolute;
+    inset:0;
+    display:flex;
+  }
+  .half {
+    position:relative;
+    width:50%;
+    height:100%;
+    overflow:hidden;
+    background:#fff;
+    box-shadow:0 14px 34px rgba(80,64,36,.22);
+  }
+  .half.left { border-radius:6px 0 0 6px; }
+  .half.right { border-radius:0 6px 6px 0; }
+  .half.left::after, .half.right::after {
+    content:"";
+    position:absolute;
+    top:0; bottom:0;
+    width:7%;
+    pointer-events:none;
+    z-index:3;
+  }
+  .half.left::after { right:0; background:linear-gradient(to right, transparent, rgba(90,70,40,.14)); }
+  .half.right::after { left:0; background:linear-gradient(to left, transparent, rgba(90,70,40,.14)); }
+  .half.empty { background:transparent; box-shadow:none; }
+  .half.empty::after { display:none; }
+  .half.cover {
+    background:linear-gradient(135deg,#bfe6f2 0%,#cdeedd 52%,#ffffff 100%);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+  }
+  .half.back-cover {
+    background:linear-gradient(225deg,#bfe6f2 0%,#cdeedd 52%,#ffffff 100%);
+  }
+  .half.cover h1 {
+    font-size:4.6cqw;
+    font-weight:normal;
+    letter-spacing:.16em;
+    line-height:1.9;
+    color:#24565a;
+    padding:0 8%;
+  }
+  .half.text {
+    padding:7% 8%;
     display:flex;
     flex-direction:column;
     justify-content:center;
-    position:relative;
-    transform-origin:left center;
-    cursor:pointer;
-    user-select:none;
-    -webkit-user-select:none;
   }
-  .page.turning-next { transition:transform .22s ease-in, opacity .22s ease-in; transform:rotateY(-16deg); opacity:.25; }
-  .page.turning-prev { transition:transform .22s ease-in, opacity .22s ease-in; transform:rotateY(10deg); opacity:.25; }
-  .page p {
-    font-size:18px;
-    line-height:2.15;
+  .half.text p {
+    font-size:2.55cqw;
+    line-height:2.05;
     letter-spacing:.04em;
-    margin-bottom:1.1em;
+    margin-bottom:1em;
   }
-  .page p:last-child { margin-bottom:0; }
-  .cover { text-align:center; justify-content:center; }
-  .cover .orn { font-size:22px; color:#b3965a; letter-spacing:.6em; margin-bottom:26px; }
-  .cover h1 { font-size:31px; font-weight:normal; letter-spacing:.14em; line-height:1.7; }
-  .cover .sub { margin-top:30px; font-size:14px; color:#8a7648; letter-spacing:.3em; }
-  .vows { text-align:center; }
-  .vows h2 { font-size:20px; font-weight:normal; letter-spacing:.35em; margin-bottom:30px; color:#7a6335; }
-  .vows ol { list-style:none; }
-  .vows li { font-size:19px; line-height:2.5; letter-spacing:.05em; }
-  .vows li .num { color:#b3965a; margin-right:.7em; font-size:15px; }
-  .end-mark { text-align:center; margin-top:34px; color:#b3965a; letter-spacing:.5em; font-size:14px; }
+  .half.text p:last-child { margin-bottom:0; }
+  .half.text .vows p { margin-bottom:.35em; }
+  .half.art { background:#e6fefe; padding:0; }
+  .half.art img {
+    display:block;
+    width:100%;
+    height:100%;
+    object-fit:contain;
+  }
   .pageno {
     position:absolute;
-    bottom:16px;
-    left:0; right:0;
-    text-align:center;
-    font-size:12px;
-    color:#b3a077;
-    letter-spacing:.25em;
+    bottom:2.2%;
+    z-index:4;
+    font-size:1.7cqw;
+    color:#9a958a;
+    letter-spacing:.15em;
   }
+  .half.left .pageno { left:5%; }
+  .half.right .pageno { right:5%; text-shadow:0 0 6px #fff, 0 0 6px #fff; }
+  .leaf {
+    position:absolute;
+    top:0;
+    width:50%;
+    height:100%;
+    z-index:10;
+    transform-style:preserve-3d;
+    pointer-events:none;
+  }
+  .leaf.next { left:50%; transform-origin:left center; }
+  .leaf.prev { left:0; transform-origin:right center; }
+  .leaf .face {
+    position:absolute;
+    inset:0;
+    backface-visibility:hidden;
+    -webkit-backface-visibility:hidden;
+  }
+  .leaf .face .half { width:100%; }
+  .leaf .back-face { transform:rotateY(180deg); }
   .nav {
-    width:min(620px, 94vw);
+    width:min(1080px,96vw);
     display:flex;
     justify-content:space-between;
     align-items:center;
-    margin-top:20px;
   }
   .nav button {
     font-family:inherit;
-    background:#fffaf0;
-    border:1px solid #cbbd97;
-    color:#6b5836;
+    background:#fffdf7;
+    border:1px solid #d8cbb2;
+    color:#6b5d43;
     border-radius:999px;
-    padding:10px 22px;
+    padding:9px 22px;
     font-size:14px;
-    letter-spacing:.15em;
+    letter-spacing:.12em;
     cursor:pointer;
   }
   .nav button:disabled { opacity:.3; cursor:default; }
-  .nav .indicator { font-size:13px; color:#8a7648; letter-spacing:.2em; }
-  .hint { margin-top:14px; font-size:12px; color:#a08c5a; letter-spacing:.12em; text-align:center; }
-  .back { margin-top:34px; font-size:13px; }
-  .back a { color:#7a6335; }
-  .vows li.key { font-size:22px; font-weight:bold; color:#a03d55; }
-  .vows li.key .num { color:#a03d55; }
+  .nav .indicator { font-size:13px; color:#8a7c5f; letter-spacing:.18em; }
+  .back {
+    position:fixed;
+    left:14px;
+    bottom:14px;
+    z-index:40;
+    font-size:13px;
+  }
+  .back a {
+    color:#6b5d43;
+    text-decoration:none;
+    background:rgba(255,253,247,.88);
+    border:1px solid #d8cbb2;
+    border-radius:999px;
+    padding:8px 16px;
+  }
   .author-overlay {
     position:fixed; left:0; right:0; bottom:0;
     display:none; justify-content:center;
@@ -105,113 +180,171 @@
     position:absolute; top:-13px; left:18px; background:#0a0a12;
     border:1px solid rgba(255,255,255,0.4); border-radius:6px;
     padding:2px 14px; color:#eee; font-size:13px; letter-spacing:.2em;
-    font-family:"Hiragino Mincho ProN","Yu Mincho","YuMincho",serif;
   }
   .author-overlay .msg {
     color:#eee; font-size:16px; line-height:2.1; letter-spacing:.04em;
     white-space:pre-wrap; min-height:100px; text-align:left;
-    font-family:"Hiragino Mincho ProN","Yu Mincho","YuMincho",serif;
   }
   .author-overlay .next-mark {
     text-align:right; color:rgba(255,255,255,0.55); font-size:11px; margin-top:6px;
+  }
+  @media (max-width:700px) and (orientation:portrait) {
+    .stage {
+      position:fixed;
+      left:50%;
+      top:50%;
+      width:100dvh;
+      height:100dvw;
+      min-height:0;
+      padding:10px;
+      transform:translate(-50%,-50%) rotate(90deg);
+    }
+    .book { width:min(98%, calc((100dvw - 24px) * 4 / 3)); }
+    .nav { display:none; }
+  }
+  @media (max-width:700px) and (orientation:landscape) {
+    .stage { padding:8px; }
+    .book { width:min(98vw, calc((100dvh - 20px) * 4 / 3)); }
+    .nav { display:none; }
   }
 </style>
 </head>
 <body>
 
-<div class="book">
-  <div class="page" id="page"></div>
+<div class="stage">
+  <div class="book" id="book" aria-label="絵本『風の王子と七つの誓い』"></div>
+  <div class="nav">
+    <button id="prevBtn">← 前へ</button>
+    <span class="indicator" id="indicator"></span>
+    <button id="nextBtn">次へ →</button>
+  </div>
 </div>
-
-<div class="nav">
-  <button id="prevBtn">← まえへ</button>
-  <span class="indicator" id="indicator"></span>
-  <button id="nextBtn">つぎへ →</button>
-</div>
-<p class="hint">ページの右半分をタップすると進み、左半分で戻ります</p>
 
 <p class="back"><a href="index.html">← トップページへ</a></p>
 
+<div class="author-overlay" id="authorOverlay"><div class="box"><div class="name-tag" id="authorNameTag">謎の猫</div><div class="msg" id="authorMsg"></div><div class="next-mark">▼</div></div></div>
+
 <script>
-const pages = [
-  { cls:"cover", html:`<div class="orn">✦ ✦ ✦</div><h1>風の王子と<br>七つの誓い</h1><div class="sub">― えほん ―</div>` },
-  { html:`<p>むかしむかし、風の国にひとりの王子さまがいた。</p><p>白い馬セイルに乗って風とともに空を駆ける、やさしく強い王子さま。</p>` },
-  { html:`<p>王子さまは戦うのが上手だった。けれど、それよりもとても大事にしていることがあった。</p><p>小さいころ、母である国の女王さまがそっと教えてくれたこと。</p><p>「この国をまもるには、つよいだけじゃ たりませんよ。」</p>` },
-  { html:`<p>王子さまは七つの“ちかい”を胸に刻んだ。</p><p>「これは、けんを ふるうための やくそくでは ありません。人の心を、まもる やくそくです。」</p>` },
-  { cls:"vows", html:`<h2>七つのちかい</h2><ol>
-    <li><span class="num">一</span>うそを つかないこと</li>
-    <li><span class="num">二</span>なみだを わらわないこと</li>
-    <li><span class="num">三</span>よわい人を みすてないこと</li>
-    <li><span class="num">四</span>つよいときほど、えらそうに しないこと</li>
-    <li class="key"><span class="num">五</span>ひとりぼっちの手を はなさないこと</li>
-    <li><span class="num">六</span>きれいなものを こわさないこと</li>
-    <li><span class="num">七</span>たいせつなものを、まもりぬくこと</li>
-  </ol>` },
-  { html:`<p>王子さまは今日も白い馬セイルと一緒に、助けを待つ声を探して空を飛ぶ。</p><p>たどりついたのは暗い森の中。木々の間に黒いもやもやが揺れ、その真ん中でひとりの女の子が泣いていた。</p>` },
-  { html:`<p>「カゲマ」——泣き声を食べて大きくなる、心の暗闇。</p><p>王子さまは剣を抜いた。でもすぐには振らない。</p><p>「ちかいを、わすれるな。たたかうだけじゃ、心は たすけられない。」</p>` },
-  { html:`<p>王子さまはそっと女の子に近づいた。</p><p>「こわがらなくていい。ぼくは にげないよ。」</p><p>やさしく手を伸ばすと、女の子の手が震えながらそっと伸びてきて——カゲマは静かに風に溶けていった。</p>` },
-  { html:`<p>女の子は泣きながら少しだけ笑った。</p><p>「……ありがとう、王子さま」</p><p>王子さまは頷いてやさしく答える。</p><p>「きみは、たいせつなひと。これからは、もう ひとりじゃないよ。」</p>` },
-  { html:`<p>王子さまはまた白い馬に乗って空を飛ぶ。助けを待つ声がどこかに聞こえるから。</p><p>そして王子さまの心には、いつでも七つのちかいが風のように吹いている。</p><div class="end-mark">― おわり ―</div>` }
+const art = `<img src="ehon-chara.svg" alt="">`;
+const textPages = [
+`<p>むかしむかし、かぜの国に、ひとりの王子さまがいました。</p><p>白いうまの セイル にのって、かぜとともに空をかける、やさしく つよい 王子さまです。</p>`,
+`<p>王子さまは、たたかうのが じょうずでした。けれど、それよりも とても だいじにしていることが ありました。</p><p>それは、ちいさなころ、おかあさま──国の女王さまが、そっと おしえてくれたこと。</p><p>「この国をまもるには、　つよいだけじゃ たりませんよ。」</p>`,
+`<div class="vows"><p>王子さまは、七つの“ちかい”を むねに きざみました。</p><p>①　うそを つかないこと</p><p>②　なみだを わらわないこと</p><p>③　よわい人を みすてないこと</p><p>④　つよいときほど、えらそうに しないこと</p><p>⑤　ひとりぼっちの手を はなさないこと</p><p>⑥　きれいなものを こわさないこと</p><p>⑦　たいせつなものを、まもりぬくこと</p><p>「これは、けんを ふるうための やくそくでは ありません。　人の心を、まもる やくそくです。」</p></div>`,
+`<p>王子さまは 今日も、白いうまのセイルと いっしょに、たすけをまつ声を さがして、空をとびます。</p><p>「──たすけて……」</p><p>かぜが そっと、王子さまの耳に ささやきました。</p>`,
+`<p>たどりついたのは、 くらい くらい もりの中。</p><p>木々のあいだに、くろい もやもやが ゆれていて、そのまんなかで、ひとりの女の子が ないていました。</p>`,
+`<p>「カゲマ」──なきごえを たべて おおきくなる、心の くらやみ。</p><p>王子さまは、けんを ぬきました。でも、すぐには ふりません。</p><p>「ちかいを、わすれるな。　たたかうだけじゃ、心は たすけられない。」</p>`,
+`<p>王子さまは そっと、 女の子に ちかづきました。</p><p>「こわがらなくていい。ぼくは にげないよ。」</p><p>そして、やさしく 手を のばします。</p><p>女の子の手が、ふるえながら そっと のびてくると──</p><p>カゲマは、しずかに かぜに とけていきました。</p>`,
+`<p>女の子は、なきながら すこしだけ わらいました。</p><p>「……ありがとう、王子さま」</p><p>王子さまは うなずき、やさしくこたえます。</p><p>「きみは、たいせつなひと。　これからは、もう ひとりじゃないよ。」</p>`,
+`<p>また、白いうまにのって 王子さまは 空をとびます。</p><p>たすけを まつ声が、どこかに きこえるから。</p><p>そして 王子さまの心には、</p><p>いつでも 七つのちかいが かぜのように ふいているのです。</p>`
 ];
+
+function half(side, kind, inner, pageno) {
+  return `<div class="half ${side} ${kind}">${inner || ""}${pageno ? `<div class="pageno">${pageno}</div>` : ""}</div>`;
+}
+
+const states = [];
+states.push({
+  left: half("left", "empty", ""),
+  right: half("right", "cover", `<h1>風の王子と<br>七つの誓い</h1>`)
+});
+textPages.forEach((html, i) => {
+  states.push({
+    left: half("left", "text", html, i * 2 + 1),
+    right: half("right", "art", art, i * 2 + 2)
+  });
+});
+states.push({
+  left: half("left", "back-cover", ""),
+  right: half("right", "empty", "")
+});
 
 let cur = 0;
 let turning = false;
-const pageEl = document.getElementById("page");
+let lastTurnAt = 0;
+const book = document.getElementById("book");
 const prevBtn = document.getElementById("prevBtn");
 const nextBtn = document.getElementById("nextBtn");
 const indicator = document.getElementById("indicator");
 
 function render() {
-  const p = pages[cur];
-  pageEl.className = "page" + (p.cls ? " " + p.cls : "");
-  pageEl.innerHTML = p.html + `<div class="pageno">${cur + 1} / ${pages.length}</div>`;
+  book.innerHTML = `<div class="spread">${states[cur].left}${states[cur].right}</div>`;
   prevBtn.disabled = cur === 0;
-  nextBtn.disabled = cur === pages.length - 1;
-  indicator.textContent = (cur === 0) ? "表紙" : (cur === pages.length - 1 ? "おわり" : "");
-  if (window.__ehonCheckEnd) window.__ehonCheckEnd(cur === pages.length - 1);
+  nextBtn.disabled = cur === states.length - 1;
+  indicator.textContent = cur === 0 ? "表紙" : (cur === states.length - 1 ? "裏表紙" : `${cur} / 9`);
 }
 
 function turn(dir) {
   const next = cur + dir;
-  if (turning || next < 0 || next >= pages.length) return;
+  const now = Date.now();
+  if (turning || now - lastTurnAt < 120 || next < 0 || next >= states.length) return;
   turning = true;
-  pageEl.style.transformOrigin = dir > 0 ? "left center" : "right center";
-  pageEl.classList.add(dir > 0 ? "turning-next" : "turning-prev");
-  setTimeout(() => {
+  lastTurnAt = now;
+
+  const baseLeft = dir > 0 ? states[cur].left : states[next].left;
+  const baseRight = dir > 0 ? states[next].right : states[cur].right;
+  const front = dir > 0 ? states[cur].right : states[cur].left;
+  const back = dir > 0 ? states[next].left : states[next].right;
+
+  book.innerHTML =
+    `<div class="spread">${baseLeft}${baseRight}</div>` +
+    `<div class="leaf ${dir > 0 ? "next" : "prev"}" id="leaf">` +
+      `<div class="face">${front}</div>` +
+      `<div class="face back-face">${back}</div>` +
+    `</div>`;
+
+  const leaf = document.getElementById("leaf");
+  leaf.animate(
+    [
+      { transform: "rotateY(0deg)" },
+      { transform: `rotateY(${dir > 0 ? -180 : 180}deg)` }
+    ],
+    { duration: 650, easing: "cubic-bezier(.35,.05,.25,1)", fill: "forwards" }
+  ).onfinish = () => {
     cur = next;
-    render();
-    pageEl.classList.remove("turning-next", "turning-prev");
     turning = false;
-  }, 220);
+    lastTurnAt = Date.now();
+    render();
+    if (window.__ehonCheckEnd) window.__ehonCheckEnd(cur === states.length - 1);
+  };
 }
 
 nextBtn.addEventListener("click", () => turn(1));
 prevBtn.addEventListener("click", () => turn(-1));
-
-pageEl.addEventListener("click", (e) => {
-  const rect = pageEl.getBoundingClientRect();
-  const x = e.clientX - rect.left;
-  turn(x > rect.width / 2 ? 1 : -1);
-});
-
 document.addEventListener("keydown", (e) => {
   if (e.key === "ArrowRight") turn(1);
   if (e.key === "ArrowLeft") turn(-1);
 });
 
-let touchX = null;
-pageEl.addEventListener("touchstart", (e) => { touchX = e.touches[0].clientX; }, { passive:true });
-pageEl.addEventListener("touchend", (e) => {
-  if (touchX === null) return;
-  const dx = e.changedTouches[0].clientX - touchX;
-  if (Math.abs(dx) > 40) turn(dx < 0 ? 1 : -1);
-  touchX = null;
-}, { passive:true });
+function isRotatedPhone() {
+  return window.matchMedia("(max-width:700px) and (orientation:portrait)").matches;
+}
+
+let pointerStart = null;
+book.addEventListener("pointerdown", (e) => {
+  if (pointerStart) return;
+  pointerStart = { id: e.pointerId, x: e.clientX, y: e.clientY };
+});
+book.addEventListener("pointerup", (e) => {
+  if (!pointerStart || e.pointerId !== pointerStart.id) return;
+  const rect = book.getBoundingClientRect();
+  const rotated = isRotatedPhone();
+  const dx = rotated ? e.clientY - pointerStart.y : e.clientX - pointerStart.x;
+  const dy = rotated ? e.clientX - pointerStart.x : e.clientY - pointerStart.y;
+  pointerStart = null;
+  if (Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+    turn(dx < 0 ? 1 : -1);
+    return;
+  }
+  const ratio = rotated
+    ? (e.clientY - rect.top) / rect.height
+    : (e.clientX - rect.left) / rect.width;
+  turn(ratio > 0.5 ? 1 : -1);
+});
+book.addEventListener("pointercancel", () => { pointerStart = null; });
 
 render();
 </script>
 
-<div class="author-overlay" id="authorOverlay"><div class="box"><div class="name-tag" id="authorNameTag">謎の猫</div><div class="msg" id="authorMsg"></div><div class="next-mark">▼</div></div></div>
 <script>
 (function(){
   var overlay = document.getElementById("authorOverlay");
@@ -230,19 +363,19 @@ render();
       if (i >= text.length){ clearInterval(timer); typing = false; }
     }, 45);
   }
-  window.__ehonCheckEnd = function(isLast){
-    /* 「絵本」を検索して最後まで読んだら、プロフィールの文字化けが剥がれる */
-    if (isLast && sessionStorage.getItem("SEARCHED_4") === "true") {
+  window.__ehonCheckEnd = function(isClosed){
+    /* 「絵本」を検索して最後まで読んで閉じたら、プロフィールの文字化けが剥がれる */
+    if (isClosed && sessionStorage.getItem("SEARCHED_4") === "true") {
       sessionStorage.setItem("PEEL_4", "true");
     }
     if (sessionStorage.getItem("HORNET_deleted") === "true") return;
-    if (isLast && !shown) {
+    if (isClosed && !shown) {
       shown = true;
       setTimeout(function(){
         document.getElementById("authorNameTag").textContent = sessionStorage.getItem("CAT_known") === "true" ? "にゃお" : "謎の猫";
         overlay.classList.add("show");
         typewrite();
-      }, 3000);
+      }, 1200);
     }
   };
   overlay.addEventListener("click", function(){
