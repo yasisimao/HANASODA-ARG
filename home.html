@@ -3765,7 +3765,7 @@ document.addEventListener("click", function(e){
   var area = document.getElementById("storyLinkArea");
   if (area) area.style.display = "block";
   if(sessionStorage.getItem("HORNET_thanked") === "true") return;
-  var catMsg = "ありがとう。\n\n死亡フラグは、全部消えた。\n\nこれで咲希は、帰ってこれる。\n\n……にゃー、にゃーにゃー、にゃー……";
+  var catMsg = "ありがとう。\n\n死亡フラグは、全部消えた。\n\nこれで咲希は、帰ってこれる。";
   var authorMsg = "あなたも戻ってこれたみたいだね。\n\n続きのストーリーは、ページの上のボタンから読めるよ。\n\n展示にもサイトにも、まだ見どころが残ってるから、よかったら見ていってね。\n\n終わったら、サイトの一番下にある『最初から体験する』を押して、次の人に代わってあげてね。";
   var overlay = document.getElementById("authorThanks");
   var textEl = document.getElementById("authorThanksText");
@@ -3791,12 +3791,49 @@ document.addEventListener("click", function(e){
     }, 45);
   }
   function currentText(){ return stage === 0 ? catMsg : authorMsg; }
-  typeText(catMsg);
+  /* 猫の言葉は、表示し終わった後に一文字ずつ鳴き声へ変わっていく */
+  var meowTimer = null;
+  var meowing = false;
+  var meowed = false;
+  function meowText(text){
+    var cycle = ["に", "ゃ", "ー"];
+    var k = 0;
+    return text.split("").map(function(ch){
+      if (ch === "\n" || ch === "。" || ch === "、" || ch === " ") return ch;
+      return cycle[(k++) % 3];
+    }).join("");
+  }
+  function startMeow(){
+    if (stage !== 0 || meowing || meowed) return;
+    meowing = true;
+    var from = catMsg;
+    var to = meowText(catMsg);
+    var i = 0;
+    clearInterval(meowTimer);
+    meowTimer = setInterval(function(){
+      i++;
+      textEl.textContent = to.slice(0, i) + from.slice(i);
+      if (i >= from.length) {
+        clearInterval(meowTimer);
+        meowing = false;
+        meowed = true;
+      }
+    }, 35);
+  }
+  typeText(catMsg, function(){ setTimeout(startMeow, 1400); });
   overlay.addEventListener("click", function(){
     if (typing) {
       clearInterval(typeTimer);
       typing = false;
       textEl.textContent = currentText();
+      if (stage === 0) setTimeout(startMeow, 1400);
+      return;
+    }
+    if (meowing) {
+      clearInterval(meowTimer);
+      meowing = false;
+      meowed = true;
+      textEl.textContent = meowText(catMsg);
       return;
     }
     if (stage === 0) {
