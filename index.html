@@ -3441,7 +3441,7 @@ function searchSite(event){
     event.preventDefault();
     const keyword = document.getElementById("searchInput").value.replace(/[\s　]+/g, "").toLowerCase();
     const result = document.getElementById("searchResult");
-    const pages = {"さき":"#characters","咲希":"#characters","茅野咲希":"#characters","茅野":"#characters","ひな":"#characters","妃梨":"#characters","栗栖川妃梨":"#characters","栗栖川":"#characters","sodatter":"Sodatter.html","そだったー":"Sodatter.html","ニュース":"Hanasoda!ニュース.html","news":"Hanasoda!ニュース.html","事件":"事件2.html","あの事件":"事件2.html","あの日":"事件2.html","5月8日":"事件2.html","トップページ":"index.html","花咲く場所で希望を育てて":"index.html","はなそだ":"index.html","くろすけとももた":"くろすけとももた.html","アニメ":"くろすけとももた.html","花屋":"フローライツキ.html","フローライツキ":"フローライツキ.html","flora itsuki":"フローライツキ.html","日花市":"map.html","地図":"map.html","マップ":"map.html","絵本":"ehon.html","デート":"はなそだデート編.html","tiktok":"はなそだTikTok.html","路線図":"https://muse.ai/s/san-hua-tie-dao-lu-xian-tu-xey6xypxcgnxoxts/qEsYYAEKCsODscqAb_nGh9tIyVEmgVkdHY2aW_OkNPI","鉄道":"https://muse.ai/s/san-hua-tie-dao-lu-xian-tu-xey6xypxcgnxoxts/qEsYYAEKCsODscqAb_nGh9tIyVEmgVkdHY2aW_OkNPI","三華鉄道":"https://muse.ai/s/san-hua-tie-dao-lu-xian-tu-xey6xypxcgnxoxts/qEsYYAEKCsODscqAb_nGh9tIyVEmgVkdHY2aW_OkNPI","ティックトック":"はなそだTikTok.html","高校デート":"はなそだデート編.html","ノベルゲーム":"はなそだデート編.html","ゲーム":"はなそだデート編.html","風の王子":"ehon.html","風の王子と七つの誓い":"ehon.html","七つの誓い":"ehon.html","施設":"siranari.html","白鳴学園":"siranari.html","猫":"#characters","にゃお":"#characters","イツキネコ":"#characters","いつきねこ":"#characters","かやの":"#characters","かやのさき":"#characters","くりすがわ":"#characters","くりすがわひな":"#characters","まや":"#characters","麻耶":"#characters","桜井":"#characters","さくらい":"#characters","桜井麻耶":"#characters","さくらいまや":"#characters","白鳴":"siranari.html","児童養護施設":"siranari.html","養護施設":"siranari.html","誓い":"ehon.html"};
+    const pages = {"さき":"#characters","咲希":"#characters","茅野咲希":"#characters","茅野":"#characters","ひな":"#characters","妃梨":"#characters","栗栖川妃梨":"#characters","栗栖川":"#characters","sodatter":"Sodatter.html","そだったー":"Sodatter.html","事件":"事件2.html","あの事件":"事件2.html","あの日":"事件2.html","5月8日":"事件2.html","トップページ":"index.html","花咲く場所で希望を育てて":"index.html","はなそだ":"index.html","くろすけとももた":"くろすけとももた.html","アニメ":"くろすけとももた.html","花屋":"フローライツキ.html","フローライツキ":"フローライツキ.html","flora itsuki":"フローライツキ.html","日花市":"map.html","地図":"map.html","マップ":"map.html","絵本":"ehon.html","デート":"はなそだデート編.html","tiktok":"はなそだTikTok.html","路線図":"https://muse.ai/s/san-hua-tie-dao-lu-xian-tu-xey6xypxcgnxoxts/qEsYYAEKCsODscqAb_nGh9tIyVEmgVkdHY2aW_OkNPI","鉄道":"https://muse.ai/s/san-hua-tie-dao-lu-xian-tu-xey6xypxcgnxoxts/qEsYYAEKCsODscqAb_nGh9tIyVEmgVkdHY2aW_OkNPI","三華鉄道":"https://muse.ai/s/san-hua-tie-dao-lu-xian-tu-xey6xypxcgnxoxts/qEsYYAEKCsODscqAb_nGh9tIyVEmgVkdHY2aW_OkNPI","ティックトック":"はなそだTikTok.html","高校デート":"はなそだデート編.html","ノベルゲーム":"はなそだデート編.html","ゲーム":"はなそだデート編.html","風の王子":"ehon.html","風の王子と七つの誓い":"ehon.html","七つの誓い":"ehon.html","施設":"siranari.html","白鳴学園":"siranari.html","猫":"#characters","にゃお":"#characters","イツキネコ":"#characters","いつきねこ":"#characters","かやの":"#characters","かやのさき":"#characters","くりすがわ":"#characters","くりすがわひな":"#characters","まや":"#characters","麻耶":"#characters","桜井":"#characters","さくらい":"#characters","桜井麻耶":"#characters","さくらいまや":"#characters","白鳴":"siranari.html","児童養護施設":"siranari.html","養護施設":"siranari.html","誓い":"ehon.html"};
     /* 検索で文字化けが剥がれる段階 */
     const stageKeys = {"さき":1,"咲希":1,"茅野咲希":1,"茅野":1,"あの事件":2,"事件":2,"あの日":2,"5月8日":2,"施設":3,"白鳴学園":3,"絵本":4,"風の王子":4,"風の王子と七つの誓い":4,"七つの誓い":4,"かやの":1,"かやのさき":1,"白鳴":3,"児童養護施設":3,"養護施設":3,"誓い":4};
     if(!keyword){
@@ -3458,16 +3458,17 @@ function searchSite(event){
                 sessionStorage.setItem("SEARCHED_" + stage, "true");
             }
             var charIndex = {"さき":0,"咲希":0,"茅野咲希":0,"茅野":0,"かやの":0,"かやのさき":0,"ひな":1,"妃梨":1,"栗栖川妃梨":1,"栗栖川":1,"くりすがわ":1,"くりすがわひな":1,"猫":2,"にゃお":2,"イツキネコ":2,"いつきねこ":2,"まや":3,"麻耶":3,"桜井":3,"さくらい":3,"桜井麻耶":3,"さくらいまや":3}[key];
-            if(charIndex !== undefined){
-                /* そのキャラのカードを表示してからキャラクター欄へ */
-                result.innerHTML = '<a href="#characters" onclick="' + (stage === 1 ? 'peelStage1();' : '') + 'goToCharacter(' + charIndex + ')">「' + key + '」のページを見る</a>';
-            }else{
-                result.innerHTML = '<a href="' + pages[key] + '"' + (stage === 1 ? ' onclick="peelStage1()"' : '') + '>「' + key + '」のページを見る</a>';
-            }
+            var charLabels = ["キャラクター─茅野咲希","キャラクター─栗栖川妃梨","キャラクター─にゃお","キャラクター─桜井麻耶"];
+            var pageLabels = {"Sodatter.html":"そだったー","事件2.html":"Hanasoda!ニュース─あの事件","index.html":"花咲く場所で希望を育てて─トップページ","くろすけとももた.html":"くろすけとももた","フローライツキ.html":"Flora Itsuki─花屋","map.html":"日花市─マップ","ehon.html":"絵本─風の王子と七つの誓い","はなそだデート編.html":"ニュース─ノベルゲーム『高校デート編』","はなそだTikTok.html":"ニュース─公式TikTokアカウント開設","siranari.html":"白鳴学園─児童養護施設"};
+            var label = charIndex !== undefined ? charLabels[charIndex] : (pageLabels[pages[key]] || "三華鉄道─路線図");
+            var dest = charIndex !== undefined ? "#characters" : pages[key];
+            var destText = dest.replace(/^https:\/\/[^/]+\//, "");
+            var onclick = (stage === 1 ? 'peelStage1();' : '') + (charIndex !== undefined ? 'goToCharacter(' + charIndex + ');' : '');
+            result.innerHTML = '<a href="' + dest + '"' + (onclick ? ' onclick="' + onclick + '"' : '') + ' style="display:block;text-align:left;text-decoration:none;"><span style="display:block;font-size:17px;color:#2f5d3a;text-decoration:underline;text-underline-offset:3px;">' + label + '</span><span style="display:block;font-size:12px;color:#8a958a;margin-top:2px;">' + destText + '</span></a>';
             return;
         }
     }
-    result.textContent = "該当するページが見つかりません。言葉を変えて探してみて。";
+    result.textContent = "該当するページが見つかりません。";
 }
 
 /* =========================
