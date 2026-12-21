@@ -3795,45 +3795,57 @@ document.addEventListener("click", function(e){
   var meowTimer = null;
   var meowing = false;
   var meowed = false;
-  function meowText(text){
-    var cycle = ["に", "ゃ", "ー"];
-    var k = 0;
-    return text.split("").map(function(ch){
-      if (ch === "\n" || ch === "。" || ch === "、" || ch === " ") return ch;
-      return cycle[(k++) % 3];
-    }).join("");
+  var meowMsg = "にゃーにゃ。\n\nにゃんにゃー、にゃにゃん。\n\nにゃーにゃ、にゃにゃにゃ。";
+  function meowFrame(converted){
+    var fromParts = catMsg.split(/([。、\n])/);
+    var toParts = meowMsg.split(/([。、\n])/);
+    var rest = converted;
+    var out = "";
+    for (var j = 0; j < fromParts.length; j++) {
+      var seg = fromParts[j];
+      if (seg === "。" || seg === "、" || seg === "\n") { out += seg; continue; }
+      var take = Math.max(0, Math.min(seg.length, rest));
+      rest -= take;
+      out += (toParts[j] || "").slice(0, take) + seg.slice(take);
+      if (take >= seg.length) out = out.slice(0, out.length - 0); /* 区切りまで変換済み */
+      if (take >= seg.length && (toParts[j] || "").length !== seg.length) {
+        /* 文字数が違う区切りは、変換し終わったら鳴き声の文字数に合わせる */
+        out = out.slice(0, out.length - (toParts[j] || "").slice(0, take).length) + (toParts[j] || "");
+      }
+    }
+    return out;
   }
   function startMeow(){
     if (stage !== 0 || meowing || meowed) return;
     meowing = true;
-    var from = catMsg;
-    var to = meowText(catMsg);
+    var total = catMsg.replace(/[。、\n]/g, "").length;
     var i = 0;
     clearInterval(meowTimer);
     meowTimer = setInterval(function(){
       i++;
-      textEl.textContent = to.slice(0, i) + from.slice(i);
-      if (i >= from.length) {
+      textEl.textContent = meowFrame(i);
+      if (i >= total) {
         clearInterval(meowTimer);
         meowing = false;
         meowed = true;
+        textEl.textContent = meowMsg;
       }
     }, 35);
   }
-  typeText(catMsg, function(){ setTimeout(startMeow, 1400); });
+  typeText(catMsg, function(){ setTimeout(startMeow, 600); });
   overlay.addEventListener("click", function(){
     if (typing) {
       clearInterval(typeTimer);
       typing = false;
       textEl.textContent = currentText();
-      if (stage === 0) setTimeout(startMeow, 1400);
+      if (stage === 0) setTimeout(startMeow, 600);
       return;
     }
     if (meowing) {
       clearInterval(meowTimer);
       meowing = false;
       meowed = true;
-      textEl.textContent = meowText(catMsg);
+      textEl.textContent = meowMsg;
       return;
     }
     if (stage === 0) {
