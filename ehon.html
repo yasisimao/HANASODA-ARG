@@ -175,7 +175,7 @@
   }
   .author-overlay.show { display:flex; }
   .author-overlay .box {
-    pointer-events:auto; position:relative; width:min(680px,94vw);
+    pointer-events:none; position:relative; width:min(680px,94vw);
     background:rgba(8,8,14,0.93); border:1px solid rgba(255,255,255,0.4);
     border-radius:10px; padding:28px 24px 22px; cursor:pointer;
     box-shadow:0 8px 30px rgba(0,0,0,0.5);
@@ -382,16 +382,15 @@ render();
       }, 1200);
     }
   };
-  overlay.addEventListener("click", function(){
-    /* 1回目のクリックで全文表示、2回目で閉じる */
-    if (typing) {
-      clearInterval(timer);
-      typing = false;
-      msgEl.textContent = text;
-      return;
-    }
+  document.addEventListener("pointerdown", function(e){
+    /* 声が出たあと、どこをタップしても声を閉じて絵本を見返せるようにする */
+    if (!overlay.classList.contains("show")) return;
+    clearInterval(timer);
+    typing = false;
     overlay.classList.remove("show");
-  });
+    e.stopPropagation();
+    e.preventDefault();
+  }, true);
 })();
 </script>
 
