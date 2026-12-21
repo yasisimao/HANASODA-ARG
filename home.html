@@ -2523,6 +2523,10 @@ html,body{
     margin:2px 0;
     line-height:1.6;
 }
+
+#news .news-main a{ text-align:center; justify-content:center; }
+#news .news-extra{ display:none; }
+#news .news-extra.open{ display:block; }
 </style>
 </head>
 
@@ -2895,7 +2899,7 @@ html,body{
                     <span class="news-date">2026.01.21</span><span>
                     【話題】“意味がわからないのに使いたくなる”　ふざけすぎたLINEスタンプ『おかしなやさいーズ』が登場
                 </span></a>
-                <a href="Hanasoda!ニュース.html">
+                <a href="事件2.html">
                     <span class="news-date">2009.05.08</span><span>
                     【速報】自宅で両親死亡、5歳女児を保護　近隣住民が通報
                 </span></a>
@@ -2903,7 +2907,26 @@ html,body{
 
         </div>
 
-        <a class="news-more" href="Hanasoda!ニュース.html">MORE<span class="more-circle"></span></a>
+        <div class="news-main news-extra" id="newsExtra">
+                <a href="事件3.html">
+                    <span class="news-date">2009.05.21</span><span>
+                    【続報】両親死亡事件、父の死因は出血性ショック　司法解剖で判明
+                </span></a>
+                <a href="事件4.html">
+                    <span class="news-date">2009.06.07</span><span>
+                    【解説】刑事責任問われず　5歳女児の今後は
+                </span></a>
+        </div>
+
+        <a class="news-more" href="#" id="newsMore">MORE<span class="more-circle"></span></a>
+        <script>
+        document.getElementById("newsMore").addEventListener("click", function(e){
+            e.preventDefault();
+            var extra = document.getElementById("newsExtra");
+            var open = extra.classList.toggle("open");
+            this.firstChild.textContent = open ? "CLOSE" : "MORE";
+        });
+        </script>
 
     </div>
 
