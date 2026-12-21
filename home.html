@@ -3795,7 +3795,7 @@ document.addEventListener("click", function(e){
   var meowTimer = null;
   var meowing = false;
   var meowed = false;
-  var meowMsg = "にゃーにゃ。\n\nにゃんにゃー、にゃにゃん。\n\nにゃーにゃ、にゃにゃにゃ。";
+  var meowMsg = "にゃーにゃ。\n\nにゃんにゃー、にゃにゃん。\n\nにゃーにゃ、にゃにゃーにゃ。";
   /* 言葉が崩れるように、文字がばらばらの順番で鳴き声に変わっていく */
   function meowCells(){
     var fromParts = catMsg.split(/([。、\n])/);
@@ -3805,7 +3805,7 @@ document.addEventListener("click", function(e){
       var seg = fromParts[j];
       if (seg === "。" || seg === "、" || seg === "\n") { cells.push({ from: seg, to: seg, fixed: true }); continue; }
       for (var c = 0; c < seg.length; c++) {
-        cells.push({ from: seg[c], to: (toParts[j] || "")[c] || "", fixed: false });
+        cells.push({ from: seg[c], to: c === seg.length - 1 ? (toParts[j] || "").slice(c) : ((toParts[j] || "")[c] || ""), fixed: false });
       }
     }
     return cells;
