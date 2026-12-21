@@ -2645,7 +2645,7 @@ function peelDone(stage){
 }
 
 function segHTML(seg, breakPeriod){
-    if(seg.t !== undefined) return breakPeriod ? seg.t.replace(/(。)/g, "$1<br>") : seg.t;
+    if(seg.t !== undefined) return (breakPeriod && !seg.nobr) ? seg.t.replace(/(。)/g, "$1<br>") : seg.t;
     const peeled = peelDone(seg.s) && animatedStages.has(seg.s);
     let text = peeled ? seg.real : seg.gar;
     if(breakPeriod) text = text.replace(/(。)/g, "$1<br>");
@@ -2683,7 +2683,7 @@ const characters = [
         description:[
             {t:"クールで"},
             {s:1, real:"冷静", gar:"蜀ｷ髱"},
-            {t:"。どこか"},
+            {t:"。どこか", nobr:true},
             {s:1, real:"近寄りがたい空気を纏い", gar:"霑大ｯ繧翫′縺溘＞遨ｺ豌励ｒ郤上＞"},
             {t:"、"},
             {s:1, real:"必要以上に他人と", gar:"蠢隕∽ｻ･荳翫↓莉紋ｺｺ縺ｨ"},
