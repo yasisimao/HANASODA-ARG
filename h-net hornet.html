@@ -146,8 +146,10 @@ button:disabled {
     right: 15px;
     border: none;
     background: transparent;
-    font-size: 24px;
-    padding: 0 8px;
+    font-size: 30px;
+    padding: 6px 14px;
+    min-width: 48px;
+    min-height: 48px;
     color: #6e2b2b;
 }
 
@@ -1017,6 +1019,9 @@ function enableAccountDeletion() {
 
     note.textContent =
         "有効な依頼はありません。アカウントを削除できます。";
+    note.style.fontSize = "14px";
+    note.style.color = "#d8b4b4";
+    button.scrollIntoView({ behavior: "smooth", block: "center" });
 
 }
 

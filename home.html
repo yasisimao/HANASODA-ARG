@@ -2342,6 +2342,7 @@ html,body{
 
 .character-info #characterJob::before{content:"肩書き";}
 .character-info #characterBirthday::before{content:"誕生日";}
+.character-info #characterBirthday.age::before{content:"年齢";}
 .character-info #characterHeight::before{content:"身長";}
 .character-info #characterLikes::before{content:"好きなもの";}
 
@@ -3148,6 +3149,7 @@ function changeCharacter(direction){
 
     birthday.textContent =
         character.birthday;
+    birthday.classList.toggle("age", currentCharacter === 2);
 
     birthday.style.display =
         character.birthday
@@ -3681,7 +3683,7 @@ function searchSite(event){
 
         { words:["いつきねこ","イツキネコ","にゃお","猫"], text:"にゃお — キャラクター", action:"character", index:2 },
 
-        { words:["まや","麻耶","桜井","さくらい","店長"], text:"桜井 麻耶 — キャラクター", action:"character", index:3 },
+        { words:["まや","麻耶","桜井","さくらい","桜井麻耶","さくらいまや","店長"], text:"桜井 麻耶 — キャラクター", action:"character", index:3 },
 
         { words:["sodatter","そだったー"], text:"Sodatter", url:"Sodatter.html" },
 
@@ -3733,6 +3735,12 @@ function searchSite(event){
 
 
 <script>
+window.addEventListener("pageshow", function(){
+  document.body.style.opacity = "";
+  document.body.style.filter = "";
+  document.body.style.transform = "";
+  document.body.style.transition = "";
+});
 document.addEventListener("click", function(e){
   var a = e.target.closest('a[href="map.html"]');
   if(!a) return;
@@ -3748,7 +3756,7 @@ document.addEventListener("click", function(e){
 <div id="authorThanks" style="display:none; position:fixed; left:0; right:0; bottom:0; z-index:9999; justify-content:center; padding:0 12px 22px; pointer-events:none;">
   <div style="pointer-events:auto; position:relative; width:min(680px,94vw); background:rgba(8,8,14,0.93); border:1px solid rgba(255,255,255,0.4); border-radius:10px; padding:28px 24px 22px; cursor:pointer; box-shadow:0 8px 30px rgba(0,0,0,0.5);">
     <div id="authorThanksName" style="position:absolute; top:-13px; left:18px; background:#0a0a12; border:1px solid rgba(255,255,255,0.4); border-radius:6px; padding:2px 14px; color:#eee; font-size:13px; letter-spacing:0.2em;">謎の猫</div>
-    <div id="authorThanksText" style="color:#eee; font-family:'Hiragino Mincho ProN','Yu Mincho','YuMincho',serif; font-size:16px; line-height:2.1; white-space:pre-wrap; min-height:100px;"></div>
+    <div id="authorThanksText" style="color:#eee; font-family:'Hiragino Mincho ProN','Yu Mincho','YuMincho',serif; font-size:15px; line-height:1.9; white-space:pre-wrap; min-height:100px; max-height:52dvh; overflow-y:auto;"></div>
     <div style="text-align:right; color:rgba(255,255,255,0.55); font-size:11px; margin-top:6px;">▼</div>
   </div>
 </div>

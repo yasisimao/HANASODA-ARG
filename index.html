@@ -2139,6 +2139,7 @@ html,body{
 
 .character-info #characterJob::before{content:"肩書き";}
 .character-info #characterBirthday::before{content:"誕生日";}
+.character-info #characterBirthday.age::before{content:"年齢";}
 .character-info #characterHeight::before{content:"身長";}
 .character-info #characterLikes::before{content:"好きなもの";}
 
@@ -2643,18 +2644,19 @@ function peelDone(stage){
     return true;
 }
 
-function segHTML(seg){
-    if(seg.t !== undefined) return seg.t;
+function segHTML(seg, breakPeriod){
+    if(seg.t !== undefined) return breakPeriod ? seg.t.replace(/(。)/g, "$1<br>") : seg.t;
     const peeled = peelDone(seg.s) && animatedStages.has(seg.s);
-    const text = peeled ? seg.real : seg.gar;
+    let text = peeled ? seg.real : seg.gar;
+    if(breakPeriod) text = text.replace(/(。)/g, "$1<br>");
     const cls = peeled ? "peel-seg" : "peel-seg garbled";
     return '<span class="' + cls + '" data-stage="' + seg.s +
            '" data-real="' + seg.real + '" data-garbled="' + seg.gar + '">' +
            text + '</span>';
 }
 
-function segsHTML(segs){
-    return segs.map(segHTML).join("");
+function segsHTML(segs, breakPeriod){
+    return segs.map(function(seg){ return segHTML(seg, breakPeriod); }).join("");
 }
 
 function segsPlainText(segs){
@@ -2822,6 +2824,7 @@ function renderCharacterText(){
 
     birthday.innerHTML =
         segsHTML(character.birthday);
+    birthday.classList.toggle("age", currentCharacter === 2);
 
     birthday.style.display =
         character.birthday.length
@@ -2846,7 +2849,7 @@ function renderCharacterText(){
             "characterDescription"
         )
         .innerHTML =
-        segsHTML(character.description).replace(/(。)/g, "$1<br>").replace(/<br>$/, "");
+        segsHTML(character.description, true).replace(/<br>(<\/span>)?$/, "$1");
 
     const likes =
         document.getElementById(
@@ -3438,7 +3441,7 @@ function searchSite(event){
     event.preventDefault();
     const keyword = document.getElementById("searchInput").value.replace(/[\s　]+/g, "").toLowerCase();
     const result = document.getElementById("searchResult");
-    const pages = {"さき":"#characters","咲希":"#characters","茅野咲希":"#characters","茅野":"#characters","ひな":"#characters","妃梨":"#characters","栗栖川妃梨":"#characters","栗栖川":"#characters","sodatter":"Sodatter.html","そだったー":"Sodatter.html","ニュース":"#search","news":"#search","事件":"事件2.html","あの事件":"事件2.html","あの日":"事件2.html","5月8日":"事件2.html","トップページ":"index.html","花咲く場所で希望を育てて":"index.html","はなそだ":"index.html","くろすけとももた":"くろすけとももた.html","アニメ":"くろすけとももた.html","花屋":"フローライツキ.html","フローライツキ":"フローライツキ.html","flora itsuki":"フローライツキ.html","日花市":"map.html","地図":"map.html","マップ":"map.html","絵本":"ehon.html","デート":"はなそだデート編.html","tiktok":"はなそだTikTok.html","路線図":"https://muse.ai/s/san-hua-tie-dao-lu-xian-tu-xey6xypxcgnxoxts/qEsYYAEKCsODscqAb_nGh9tIyVEmgVkdHY2aW_OkNPI","鉄道":"https://muse.ai/s/san-hua-tie-dao-lu-xian-tu-xey6xypxcgnxoxts/qEsYYAEKCsODscqAb_nGh9tIyVEmgVkdHY2aW_OkNPI","三華鉄道":"https://muse.ai/s/san-hua-tie-dao-lu-xian-tu-xey6xypxcgnxoxts/qEsYYAEKCsODscqAb_nGh9tIyVEmgVkdHY2aW_OkNPI","ティックトック":"はなそだTikTok.html","高校デート":"はなそだデート編.html","ノベルゲーム":"はなそだデート編.html","ゲーム":"はなそだデート編.html","風の王子":"ehon.html","風の王子と七つの誓い":"ehon.html","七つの誓い":"ehon.html","施設":"siranari.html","白鳴学園":"siranari.html","猫":"#characters","にゃお":"#characters","イツキネコ":"#characters","いつきねこ":"#characters","かやの":"#characters","かやのさき":"#characters","くりすがわ":"#characters","くりすがわひな":"#characters","まや":"#characters","麻耶":"#characters","桜井":"#characters","さくらい":"#characters","白鳴":"siranari.html","児童養護施設":"siranari.html","養護施設":"siranari.html","誓い":"ehon.html"};
+    const pages = {"さき":"#characters","咲希":"#characters","茅野咲希":"#characters","茅野":"#characters","ひな":"#characters","妃梨":"#characters","栗栖川妃梨":"#characters","栗栖川":"#characters","sodatter":"Sodatter.html","そだったー":"Sodatter.html","ニュース":"Hanasoda!ニュース.html","news":"Hanasoda!ニュース.html","事件":"事件2.html","あの事件":"事件2.html","あの日":"事件2.html","5月8日":"事件2.html","トップページ":"index.html","花咲く場所で希望を育てて":"index.html","はなそだ":"index.html","くろすけとももた":"くろすけとももた.html","アニメ":"くろすけとももた.html","花屋":"フローライツキ.html","フローライツキ":"フローライツキ.html","flora itsuki":"フローライツキ.html","日花市":"map.html","地図":"map.html","マップ":"map.html","絵本":"ehon.html","デート":"はなそだデート編.html","tiktok":"はなそだTikTok.html","路線図":"https://muse.ai/s/san-hua-tie-dao-lu-xian-tu-xey6xypxcgnxoxts/qEsYYAEKCsODscqAb_nGh9tIyVEmgVkdHY2aW_OkNPI","鉄道":"https://muse.ai/s/san-hua-tie-dao-lu-xian-tu-xey6xypxcgnxoxts/qEsYYAEKCsODscqAb_nGh9tIyVEmgVkdHY2aW_OkNPI","三華鉄道":"https://muse.ai/s/san-hua-tie-dao-lu-xian-tu-xey6xypxcgnxoxts/qEsYYAEKCsODscqAb_nGh9tIyVEmgVkdHY2aW_OkNPI","ティックトック":"はなそだTikTok.html","高校デート":"はなそだデート編.html","ノベルゲーム":"はなそだデート編.html","ゲーム":"はなそだデート編.html","風の王子":"ehon.html","風の王子と七つの誓い":"ehon.html","七つの誓い":"ehon.html","施設":"siranari.html","白鳴学園":"siranari.html","猫":"#characters","にゃお":"#characters","イツキネコ":"#characters","いつきねこ":"#characters","かやの":"#characters","かやのさき":"#characters","くりすがわ":"#characters","くりすがわひな":"#characters","まや":"#characters","麻耶":"#characters","桜井":"#characters","さくらい":"#characters","桜井麻耶":"#characters","さくらいまや":"#characters","白鳴":"siranari.html","児童養護施設":"siranari.html","養護施設":"siranari.html","誓い":"ehon.html"};
     /* 検索で文字化けが剥がれる段階 */
     const stageKeys = {"さき":1,"咲希":1,"茅野咲希":1,"茅野":1,"あの事件":2,"事件":2,"あの日":2,"5月8日":2,"施設":3,"白鳴学園":3,"絵本":4,"風の王子":4,"風の王子と七つの誓い":4,"七つの誓い":4,"かやの":1,"かやのさき":1,"白鳴":3,"児童養護施設":3,"養護施設":3,"誓い":4};
     if(!keyword){
@@ -3454,7 +3457,7 @@ function searchSite(event){
                 /* それ以外は、検索したあと行き先のページを見たら剥がれる */
                 sessionStorage.setItem("SEARCHED_" + stage, "true");
             }
-            var charIndex = {"さき":0,"咲希":0,"茅野咲希":0,"茅野":0,"かやの":0,"かやのさき":0,"ひな":1,"妃梨":1,"栗栖川妃梨":1,"栗栖川":1,"くりすがわ":1,"くりすがわひな":1,"猫":2,"にゃお":2,"イツキネコ":2,"いつきねこ":2,"まや":3,"麻耶":3,"桜井":3,"さくらい":3}[key];
+            var charIndex = {"さき":0,"咲希":0,"茅野咲希":0,"茅野":0,"かやの":0,"かやのさき":0,"ひな":1,"妃梨":1,"栗栖川妃梨":1,"栗栖川":1,"くりすがわ":1,"くりすがわひな":1,"猫":2,"にゃお":2,"イツキネコ":2,"いつきねこ":2,"まや":3,"麻耶":3,"桜井":3,"さくらい":3,"桜井麻耶":3,"さくらいまや":3}[key];
             if(charIndex !== undefined){
                 /* そのキャラのカードを表示してからキャラクター欄へ */
                 result.innerHTML = '<a href="#characters" onclick="' + (stage === 1 ? 'peelStage1();' : '') + 'goToCharacter(' + charIndex + ')">「' + key + '」のページを見る</a>';
@@ -3552,6 +3555,7 @@ function spawnGlitchBlocks(){
 </script>
 
 <script>
+window.addEventListener("pageshow", function(){ document.body.style.opacity=""; document.body.style.filter=""; document.body.style.transform=""; document.body.style.transition=""; });
 document.addEventListener("click", function(e){
   var a = e.target.closest('a[href="map.html"]');
   if(!a) return;
