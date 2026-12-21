@@ -317,6 +317,6 @@ a{color:#6b4f3a}
   © 2026 Flora Itsuki
 </footer>
 
-<a href="#" onclick="history.back();return false;" style="position:fixed;left:16px;bottom:16px;z-index:9999;background:#fff;color:#4b3a2f;border:1px solid #d8c8b8;border-radius:999px;padding:10px 18px;text-decoration:none;font-size:14px;box-shadow:0 2px 8px rgba(0,0,0,.15)">← 戻る</a>
-</body>
+<a href="#" onclick="history.back();return false;" id="backBtn" style="display:none;position:fixed;left:16px;bottom:16px;z-index:9999;background:#fff;color:#4b3a2f;border:1px solid #d8c8b8;border-radius:999px;padding:10px 18px;text-decoration:none;font-size:14px;box-shadow:0 2px 8px rgba(0,0,0,.15)">← 戻る</a>
+<script>if(history.length>1&&document.referrer)document.getElementById("backBtn").style.display="block";</script></body>
 </html>
