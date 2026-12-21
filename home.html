@@ -3206,12 +3206,15 @@ function changeCharacter(direction){
 
     /* 説明 */
 
+    /* indexと同じ改行：句点で改行、咲希の最初の句点だけ改行しない */
+    var descHTML = character.description.replace(/(。)/g, "$1<br>");
+    if (currentCharacter === 0) descHTML = descHTML.replace("。<br>", "。");
     document
         .getElementById(
             "characterDescription"
         )
-        .textContent =
-        character.description;
+        .innerHTML =
+        descHTML;
 
 
 
