@@ -91,8 +91,8 @@ html,body{overflow-x:hidden;max-width:100%}
 .topbtn{cursor:pointer}
 </style></head><body>
 <header><div class="htop"><div class="logo"><div class="mark">日</div><div><small>地域医療支援病院</small><b>日花市民病院</b></div></div>
-<div class="hright"><span class="tel">☎ 0000-00-0000</span><button class="outline" disabled>医療関係の方</button><button class="outline" disabled>採用情報</button></div></div>
-<nav><div class="nav"><button class="em" disabled>救急外来（24時間体制）</button><button class="ac" disabled>交通アクセス</button><button disabled>受診のご案内</button><button disabled>診療科・部門・センター ⌄</button><button disabled>入院・面会のご案内</button><button disabled>当院について ⌄</button></div></nav></header>
+<div class="hright"><span class="tel">☎ 0000-00-0000</span><button class="outline" onclick="document.getElementById('popular').scrollIntoView({behavior:'smooth'})" style="cursor:pointer">医療関係の方</button><button class="outline" onclick="document.getElementById('recruit').scrollIntoView({behavior:'smooth'})" style="cursor:pointer">採用情報</button></div></div>
+<nav><div class="nav"><button class="em" onclick="document.getElementById('hours').scrollIntoView({behavior:'smooth'})" style="cursor:pointer">救急外来（24時間体制）</button><button class="ac" onclick="document.getElementById('access').scrollIntoView({behavior:'smooth'})" style="cursor:pointer">交通アクセス</button><button onclick="document.getElementById('hours').scrollIntoView({behavior:'smooth'})" style="cursor:pointer">受診のご案内</button><button onclick="document.getElementById('dept').scrollIntoView({behavior:'smooth'})" style="cursor:pointer">診療科・部門・センター ⌄</button><button onclick="document.getElementById('popular').scrollIntoView({behavior:'smooth'})" style="cursor:pointer">入院・面会のご案内</button><button onclick="document.getElementById('about').scrollIntoView({behavior:'smooth'})" style="cursor:pointer">当院について ⌄</button></div></nav></header>
 
 <div class="hero"><h1>いのちに寄り添い、<br>この街とともに歩む。<br>日花市民病院</h1></div>
 <div class="wrap"><div class="hero-cards" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-top:-70px;position:relative;z-index:2">
@@ -104,17 +104,17 @@ html,body{overflow-x:hidden;max-width:100%}
 <div><b>2027.02.10</b>初診受付時間の変更について</div>
 <div><b>2027.01.28</b>院内でのマスク着用のお願い</div></div></div>
 
-<section><div class="wrap"><h2>診療時間のご案内<span>Medical hours</span></h2><div class="cols">
+<section><div class="wrap"><h2 id="hours">診療時間のご案内<span>Medical hours</span></h2><div class="cols">
 <div class="panel"><h3>外来診察日</h3><p>月曜日〜金曜日（祝日・年末年始を除く）</p><p>休診日：土曜・日曜・祝日</p><button class="blue" disabled>外来診察予定表 ›</button> <button class="blue" disabled>休診案内 ›</button></div>
 <div class="panel"><h3>初診・予約外受付</h3><div class="big">8:30 – 11:00</div><p>紹介状をお持ちの方は受付へお声がけください。</p><p><b style="color:#d6336c">救急外来は24時間対応しています。</b></p></div>
 </div></div></section>
 
-<section class="gray"><div class="wrap"><h2>よくご覧いただくページ<span>Popular pages</span></h2><div class="cards">
+<section class="gray"><div class="wrap"><h2 id="popular">よくご覧いただくページ<span>Popular pages</span></h2><div class="cards">
 <button class="card" disabled><b>初めて受診される方</b></button><button class="card" disabled><b>再診の方</b></button><button class="card" disabled><b>救急外来を受診される方</b></button>
 <button class="card" disabled><b>入院・お見舞いされる方</b></button><button class="card" disabled><b>地域の医療機関の方</b></button><button class="card" disabled><b>医療・福祉相談をご希望の方</b></button>
 </div></div></section>
 
-<section><div class="wrap"><h2>診療科・部門・センターを探す<span>Department &amp; Division</span></h2><div class="cards">
+<section><div class="wrap"><h2 id="dept">診療科・部門・センターを探す<span>Department &amp; Division</span></h2><div class="cards">
 <div class="photo p1">診療科</div><div class="photo p2">センター</div><div class="photo p3">部門</div></div>
 <button class="banner" disabled>健康診断・人間ドックのご案内 ›</button></div></section>
 
@@ -133,7 +133,7 @@ html,body{overflow-x:hidden;max-width:100%}
 <div class="newsrow">2027.01.05<br><b>年末年始の診療について</b></div></div></div></section>
 
 <div class="aboutband"></div><section style="padding-top:0"><div class="wrap"><div class="aboutpanel">
-<div><h2>当院について<span>About</span></h2></div><div><p class="mincho">この街で生まれ、<br>この街で生きる人のために。</p>
+<div><h2 id="about">当院について<span>About</span></h2></div><div><p class="mincho">この街で生まれ、<br>この街で生きる人のために。</p>
 <p>日花市民病院は、日花市の地域医療を支える病院として、外来・入院・救急医療を行っています。</p><button class="blue" disabled>詳しく見る ›</button></div>
 </div></div></section>
 
@@ -146,14 +146,14 @@ html,body{overflow-x:hidden;max-width:100%}
 
 
 
-<section class="gray" style="padding:0"><div class="recruit"><div class="txt"><h2>採用情報<span>Recruit</span></h2>
+<section class="gray" style="padding:0"><div class="recruit"><div class="txt"><h2 id="recruit">採用情報<span>Recruit</span></h2>
 <p class="mincho">一緒に、<br>この街の医療を支えませんか。</p><p>医師・看護師・医療スタッフを募集しています。</p>
 <button class="blue" disabled>一覧を見る ›</button></div><div class="img"></div></div>
 <div class="wrap" style="padding:34px 20px 70px"><div class="cols">
 <div class="photo p2">看護部サイト<span style="font-size:14px;margin-left:12px">Nursing department ›</span></div>
 <div class="photo p1">研修医サイト<span style="font-size:14px;margin-left:12px">Medical intern ›</span></div></div></div></section>
 
-<footer><div class="foot"><div><div class="logo"><div class="mark">日</div><div><small style="color:#fff">地域医療支援病院</small><b style="color:#fff">日花市民病院</b></div></div>
+<footer id="access"><div class="foot"><div><div class="logo"><div class="mark">日</div><div><small style="color:#fff">地域医療支援病院</small><b style="color:#fff">日花市民病院</b></div></div>
 <p>〒000-0000<br>三華県日花市中央 2-6-1<br>TEL 0000-00-0000<br>FAX 0000-00-0000</p></div>
 <div><button disabled>› 受診のご案内</button><button disabled>› 診療科・部門・センター</button><button disabled>› 入院・面会のご案内</button><button disabled>› 当院について</button></div>
 <div><button disabled>› 個人情報保護方針</button><button disabled>› 入札情報</button><button disabled>› サイトマップ</button><button disabled>› よくある質問</button></div>
