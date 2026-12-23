@@ -48,6 +48,19 @@ footer button{display:block;background:none;border:0;color:#fff;text-align:left;
 .fixedtab{position:fixed;right:0;bottom:110px;background:#16294f;color:#fff;border:0;border-radius:12px 0 0 12px;padding:16px 12px;writing-mode:vertical-rl;font-weight:900;z-index:60}
 .topbtn{position:fixed;right:18px;bottom:34px;width:56px;height:56px;border-radius:50%;background:#16294f;color:#fff;border:0;font-size:24px;z-index:60}
 @media(max-width:800px){.cols,.cards,.pick,.news,.aboutpanel,.recruit,.foot{grid-template-columns:1fr}.docs{grid-template-columns:1fr 1fr}.tiles{grid-template-columns:1fr}.t1,.t2,.t3,.t4,.t5{grid-column:span 1}.hero{min-height:420px}}
+
+button:disabled{opacity:1;-webkit-text-fill-color:currentColor}
+.nav button{color:#222}.nav .em{color:#fff}.nav .ac{color:#fff}
+@media(max-width:800px){
+ header{position:static}
+ .htop{padding:10px 14px;gap:8px}
+ .mark{width:38px;height:38px;font-size:19px}
+ .logo{gap:8px}.logo small{font-size:11px}.logo b{font-size:22px}
+ .tel{font-size:16px}.outline{padding:5px 12px;font-size:13px}
+ .nav button{min-width:0;flex:1 1 33.333%;padding:10px 2px;font-size:13px;line-height:1.35}
+ .hero{min-height:340px;padding:44px 22px}
+ .hero h1{font-size:31px}
+}
 </style></head><body>
 <header><div class="htop"><div class="logo"><div class="mark">日</div><div><small>地域医療支援病院</small><b>日花市民病院</b></div></div>
 <div class="hright"><span class="tel">☎ 0000-00-0000</span><button class="outline" disabled>医療関係の方</button><button class="outline" disabled>採用情報</button></div></div>
