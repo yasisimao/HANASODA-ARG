@@ -3757,7 +3757,7 @@ function searchSite(event){
         const destText = item.action === "character" ? "#characters" : item.url.replace(/^https:\/\/[^/]+\//, "");
         const href = item.action === "character" ? "#characters" : item.url;
         const onclick = item.action === "character" ? ` onclick="goToCharacter(${item.index}); return false;"` : "";
-        return `<a href="${href}"${onclick} style="display:block;text-align:left;text-decoration:none;margin:6px 0;"><span style="display:block;font-size:17px;color:#2f5d3a;text-decoration:underline;text-underline-offset:3px;">${item.text}</span><span style="display:block;font-size:12px;color:#8a958a;margin-top:2px;">${destText}</span></a>`;
+        return `<a href="${href}"${onclick} style="display:block;text-align:left;text-decoration:none;margin:6px 0;"><span style="display:block;font-size:17px;color:#2f5d3a;text-decoration:underline;text-underline-offset:3px;">${item.text}</span></a>`;
 
     }).join("");
 }

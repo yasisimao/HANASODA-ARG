@@ -3425,7 +3425,7 @@ function searchSite(event){
             var dest = charIndex !== undefined ? "#characters" : pages[key];
             var destText = dest.replace(/^https:\/\/[^/]+\//, "");
             var onclick = (stage === 1 ? 'peelStage1();' : '') + (charIndex !== undefined ? 'goToCharacter(' + charIndex + ');' : '');
-            result.innerHTML = '<a href="' + dest + '"' + (onclick ? ' onclick="' + onclick + '"' : '') + ' style="display:block;text-align:left;text-decoration:none;"><span style="display:block;font-size:17px;color:#2f5d3a;text-decoration:underline;text-underline-offset:3px;">' + label + '</span><span style="display:block;font-size:12px;color:#8a958a;margin-top:2px;">' + destText + '</span></a>';
+            result.innerHTML = '<a href="' + dest + '"' + (onclick ? ' onclick="' + onclick + '"' : '') + ' style="display:block;text-align:left;text-decoration:none;"><span style="display:block;font-size:17px;color:#2f5d3a;text-decoration:underline;text-underline-offset:3px;">' + label + '</span></a>';
             return;
         }
     }
