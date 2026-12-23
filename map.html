@@ -851,6 +851,8 @@
       /* 初期表示は端のピンまで全て画面に収まるよう全体表示にする */
       fitView(false, false);
       apply();
+      var placeParam = new URLSearchParams(location.search).get("place");
+      if (placeParam) selectPlace(placeParam, true);
       /* 開いた直後に一度だけ到着アニメーションを流す */
       if (!reduceMotion) viewport.classList.add("arriving");
     </script>
