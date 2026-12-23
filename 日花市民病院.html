@@ -61,17 +61,32 @@ button:disabled{opacity:1;-webkit-text-fill-color:currentColor}
  .hero{min-height:340px;padding:44px 22px}
  .hero h1{font-size:31px}
 }
+
+html,body{overflow-x:hidden;max-width:100%}
+*{min-width:0}
+.card{color:#16294f}.card b{color:#16294f}
+.panel .blue{margin:0 10px 12px 0}
+.arrows{display:none}
+@media(max-width:800px){
+ .wrap{padding:0 16px}
+ h2{font-size:30px;white-space:nowrap}
+ .mincho{font-size:27px}
+ .aboutpanel{padding:30px 22px}
+ .recruit .txt{padding:44px 22px}
+ .big{font-size:38px;white-space:nowrap}
+}
+@media(max-width:800px){.hero-cards{grid-template-columns:1fr!important;margin-top:-40px!important}.hero-cards button{padding:18px 10px!important}}
 </style></head><body>
 <header><div class="htop"><div class="logo"><div class="mark">日</div><div><small>地域医療支援病院</small><b>日花市民病院</b></div></div>
 <div class="hright"><span class="tel">☎ 0000-00-0000</span><button class="outline" disabled>医療関係の方</button><button class="outline" disabled>採用情報</button></div></div>
 <nav><div class="nav"><button class="em" disabled>救急外来（24時間体制）</button><button class="ac" disabled>交通アクセス</button><button disabled>受診のご案内</button><button disabled>診療科・部門・センター ⌄</button><button disabled>入院・面会のご案内</button><button disabled>当院について ⌄</button></div></nav></header>
 
 <div class="hero"><h1>いのちに寄り添い、<br>この街とともに歩む。<br>日花市民病院</h1></div>
-<div class="wrap"><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:-70px;position:relative;z-index:2">
-<button disabled style="background:#fff;border:1px solid #d7dee9;padding:30px 10px;font-family:'Hiragino Mincho ProN',serif;font-size:20px;font-weight:700"><span style="display:block;font-size:44px;color:#16294f">✚</span>受診される方へ</button>
-<button disabled style="background:#fff;border:1px solid #d7dee9;padding:30px 10px;font-family:'Hiragino Mincho ProN',serif;font-size:20px;font-weight:700"><span style="display:block;font-size:44px;color:#16294f">▭</span>入院・お見舞い</button>
-<button disabled style="background:#fff;border:1px solid #d7dee9;padding:30px 10px;font-family:'Hiragino Mincho ProN',serif;font-size:20px;font-weight:700"><span style="display:block;font-size:44px;color:#16294f">☰</span>診療科</button>
-<button disabled style="background:#fff;border:1px solid #d7dee9;padding:30px 10px;font-family:'Hiragino Mincho ProN',serif;font-size:20px;font-weight:700"><span style="display:block;font-size:44px;color:#16294f">⌂</span>病院紹介</button></div></div><div class="wrap" style="margin-top:34px"><div class="important">
+<div class="wrap"><div class="hero-cards" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-top:-70px;position:relative;z-index:2">
+<button disabled style="background:#fff;border:1px solid #d7dee9;padding:30px 10px;font-family:'Hiragino Mincho ProN',serif;font-size:20px;font-weight:700">受診される方へ</button>
+<button disabled style="background:#fff;border:1px solid #d7dee9;padding:30px 10px;font-family:'Hiragino Mincho ProN',serif;font-size:20px;font-weight:700">入院・お見舞い</button>
+<button disabled style="background:#fff;border:1px solid #d7dee9;padding:30px 10px;font-family:'Hiragino Mincho ProN',serif;font-size:20px;font-weight:700">診療科</button>
+<button disabled style="background:#fff;border:1px solid #d7dee9;padding:30px 10px;font-family:'Hiragino Mincho ProN',serif;font-size:20px;font-weight:700">病院紹介</button></div></div><div class="wrap" style="margin-top:34px"><div class="important">
 <div><b>2027.02.20</b>外来受診時のお願いについて</div>
 <div><b>2027.02.10</b>初診受付時間の変更について</div>
 <div><b>2027.01.28</b>院内でのマスク着用のお願い</div></div></div>
@@ -82,15 +97,15 @@ button:disabled{opacity:1;-webkit-text-fill-color:currentColor}
 </div></div></section>
 
 <section class="gray"><div class="wrap"><h2>よくご覧いただくページ<span>Popular pages</span></h2><div class="cards">
-<button class="card" disabled><i>○</i><b>初めて受診される方</b></button><button class="card" disabled><i>↻</i><b>再診の方</b></button><button class="card" disabled><i>＋</i><b>救急外来を受診される方</b></button>
-<button class="card" disabled><i>▭</i><b>入院・お見舞いされる方</b></button><button class="card" disabled><i>⬡</i><b>地域の医療機関の方</b></button><button class="card" disabled><i>♡</i><b>医療・福祉相談をご希望の方</b></button>
+<button class="card" disabled><b>初めて受診される方</b></button><button class="card" disabled><b>再診の方</b></button><button class="card" disabled><b>救急外来を受診される方</b></button>
+<button class="card" disabled><b>入院・お見舞いされる方</b></button><button class="card" disabled><b>地域の医療機関の方</b></button><button class="card" disabled><b>医療・福祉相談をご希望の方</b></button>
 </div></div></section>
 
 <section><div class="wrap"><h2>診療科・部門・センターを探す<span>Department &amp; Division</span></h2><div class="cards">
 <div class="photo p1">診療科</div><div class="photo p2">センター</div><div class="photo p3">部門</div></div>
 <button class="banner" disabled>健康診断・人間ドックのご案内 ›</button></div></section>
 
-<section><div class="wrap"><div class="headrow"><h2>ピックアップ<span>Pick up</span></h2><div class="arrows"><button disabled>‹</button> 1/6 <button disabled>›</button></div></div>
+<section><div class="wrap"><div class="headrow"><h2>ピックアップ<span>Pick up</span></h2></div>
 <div class="pick"><article><div class="ph p1"></div><div><small>2027.02.15</small><h3>市民公開講座のお知らせ</h3></div></article>
 <article><div class="ph p2"></div><div><small>2027.02.01</small><h3>看護部からのお知らせ</h3></div></article>
 <article><div class="ph p3"></div><div><small>2027.01.20</small><h3>地域連携の取り組み</h3></div></article></div>
@@ -116,18 +131,14 @@ button:disabled{opacity:1;-webkit-text-fill-color:currentColor}
 <div class="tile t4"><div>小児医療<span>Pediatric care</span></div></div>
 <div class="tile t5"><div>地域連携<span>Regional cooperation</span></div></div></div></section>
 
-<section><div class="wrap"><div class="headrow"><h2>ドクターインタビュー<span>Doctor interview</span></h2><div class="arrows"><button disabled>‹</button> 1/8 <button disabled>›</button></div></div>
+<section><div class="wrap"><div class="headrow"><h2>ドクターインタビュー<span>Doctor interview</span></h2></div>
 <div class="docs"><div class="doc"><div class="ph"></div><h3>地域の患者さんと向き合う</h3><p>内科</p></div>
 <div class="doc"><div class="ph"></div><h3>子どもの成長を見守る</h3><p>小児科</p></div>
 <div class="doc"><div class="ph"></div><h3>救急の現場から</h3><p>救急科</p></div>
 <div class="doc"><div class="ph"></div><h3>こころに寄り添う医療</h3><p>精神科</p></div></div>
 <p style="text-align:right"><button class="blue" disabled>一覧を見る ›</button></p></div></section>
 
-<section style="padding:0"><div style="display:grid;grid-template-columns:repeat(4,1fr)">
-<button disabled style="background:#16294f;color:#fff;border:0;border-right:1px solid #334a73;padding:30px 8px;font-weight:900;font-size:18px">患者さまの声</button>
-<button disabled style="background:#16294f;color:#fff;border:0;border-right:1px solid #334a73;padding:30px 8px;font-weight:900;font-size:18px">病院の数字</button>
-<button disabled style="background:#16294f;color:#fff;border:0;border-right:1px solid #334a73;padding:30px 8px;font-weight:900;font-size:18px">医療機関の方へ</button>
-<button disabled style="background:#16294f;color:#fff;border:0;padding:30px 8px;font-weight:900;font-size:18px">入札・契約情報</button></div></section><section class="gray" style="padding:0"><div class="recruit"><div class="txt"><h2>採用情報<span>Recruit</span></h2>
+<section class="gray" style="padding:0"><div class="recruit"><div class="txt"><h2>採用情報<span>Recruit</span></h2>
 <p class="mincho">一緒に、<br>この街の医療を支えませんか。</p><p>医師・看護師・医療スタッフを募集しています。</p>
 <button class="blue" disabled>一覧を見る ›</button></div><div class="img"></div></div>
 <div class="wrap" style="padding:34px 20px 70px"><div class="cols">
@@ -139,6 +150,6 @@ button:disabled{opacity:1;-webkit-text-fill-color:currentColor}
 <div><button disabled>› 受診のご案内</button><button disabled>› 診療科・部門・センター</button><button disabled>› 入院・面会のご案内</button><button disabled>› 当院について</button></div>
 <div><button disabled>› 個人情報保護方針</button><button disabled>› 入札情報</button><button disabled>› サイトマップ</button><button disabled>› よくある質問</button></div>
 <div><button class="fbtn pink" disabled>＋ 救急外来（24時間体制）</button><button class="fbtn bluebg" disabled>交通アクセス</button></div></div>
-<div class="copy"><span>© 日花市民病院</span><span>掲載内容の無断転載を禁止します</span></div></footer>
+<div class="copy"><span>© 日花市民病院</span></div></footer>
 <button class="fixedtab" disabled>各種ご案内</button><button class="topbtn" disabled>↑</button>
 </body></html>
