@@ -882,7 +882,7 @@
         document.getElementById("page-title").textContent = heading.title;
         document.getElementById("page-reading").textContent = heading.reading;
         document.title = heading.title;
-        ["map", "trains", "pass"].forEach(function (v) {
+        ["map", "pass"].forEach(function (v) {
           document.getElementById("view-" + v).hidden = v !== name;
         });
         document.querySelectorAll("[data-view-link]").forEach(function (b) {
