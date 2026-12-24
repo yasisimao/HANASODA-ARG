@@ -375,7 +375,6 @@
       </div>
       <ul class="drawer-list">
         <li><button type="button" class="drawer-item" data-view-link="map" aria-current="true"><span class="di-dot" style="background:var(--hon)"></span>路線図</button></li>
-        <li><button type="button" class="drawer-item" data-view-link="trains"><span class="di-dot" style="background:var(--ltd)"></span>列車走行位置</button></li>
         <li><button type="button" class="drawer-item" data-view-link="pass"><span class="di-dot" style="background:var(--hib)"></span>定期券のご案内</button></li>
       </ul>
       <div class="drawer-foot">日花山線 ・ 三華本線 ・ 日花線</div>
@@ -429,35 +428,6 @@
         <div class="matrix-grid" id="matrix-grid"></div>
       </section>
       </div>
-
-      <section id="view-trains" class="view" hidden aria-label="列車走行位置">
-        <div class="view-head">
-          <h2>列車走行位置</h2>
-          <div class="clock" id="train-clock"></div>
-        </div>
-        <div class="map-card" style="margin-top:14px">
-          <div class="map-scroll">
-            <svg id="trainMap" viewBox="0 0 1000 740" role="img" aria-label="列車の走行位置を示す模式図"></svg>
-          </div>
-          <div class="map-foot">
-            <div class="legend" aria-label="凡例">
-              <span><span class="lg-train lg-local">普</span>普通</span>
-              <span><span class="lg-train lg-rapid">快</span>快速</span>
-              <span><span class="lg-train lg-ltd">特</span>特急</span>
-            </div>
-          </div>
-        </div>
-        <div class="train-filter">
-          <span class="ctl-label">路線ごとに見る</span>
-          <div class="seg" role="group" aria-label="路線で列車一覧を絞り込む">
-            <button type="button" data-line-filter="all" aria-pressed="true">すべて</button>
-            <button type="button" data-line-filter="yama" aria-pressed="false"><span class="seg-dot" style="background:var(--yama)"></span>日花山線</button>
-            <button type="button" data-line-filter="hon" aria-pressed="false"><span class="seg-dot" style="background:var(--hon)"></span>三華本線</button>
-            <button type="button" data-line-filter="hib" aria-pressed="false"><span class="seg-dot" style="background:var(--hib)"></span>日花線</button>
-          </div>
-        </div>
-        <div class="train-list" id="train-list"></div>
-      </section>
 
       <section id="view-pass" class="view" hidden aria-label="定期券のご案内">
         <div class="view-head">
