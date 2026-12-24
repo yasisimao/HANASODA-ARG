@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="color-scheme" content="light dark" />
+    <meta name="color-scheme" content="light" />
     <link rel="icon" href="data:," />
     <title>三華鉄道 路線図</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -11,7 +11,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Zen+Old+Mincho:wght@700;900&display=swap" rel="stylesheet" />
     <style>
       :root {
-        color-scheme: light dark;
+        color-scheme: light;
         --bg: #fbfcf9;
         --surface: #ffffff;
         --surface-2: #eef3ec;
@@ -37,7 +37,7 @@
         --chip-bg: #eef3ec;
         --shadow: 0 10px 30px rgba(23, 52, 32, .10);
       }
-      @media (prefers-color-scheme: dark) {
+      @media (min-width: 999999px) {
         :root {
           --bg: #10150f;
           --surface: #1a211a;
@@ -88,7 +88,7 @@
         background: var(--hon); color: #fff; font-weight: 900; letter-spacing: .06em;
         padding: 3px 10px; border-radius: 4px; font-size: .85rem;
       }
-      @media (prefers-color-scheme: dark) { .railway-mark .badge { color: #0d140d; background: var(--hon); } }
+      @media (min-width: 999999px) { .railway-mark .badge { color: #0d140d; background: var(--hon); } }
       h1 {
         font-family: "Zen Old Mincho", "Hiragino Mincho ProN", serif;
         font-size: clamp(2rem, 6vw, 3.1rem); font-weight: 900; line-height: 1.15;
@@ -170,7 +170,7 @@
       .num-badge.yama { background: var(--yama); }
       .num-badge.hon { background: var(--hon); }
       .num-badge.hib { background: var(--hib); }
-      @media (prefers-color-scheme: dark) { .num-badge { color: #12100c; } .num-badge.hon { color: #0d140d; } }
+      @media (min-width: 999999px) { .num-badge { color: #12100c; } .num-badge.hon { color: #0d140d; } }
       .transfer-note {
         margin-top: 12px; border: 1.5px dashed var(--hib); border-radius: 10px; padding: 9px 12px;
         font-size: .88rem; font-weight: 700;
@@ -184,7 +184,7 @@
       .stop-chip.on.c-local { background: #5b6d5f; }
       .stop-chip.on.c-rapid { background: var(--rapid); }
       .stop-chip.on.c-ltd { background: var(--ltd); }
-      @media (prefers-color-scheme: dark) { .stop-chip.on { color: #12100c; } .stop-chip.on.c-local { background: #a9bda9; } }
+      @media (min-width: 999999px) { .stop-chip.on { color: #12100c; } .stop-chip.on.c-local { background: #a9bda9; } }
       .stop-chip.off { opacity: .55; text-decoration: line-through; text-decoration-thickness: 1px; }
       .nearby { margin: 0; padding: 0; list-style: none; }
       .nearby li { padding: 5px 0 5px 20px; position: relative; font-size: .92rem; border-bottom: 1px dotted var(--line-soft); }
@@ -206,7 +206,7 @@
       .matrix-card header.yama { background: var(--yama); }
       .matrix-card header.hon { background: var(--hon); }
       .matrix-card header.hib { background: var(--hib); }
-      @media (prefers-color-scheme: dark) { .matrix-card header { color: #12100c; } }
+      @media (min-width: 999999px) { .matrix-card header { color: #12100c; } }
       .matrix-card header .dir { font-size: .78rem; font-weight: 700; opacity: .85; }
       table.stops { width: 100%; border-collapse: collapse; font-size: .92rem; }
       table.stops th, table.stops td { padding: 8px 10px; text-align: center; border-bottom: 1px solid var(--line-soft); }
@@ -284,7 +284,7 @@
         border-radius: 12px; padding: 18px 16px; box-shadow: var(--shadow);
         font-weight: 700; text-align: center; color: var(--ink-2);
       }
-      @media (prefers-color-scheme: dark) {
+      @media (min-width: 999999px) {
         .svc-badge, .lg-train { color: #12100c; }
         .svc-badge.c-local, .lg-local { color: #eef3ec; }
       }
@@ -328,7 +328,7 @@
         flex: none; min-height: 2.9rem; padding: 6px 26px;
         background: var(--hon); color: #fff; border: 0; border-radius: 10px; font-weight: 900; font-size: 1rem;
       }
-      @media (prefers-color-scheme: dark) { .fare-go { color: #0d140d; } }
+      @media (min-width: 999999px) { .fare-go { color: #0d140d; } }
       .fare-result { margin-top: 16px; }
       .fare-result:empty { margin-top: 0; }
       .fare-summary { display: flex; flex-wrap: wrap; gap: 8px 22px; align-items: baseline; margin-bottom: 10px; }
@@ -350,7 +350,7 @@
         background: var(--hon); color: #fff; font-size: .82rem; font-weight: 900;
         display: flex; align-items: center; justify-content: center;
       }
-      @media (prefers-color-scheme: dark) { .faq summary::before { color: #0d140d; } }
+      @media (min-width: 999999px) { .faq summary::before { color: #0d140d; } }
       .faq summary::after {
         content: ""; margin-left: auto; flex: none; width: 9px; height: 9px;
         border-right: 2.4px solid var(--ink-2); border-bottom: 2.4px solid var(--ink-2);
