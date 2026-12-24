@@ -1,0 +1,39 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>三華鉄道 路線図</title>
+<style>*{box-sizing:border-box}body{margin:0;font-family:"Hiragino Kaku Gothic ProN",sans-serif;background:#f7f5ef;color:#26302a}
+header{padding:26px 5vw 8px}header small{color:#3d7a4a;font-weight:700;letter-spacing:.2em}h1{font-family:"Hiragino Mincho ProN",serif;margin:4px 0;font-size:34px}
+.wrap{max-width:1000px;margin:auto;padding:10px 18px 70px}.legend{display:flex;gap:18px;flex-wrap:wrap;margin:14px 0;font-weight:700}.legend i{display:inline-block;width:34px;height:7px;border-radius:4px;margin-right:7px;vertical-align:middle}
+.map{background:#fff;border:1px solid #e2ddd2;border-radius:16px;padding:8px}svg{width:100%;height:auto;display:block}
+.st{cursor:pointer}.st circle{fill:#fff;stroke:#26302a;stroke-width:2.4}.st text{font-size:15px;font-weight:700;fill:#26302a}.st:hover circle,.st.sel circle{fill:#ffe9a8}
+.card{background:#fff;border:1px solid #e2ddd2;border-radius:14px;padding:20px 22px;margin-top:16px;line-height:1.9}.card h2{margin:0 0 4px;font-size:23px}
+table{border-collapse:collapse;background:#fff}th,td{border:1px solid #ddd;padding:9px 16px;text-align:left}
+</style></head><body>
+<header><small>SANKA RAILWAY</small><h1>三華鉄道 路線図</h1><p>駅を押すと、近くの施設が表示されます。乗り換えができるのは日花駅だけです。</p></header>
+<div class="wrap">
+<div class="legend"><span><i style="background:#4c9a5f"></i>日花山線（HY）</span><span><i style="background:#274b73"></i>三華本線（MH）</span><span><i style="background:#d97b9c"></i>日花線（H）</span></div>
+<div class="map"><svg viewBox="0 0 760 640">
+<path d="M40 300 L150 270 L300 300 L430 285 L560 300" fill="none" stroke="#4c9a5f" stroke-width="8" stroke-linecap="round"/>
+<path d="M640 60 L560 300 L540 410 L560 520 L570 610" fill="none" stroke="#274b73" stroke-width="8" stroke-linecap="round"/>
+<path d="M610 60 L530 300 L510 410 L470 520 L430 610" fill="none" stroke="#d97b9c" stroke-width="8" stroke-linecap="round"/>
+<g id="stations"></g>
+</svg></div>
+<div class="card" id="detail"><h2>日花駅</h2><div>3路線の乗り換え駅です。</div></div>
+<div class="card"><h2>運賃</h2><table><tr><th>区間</th><th>片道</th></tr><tr><td>1〜2区間</td><td>160円</td></tr><tr><td>3〜4区間</td><td>210円</td></tr><tr><td>5〜6区間</td><td>260円</td></tr><tr><td>7区間以上</td><td>310円</td></tr></table>
+<p>快速は花見丘・蓮ヶ坂を通過し、樹通りに停車します。特急は花見丘・蓮ヶ坂を通過し、中央に停車します。日花山線に特急はありません。</p></div>
+</div>
+<a href="index.html" style="position:fixed;left:14px;bottom:24px;background:#fff;color:#26302a;border:1px solid #ccc;border-radius:999px;padding:10px 18px;text-decoration:none;font-weight:700;box-shadow:0 2px 8px rgba(0,0,0,.15)">← トップページへ</a>
+<script>
+var ST=[
+["柿津",40,300,"柿津中学校、白鳴学園"],["谷合",150,270,""],["山ノ下",300,300,"ひぐらし公園"],["桜池",430,285,"桜池公園、日花高等学校"],
+["日花",545,300,"3路線の乗り換え駅です。"],["花見丘",625,60,"桜池公園"],["樹通り",525,410,"樹通り商店街、Flora Itsuki"],
+["三華大学前",470,520,"三華県立大学、日花市民病院"],["中央",560,520,"日花市役所"],["日花公園前",430,610,"日花公園"],["蓮ヶ坂",570,610,""]];
+var g=document.getElementById("stations"),d=document.getElementById("detail");
+ST.forEach(function(s){
+ var el=document.createElementNS("http://www.w3.org/2000/svg","g");el.setAttribute("class","st");
+ el.innerHTML='<circle cx="'+s[1]+'" cy="'+s[2]+'" r="10"/><text x="'+(s[1]+14)+'" y="'+(s[2]+5)+'">'+s[0]+'</text>';
+ el.addEventListener("click",function(){
+   document.querySelectorAll(".st").forEach(function(x){x.classList.remove("sel")});el.classList.add("sel");
+   d.innerHTML="<h2>"+s[0]+"駅</h2><div>"+(s[3]?"近くの施設："+s[3]:"近くの施設の情報はありません。")+"</div>";
+ });
+ g.appendChild(el);
+});
+</script></body></html>
