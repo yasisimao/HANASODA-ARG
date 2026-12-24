@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="color-scheme" content="light dark" />
+    <meta name="color-scheme" content="light" />
     <link rel="icon" href="data:," />
     <title>町の地図</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -32,7 +32,7 @@
         --shadow-sm:0 4px 14px rgba(31,45,35,.16);
         --radius:14px;
       }
-      @media (prefers-color-scheme: dark){
+      @media (min-width: 999999px){
         :root{
           --bg:#171c18;
           --panel:#232a24;
@@ -220,7 +220,7 @@
         font-size:11px; border-radius:6px; padding:3px 8px;
         box-shadow:var(--shadow-sm);
       }
-      @media (prefers-color-scheme: dark){
+      @media (min-width: 999999px){
         .scale-note{ background:rgba(30,38,31,.88); color:#cfe0d2; }
       }
 
