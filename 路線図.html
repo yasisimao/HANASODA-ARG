@@ -374,7 +374,7 @@
       .official-hero::after{content:"";position:absolute;right:-60px;top:-40px;width:340px;height:340px;border:34px solid rgba(255,255,255,.14);border-radius:50%}
       .official-hero .crumb{font-size:.78rem;opacity:.85;margin:0 0 10px}
       .official-hero h1{margin:0;font-size:clamp(1.9rem,5vw,2.7rem);letter-spacing:.06em}
-      .official-hero h1 .thin{display:block;font-size:.8rem;letter-spacing:.34em;font-weight:700;opacity:.85;margin-bottom:8px}
+      .official-hero h1 .thin{display:block;font-size:.72rem;letter-spacing:.42em;font-weight:700;color:#fff;opacity:.92;margin-bottom:6px}
       .official-hero .lines{margin-top:18px;display:flex;flex-wrap:wrap;gap:8px;position:relative;z-index:1}
       .official-hero .lines span{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.45);border-radius:999px;padding:5px 14px;font-size:.85rem;font-weight:700}
       .op-info{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line-soft);border-left:6px solid var(--hon);border-radius:10px;padding:13px 16px;margin:22px 0 4px;box-shadow:var(--shadow);font-size:.94rem}
@@ -413,7 +413,7 @@
         <h1><span class="thin" id="page-reading">みけてつどう ろせんず</span><span id="page-title">三華鉄道 路線図</span></h1>
         <div class="lines"><span>日花山線</span><span>三華本線</span><span>日花線</span></div>
       </header>
-      <div class="op-info"><b>運行情報</b><span class="ok">平常運転</span><span>現在、全線で平常どおり運転しています。</span></div>
+      <div class="op-info" id="op-info"><b>運行情報</b><span class="ok">平常運転</span><span>現在、全線で平常どおり運転しています。</span></div>
 
       <div id="view-map" class="view">
       <div class="controls" role="region" aria-label="表示の切り替え">
@@ -909,6 +909,7 @@
         var heading = PAGE_HEADINGS[name];
         /* 大きいタイトルは路線図のときだけ出す。走行位置・定期券は各ページ内の見出しで足りる */
         document.getElementById("page-h1").hidden = name !== "map";
+        document.getElementById("op-info").hidden = name !== "map";
         document.getElementById("page-title").textContent = heading.title;
         document.getElementById("page-reading").textContent = heading.reading;
         document.title = heading.title;
