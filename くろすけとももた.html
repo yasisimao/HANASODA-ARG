@@ -11,12 +11,12 @@
 <style>
 html{scroll-behavior:smooth}
 body{margin:0;font-family:"M PLUS Rounded 1c","Hiragino Maru Gothic ProN",sans-serif;background:#fff;color:#222}
-header{background:#29b6e8;text-align:center;padding:56px 20px 48px}
+header{background:#a8dff2;text-align:center;padding:56px 20px 48px}
 .logo{display:block;text-align:center}
 .sub{margin-top:20px;font-size:15px;font-weight:700;color:#fff;letter-spacing:.2em}
 nav{text-align:center;margin:36px 0 0;padding:0 16px}
-nav a{display:inline-block;margin:4px;padding:12px 22px;background:#111;color:#fff;text-decoration:none;font-size:15px;font-weight:700}
-nav a:hover{background:#29b6e8}
+nav a{display:inline-block;margin:4px;padding:12px 24px;background:#222;color:#fff;text-decoration:none;font-size:15px;font-weight:700;border-radius:50%}nav a:nth-child(2){background:#f6a8c1;color:#5b2333}nav a:nth-child(3){background:#ffd83d;color:#5b4a00}nav a:nth-child(4){background:#8fbf4d;color:#fff}nav a:nth-child(5){background:#a8dff2;color:#175a72}
+nav a:hover{filter:brightness(1.08)}
 section{max-width:760px;margin:0 auto;padding:90px 24px;text-align:center;line-height:2.2}
 section:nth-of-type(even){background:#f4f4f4;max-width:none}
 section:nth-of-type(even)>*{max-width:760px;margin-left:auto;margin-right:auto}
@@ -27,16 +27,30 @@ ruby rt{font-size:11px;color:#888}
 .tag{display:inline-block;background:#ffd83d;color:#111;font-size:12px;font-weight:700;padding:3px 12px;margin-bottom:18px}
 .back-top{text-align:center;margin:0 0 60px}
 .back-top a{display:inline-block;width:72px;height:72px;line-height:72px;border-radius:50%;background:#ffd83d;color:#111;text-decoration:none;font-size:12px;font-weight:700}
-footer{background:#29b6e8;text-align:center;padding:44px 20px 52px;font-size:13px;color:#fff}
+footer{background:#a8dff2;text-align:center;padding:44px 20px 52px;font-size:13px;color:#fff}
 @media(max-width:768px){.logo{font-size:28px;padding:26px 36px}h2{font-size:34px}section{padding:64px 20px}}
 </style>
-</head>
+<style>
+body{background-color:#dff4fb!important;background-image:radial-gradient(#ffffff 6px,transparent 6.1px),radial-gradient(#ffffff 6px,transparent 6.1px),linear-gradient(180deg,#bde8f7 0,#e6f7fd 340px,#fdfefe 720px)!important;background-size:76px 76px,76px 76px,100% 100%!important;background-position:0 0,38px 38px,0 0!important;background-attachment:fixed!important}
+section:nth-of-type(odd){background-color:#fff7fa;background-image:repeating-linear-gradient(45deg,rgba(246,168,193,.18) 0 42px,transparent 42px 84px)}section:nth-of-type(even){background-color:#f2fbff;background-image:repeating-linear-gradient(45deg,rgba(143,216,242,.20) 0 42px,transparent 42px 84px)}section{border-radius:32px;box-shadow:0 6px 0 rgba(120,200,230,.30);padding:28px 24px;margin-top:28px}
+</style><style>
+header{background:#fff!important;padding:14px 20px 10px!important}
+
+nav{background:#2f9fd8;padding:26px 10px 34px;clip-path:polygon(0 3%,8% 0,20% 3%,35% 0,52% 3%,68% 0,84% 3%,100% 0,100% 96%,88% 100%,72% 96%,55% 100%,38% 96%,20% 100%,6% 96%,0 100%)}
+nav a{background:#fff!important;color:#e94f4f!important;border-radius:14px!important;transform:rotate(-1deg);box-shadow:0 3px 0 rgba(0,0,0,.15)}
+nav a:nth-child(2){color:#3d9b4f!important;transform:rotate(1deg)}nav a:nth-child(3){color:#2f7fc4!important}nav a:nth-child(4){color:#e8862e!important;transform:rotate(1deg)}nav a:nth-child(5){color:#8b5cc7!important}
+body{background-color:#fff!important;background-image:repeating-linear-gradient(90deg,rgba(246,168,193,.35) 0 6px,transparent 6px 34px,rgba(255,216,61,.35) 34px 40px,transparent 40px 68px,rgba(143,216,242,.4) 68px 74px,transparent 74px 102px,rgba(143,191,77,.3) 102px 108px,transparent 108px 136px)!important;background-size:auto!important}
+section{background:#fff!important;background-image:none!important;border:3px solid #fff;outline:2px dashed rgba(47,159,216,.35)}
+h2{display:inline-block;background:#e94f4f;color:#fff;padding:6px 34px;border-radius:6px;transform:rotate(-1deg)}
+h2 .jp,h2 .jp rt{color:#ffe9a8}
+footer{background:#2f9fd8!important}
+</style></head>
 
 <body>
 
 <header id="top">
   <div class="logo"><img src="kurosuke-logo.svg" alt="くろすけとももた" style="display:block;width:min(520px,86vw);margin:0 auto"></div>
-  <div class="sub">子供向けアニメ</div>
+  <div class="sub">子供向けショートアニメ</div>
 </header>
 
 <nav>
@@ -61,36 +75,16 @@ footer{background:#29b6e8;text-align:center;padding:44px 20px 52px;font-size:13p
 
   <ruby>大<rt>おお</rt></ruby>きな
   <ruby>事件<rt>じけん</rt></ruby>のない、
-  ふつう（？）の
-  <ruby>毎日<rt>まいにち</rt></ruby>。<br><br>
-
-  たくさん
-  <ruby>話<rt>はな</rt></ruby>さなくてもいい。<br>
-  うまく
-  <ruby>出来<rt>でき</rt></ruby>なくてもいい。<br><br>
-
-  ただ、となりにいる。<br><br>
-
-  やさしくて、すこしだけ へんてこな<br>
-  5<ruby>分間<rt>ふんかん</rt></ruby>の
-  ショートアニメです。
-  </p>
+  ふつうの
+  <ruby>毎日<rt>まいにち</rt></ruby>。</p>
 </section>
 
 <section id="character">
   <h2>CHARACTER<span class="jp">キャラクター</span></h2>
-  <div style="display:flex;gap:24px;justify-content:center;flex-wrap:wrap;margin-bottom:28px">
-    <img src="kurosuke.svg" alt="くろすけ" style="width:min(300px,80vw)">
-    <img src="momota.svg" alt="ももた" style="width:min(300px,80vw)">
-  </div>
-  <p>
-  くろすけ —<br>
-  のびたり ちぢんだり できる くろねこ。<br><br>
-
-  ももた —<br>
-  <ruby>胸<rt>むね</rt></ruby>に ハートを つけた うさぎ。<br>
-  いつも となりに いる。
-  </p>
+  <img src="kurosuke.svg" alt="くろすけ" style="width:min(300px,80vw);display:block;margin:0 auto">
+  <p>くろすけ —<br>のびたり ちぢんだり できる くろねこ。</p>
+  <img src="momota.svg" alt="ももた" style="width:min(300px,80vw);display:block;margin:28px auto 0">
+  <p>ももた —<br><ruby>胸<rt>むね</rt></ruby>に ハートを つけた うさぎ。</p>
 </section>
 
 <section id="info">
