@@ -3149,6 +3149,7 @@ function changeCharacter(direction){
         character.pink
     );
     name.style.color = ["#8fbf4d","#d97b9c","#2fa84f","#d99a4e"][currentCharacter];
+    var rt=name.querySelector("rt"); if(rt) rt.style.color=name.style.color;
 
 
 
