@@ -536,7 +536,7 @@ function switchTab(el,following){
   el.classList.add('active');
   document.querySelectorAll('#posts .post').forEach(post=>{
     const name=post.querySelector('.username')?.dataset.name||'';
-    post.style.display=(!following||name.includes('公式')||name==='やししま。'||name.includes('Flora'))?'':'none';
+    post.style.display=(!following||name.includes('公式'))?'':'none';
   });
 }
 </script>
