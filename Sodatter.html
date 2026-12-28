@@ -283,7 +283,7 @@ function likePost(button) {
   const liked = button.classList.contains("liked");
 
   if(liked) {
-    count--;
+    count=Math.max(0,count-1);
     button.classList.remove("liked");
   } else {
     count++;
