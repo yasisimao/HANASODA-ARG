@@ -2385,22 +2385,22 @@ if (sessionStorage.getItem("HORNET_deleted") === "true") {
         <div class="story-box">
 
             <p>孤独と蠎悔を抱えながら生きる
-                <ruby><span class="garbled">闌驥 蜥ｲ蟶</span><rt>かやのさき</rt></ruby>。<br>
+                <ruby><span class="garbled peel-static" data-real="茅野 咲希">闌驥 蜥ｲ蟶</span><rt>かやのさき</rt></ruby>。<br>
 
                 彼女の前に現れたのは、
                 太陽のように明るい<ruby>栗栖川妃梨<rt>くりすがわひな</rt></ruby>だった。<br>
 
                 過去に囚われ続ける
-                <span class="garbled">蜥ｲ蟶</span>を、
+                <span class="garbled peel-static" data-real="咲希">蜥ｲ蟶</span>を、
                 妃梨はそばで支えようと決意する。<br>
 
                 彼女の存在は
-                <span class="garbled">蜥ｲ蟶</span>にとって
+                <span class="garbled peel-static" data-real="咲希">蜥ｲ蟶</span>にとって
                 初めての安らぎとなり、
                 少しずつ心を開いていく。<br><br>
 
                 <span class="accent-line">これは、過去に傷ついた少女が、
-                <span class="garbled">蟶</span>望を見つける物語。</span>
+                <span class="garbled peel-static" data-real="希">蟶</span>望を見つける物語。</span>
 
             </p>
 
@@ -2584,7 +2584,7 @@ if (sessionStorage.getItem("HORNET_deleted") === "true") {
 
 <footer>
 
-    <span id="creatorSkip">© 花蜥ｲく場所で蟶望を育てて</span>
+    <span id="creatorSkip">© 花<span class="garbled peel-static" data-real="咲">蜥ｲ</span>く場所で<span class="garbled peel-static" data-real="希">蟶</span>望を育てて</span>
 
 </footer>
 
@@ -3398,9 +3398,18 @@ characterImage.addEventListener(
 
 
 /* 「咲希」の検索結果を押したときに剥がれる */
+function restoreStaticPeel1(){
+    if(sessionStorage.getItem("PEEL_1") !== "true") return;
+    document.querySelectorAll(".peel-static").forEach(function(el){
+        el.textContent = el.dataset.real;
+        el.classList.remove("garbled");
+    });
+}
+window.addEventListener("load", restoreStaticPeel1);
 function peelStage1(){
     if(!peelDone(1)){
         sessionStorage.setItem("PEEL_1", "true");
+        restoreStaticPeel1();
         if(!hornetMode){
             renderCharacterText();
         }
