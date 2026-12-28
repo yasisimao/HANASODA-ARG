@@ -326,6 +326,63 @@ button:disabled {
     line-height: 2;
     font-size: 13px;
 }
+.author-overlay {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: none;
+  justify-content: center;
+  z-index: 50;
+  padding: 0 12px 22px;
+  pointer-events: none;
+}
+
+.author-overlay.show {
+  display: flex;
+}
+
+.author-overlay .author-box {
+  pointer-events: auto;
+  position: relative;
+  width: min(680px, 94vw);
+  background: rgba(8, 8, 14, 0.93);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 10px;
+  padding: 28px 24px 22px;
+  cursor: pointer;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
+}
+
+.author-overlay .author-name {
+  position: absolute;
+  top: -13px;
+  left: 18px;
+  background: #0a0a12;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 6px;
+  padding: 2px 14px;
+  color: #ffffff;
+  font-size: 13px;
+  letter-spacing: 0.2em;
+}
+
+.author-overlay .author-msg {
+  color: #ffffff;
+  font-size: 16px;
+  line-height: 2.1;
+  letter-spacing: 1px;
+  white-space: pre-wrap;
+  min-height: 100px;
+}
+
+.author-overlay .author-next {
+  text-align: right;
+  color: rgba(255, 255, 255, 0.55);
+  font-size: 11px;
+  margin-top: 6px;
+}
+
 </style>
 </head>
 
@@ -1170,5 +1227,19 @@ window.addEventListener(
 
 </script>
 
+<div class="author-overlay" id="authorOverlay"><div class="author-box"><div class="author-name" id="authorNameTag">謎の猫</div><div class="author-msg" id="authorMsg"></div><div class="author-next">▼</div></div></div>
+<script>
+(function(){
+var authorText="……入れたか。\nこれだ。死亡フラグってのは、この依頼のことだ。\n咲希の奴、消す前に仕事用のスマホを壊しちまった。辞められて、気が緩んでたんだろう。\nこの依頼が残ったまま、他の殺し屋に渡ったせいで、咲希もお前も……まあいい。\n消せ。消したら、死亡フラグは消える。\nはぁ……後処理はいつも私の仕事だ。".replace(/\\n/g,"\n");
+var overlay=document.getElementById("authorOverlay"),msg=document.getElementById("authorMsg"),timer=null,typing=false;
+document.getElementById("authorNameTag").textContent=sessionStorage.getItem("CAT_known")==="true"?"にゃお":"謎の猫";
+window.addEventListener("load",function(){setTimeout(function(){
+ if(sessionStorage.getItem("HORNET_deleted")==="true")return;
+ overlay.classList.add("show");var i=0;typing=true;
+ timer=setInterval(function(){i++;msg.textContent=authorText.slice(0,i);if(i>=authorText.length){clearInterval(timer);typing=false;}},45);
+},600);});
+overlay.addEventListener("click",function(){if(typing){clearInterval(timer);typing=false;msg.textContent=authorText;return;}overlay.classList.remove("show");});
+})();
+</script>
 </body>
 </html>
