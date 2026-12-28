@@ -291,6 +291,7 @@ function likePost(button) {
   }
 
   countSpan.textContent = count;
+  try{let mine=JSON.parse(localStorage.getItem('sodatter_liked')||'[]');mine=liked?mine.filter(function(x){return x!==button.dataset.id;}):mine.concat(button.dataset.id);localStorage.setItem('sodatter_liked',JSON.stringify(mine));}catch(e){}
   fetch("https://script.google.com/macros/s/AKfycbxeVRcpM0AihM2d3kNTXz0ZSespl1veL498om70sapC88g8djOfALQl3E_puQdY2RpI/exec",{method:"POST",body:new URLSearchParams({like:button.dataset.id,delta:liked?-1:1})}).catch(function(){});
 }
 
@@ -521,13 +522,14 @@ fetch("https://script.google.com/macros/s/AKfycbxeVRcpM0AihM2d3kNTXz0ZSespl1veL4
 .then(function(r){return r.json();})
 .then(function(data){
   const likes=data.likes||{};
-  document.querySelectorAll('.like-btn').forEach(function(b){const n=likes[b.dataset.id]||0;if(n){const c=b.querySelector('.like-count');c.textContent=parseInt(c.textContent)+n;}});
   (data.posts||[]).slice().reverse().forEach(function(item){
     const p=document.createElement("div");
     p.className="post";
     p.innerHTML=createPostHTML(String(item.name||"名無し").replace(/</g,"&lt;"),String(item.text||"").replace(/</g,"&lt;").replace(/\n/g,"<br>"),false,item.date);
     posts.prepend(p);
   });
+  document.querySelectorAll('.like-btn').forEach(function(b){const n=likes[b.dataset.id]||0;if(n){const c=b.querySelector('.like-count');c.textContent=parseInt(c.textContent)+n;}});
+  try{const mine=JSON.parse(localStorage.getItem('sodatter_liked')||'[]');document.querySelectorAll('.like-btn').forEach(function(b){if(mine.includes(b.dataset.id))b.classList.add('liked');});}catch(e){}
 }).catch(function(){});
 function switchTab(el,following){
   document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
