@@ -3140,8 +3140,8 @@ function changeCharacter(direction){
     const name =
         document.getElementById("characterName");
 
-    name.textContent =
-        character.name;
+    name.innerHTML =
+        "<ruby>" + character.name + "<rt>" + character.en + "</rt></ruby>";
 
 
     name.classList.toggle(
