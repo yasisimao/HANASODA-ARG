@@ -3641,7 +3641,7 @@ function goToCharacter(i){
         <details><summary>ヒント4「絵本について」</summary><p>絵本を最後まで読んでみよう。</p><details class="answer"><summary>答えを見る</summary><p>検索で「絵本」と入れて、最後のページまでめくって閉じる。</p></details></details>
         <details><summary>ヒント5「最後の手がかり」</summary><p>妃梨なら、ひとりぼっちの手を離さない。咲希に触れて、そのまま離さないで。</p><details class="answer"><summary>答えを見る</summary><p>咲希の写真を長く押し続けると、隠れた姿が出てくる。</p></details></details>
     </div>
-    <button class="menu-extra" id="restartButton" type="button">最初に戻る</button>
+    <button class="menu-extra" id="restartButton" type="button">最初から体験する（IFルートへ戻る）</button>
 </div>
 <script>
 (function(){
@@ -3708,7 +3708,7 @@ function goToCharacter(i){
 </script>
 <script>
 document.getElementById("hintButton").addEventListener("click",function(){document.getElementById("hintPanel").classList.toggle("open");});
-document.getElementById("restartButton").addEventListener("click",function(){try{sessionStorage.clear();}catch(e){} location.href="index.html";});
+document.getElementById("restartButton").addEventListener("click",function(){sessionStorage.removeItem("HORNET_deleted");sessionStorage.removeItem("HORNET_thanked");sessionStorage.removeItem("CAT_known");sessionStorage.removeItem("CAT_greeted");sessionStorage.removeItem("PEEL_1");sessionStorage.removeItem("PEEL_2");sessionStorage.removeItem("PEEL_3");sessionStorage.removeItem("PEEL_4");sessionStorage.removeItem("SEARCHED_2");sessionStorage.removeItem("SEARCHED_3");sessionStorage.removeItem("SEARCHED_4");localStorage.removeItem("HORNET_deleted");location.href="index.html";});
 </script>
 </body>
 </html>
