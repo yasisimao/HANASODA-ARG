@@ -239,7 +239,7 @@ function createPostHTML(username, content, verified=false, date, fixedLikes) {
   const timeLabel = formatTime(date||new Date());
 
   return `
-    <div class="avatar">${username.includes("くろすけ")?'<img src="kurosuke.svg" alt="">':username==="やししま。"?'<img src="kurosuke-logo.svg" alt="">':username.includes("Flora")?'<img src="maya.svg" alt="">':username.slice(0,1)}</div><div>
+    <div class="avatar">${username.includes("くろすけ")?'<img src="kurosuke.svg" alt="">':username==="やししま。"?'<img src="kurosuke-logo.svg" alt="">':username.includes("Flora")?'<img src="flora-top.svg" alt="">':username.slice(0,1)}</div><div>
     <strong class="username" data-name="${username}">
       ${username}
       ${verified ? '<span style="color:#00a651;"> ✔</span>' : ''}
