@@ -392,6 +392,7 @@
           <span class="tag" id="infoTag"></span>
           <h2 id="infoName"></h2>
           <p id="infoDesc"></p>
+          <a id="infoLink" href="#" style="display:none;margin-top:10px;color:#2e7d4f;font-weight:700;text-decoration:underline;">サイトを見る →</a>
         </section>
 
         <div class="map-tools">
@@ -450,32 +451,32 @@
           desc:"日花市民病院の南にある家で、二人が同棲を始めたときの家になるところです。" },
 
         /* 駅 */
-        { id:"st-kakitsu", cat:"station", name:"柿津駅", x:14.2, y:15, station:true,
+        { id:"st-kakitsu", cat:"station", name:"柿津駅", x:14.2, y:15, station:true, url:"路線図.html",
           desc:"日花山線の駅。普通と快速が止まります。近くに日花市立柿津中学校と白鳴学園があります。" },
-        { id:"st-taniai", cat:"station", name:"谷合駅", x:31.7, y:22.8, station:true,
+        { id:"st-taniai", cat:"station", name:"谷合駅", x:31.7, y:22.8, station:true, url:"路線図.html",
           desc:"日花山線の駅。普通だけが止まります。" },
-        { id:"st-yamanoshita", cat:"station", name:"山ノ下駅", x:53.5, y:34.5, station:true,
+        { id:"st-yamanoshita", cat:"station", name:"山ノ下駅", x:53.5, y:34.5, station:true, url:"路線図.html",
           desc:"日花山線の駅。普通と快速が止まります。近くにひぐらし公園があります。" },
-        { id:"st-sakuraike", cat:"station", name:"桜池駅", x:70.8, y:38.3, station:true,
+        { id:"st-sakuraike", cat:"station", name:"桜池駅", x:70.8, y:38.3, station:true, url:"路線図.html",
           desc:"日花山線の駅。普通だけが止まります。近くに桜池公園と三華県立日花高等学校があります。" },
-        { id:"st-hibana", cat:"station", name:"日花駅", x:89, y:43.1, station:true,
+        { id:"st-hibana", cat:"station", name:"日花駅", x:89, y:43.1, station:true, url:"路線図.html",
           desc:"日花山線・三華本線・日花線の3路線が集まる、日花市で1番大きな駅です。普通・快速・特急の全部が止まります。" },
-        { id:"st-hanamigaoka", cat:"station", name:"花見丘駅", x:97.1, y:18.7, station:true,
+        { id:"st-hanamigaoka", cat:"station", name:"花見丘駅", x:97.1, y:18.7, station:true, url:"路線図.html",
           desc:"三華本線と日花線が通る駅。止まるのは普通だけです。近くに桜池公園があります。" },
-        { id:"st-kinodori", cat:"station", name:"樹通り駅", x:84.1, y:56.1, station:true,
+        { id:"st-kinodori", cat:"station", name:"樹通り駅", x:84.1, y:56.1, station:true, url:"路線図.html",
           desc:"三華本線と日花線が通る駅。普通と快速が止まり、特急は通過します。近くに樹通り商店街とFlora Itsukiがあります。" },
-        { id:"st-sanka", cat:"station", name:"三華大学前駅", x:75.7, y:69, station:true,
+        { id:"st-sanka", cat:"station", name:"三華大学前駅", x:75.7, y:69, station:true, url:"路線図.html",
           desc:"日花線の駅。普通・快速・特急の全部が止まります。近くに三華県立大学と日花市民病院があります。" },
-        { id:"st-chuo", cat:"station", name:"中央駅", x:78, y:77.2, station:true,
+        { id:"st-chuo", cat:"station", name:"中央駅", x:78, y:77.2, station:true, url:"路線図.html",
           desc:"三華本線の駅。普通・快速・特急の全部が止まります。近くに日花市役所があります。" },
-        { id:"st-koenmae", cat:"station", name:"日花公園前駅", x:64.4, y:87.7, station:true,
+        { id:"st-koenmae", cat:"station", name:"日花公園前駅", x:64.4, y:87.7, station:true, url:"路線図.html",
           desc:"日花線の駅。普通だけが止まります。近くに日花公園があります。" },
-        { id:"st-hasugasaka", cat:"station", name:"蓮ヶ坂駅", x:79, y:95.3, station:true,
+        { id:"st-hasugasaka", cat:"station", name:"蓮ヶ坂駅", x:79, y:95.3, station:true, url:"路線図.html",
           desc:"三華本線の駅。止まるのは普通だけです。" },
 
         /* 学校 */
         { id:"hakumei", cat:"school", name:"白鳴学園", x:1.4, y:17, icon:"facility",
-          desc:"児童養護施設。咲希が入所し、中学卒業まで過ごした場所です。" },
+          desc:"児童養護施設。咲希が入所し、中学卒業まで過ごした場所です。", url:"siranari.html" },
         { id:"kakitsu-jhs", cat:"school", name:"柿津中", x:14.7, y:22.4,
           desc:"日花市立柿津中学校。咲希と妃梨が出会った中学校です。" },
         { id:"hibana-hs", cat:"school", name:"日花高", x:62.8, y:50.1,
@@ -494,11 +495,11 @@
           desc:"日花公園前駅のそばにある大きな公園です。よく屋台やイベントが出ています。" },
         /* お店・施設 */
         { id:"flora", cat:"shop", name:"Flora Itsuki", x:79.6, y:51.5, icon:"store",
-          desc:"樹通り駅の近くにある花屋。店長は桜井麻耶です。" },
+          desc:"樹通り駅の近くにある花屋。店長は桜井麻耶です。", url:"フローライツキ.html" },
         { id:"cafe", cat:"shop", name:"カフェ", x:93.4, y:61.4, icon:"cup",
           desc:"咲希と妃梨が経営する予定のカフェです。" },
         { id:"hospital", cat:"shop", name:"日花市民病院", x:57.2, y:67.7, icon:"facility",
-          desc:"町の市民病院です。杉山美咲が働いています。" },
+          desc:"町の市民病院です。杉山美咲が働いています。", url:"日花市民病院.html" },
         { id:"sakurai", cat:"shop", name:"さくらい花の園", x:4.2, y:88.3, icon:"facility",
           desc:"麻耶の実家の農園です。ここで育てた花をFlora Itsukiで販売しています。" }
       ];
@@ -751,6 +752,7 @@
         document.getElementById("infoTag").textContent = CATS[p.cat].label;
         document.getElementById("infoName").textContent = p.name;
         document.getElementById("infoDesc").textContent = p.desc || "";
+        var lk=document.getElementById("infoLink"); if(p.url){lk.href=p.url;lk.style.display="inline-block";}else{lk.style.display="none";}
         infoCard.classList.add("show");
         closeSideOnMobile();
         if (fly) flyTo(p);
