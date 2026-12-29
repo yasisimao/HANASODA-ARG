@@ -4034,5 +4034,5 @@ function goToCharacter(i){
 document.getElementById("hintButton").addEventListener("click",function(){document.getElementById("hintPanel").classList.toggle("open");});
 document.getElementById("restartButton").addEventListener("click",function(){sessionStorage.removeItem("HORNET_deleted");sessionStorage.removeItem("HORNET_thanked");sessionStorage.removeItem("CAT_known");sessionStorage.removeItem("CAT_greeted");sessionStorage.removeItem("PEEL_1");sessionStorage.removeItem("PEEL_2");sessionStorage.removeItem("PEEL_3");sessionStorage.removeItem("PEEL_4");sessionStorage.removeItem("SEARCHED_2");sessionStorage.removeItem("SEARCHED_3");sessionStorage.removeItem("SEARCHED_4");localStorage.removeItem("HORNET_deleted");location.href="index.html";});
 </script>
-</body>
+<script>function closeHints(){document.querySelectorAll("details[open]").forEach(d=>d.removeAttribute("open"))}document.addEventListener("click",e=>{if(e.target.closest(".menu-button,.hamburger,#menuBtn"))setTimeout(closeHints,50)})</script></body>
 </html>
