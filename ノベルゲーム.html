@@ -8,7 +8,10 @@ body{margin:0;background:#222;font-family:'Zen Maru Gothic',sans-serif;min-heigh
 .node{position:absolute;box-sizing:border-box}
 .node img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block}
 .node.contain img{object-fit:contain;object-position:center}
-.txt{white-space:pre-wrap;line-height:1.45}
+.txt{white-space:pre-wrap;line-height:1.45;z-index:3}
+.hot{z-index:4}
+@keyframes dotsPulse{0%,100%{opacity:.25}50%{opacity:1}}
+.dots{animation:dotsPulse 0.9s infinite}
 .nav{display:inline-block;margin:10px 4px;color:#fff;text-decoration:none;background:rgba(255,255,255,.15);padding:8px 14px;border-radius:999px}
 .hot{cursor:pointer}
 #fsBtn{position:fixed;right:14px;bottom:14px;background:#fff;border:1px solid #ccc;border-radius:999px;padding:8px 14px;z-index:99}
@@ -33,7 +36,7 @@ function isAuto(id,nodes){
  if(AUTO[id])return AUTO[id];
  const texts=nodes.filter(n=>n[1]==='TEXT').map(n=>(n[12]||'').trim()).filter(Boolean);
  if(!texts.length)return 900;
- if(texts.every(t=>['朝','お昼休み','夕方','帰り道','土曜日','日曜日','移動中','移','動','。。。'].includes(t)||/信頼度|Loading/.test(t)))return 1200;
+ if(texts.every(t=>['朝','お昼休み','夕方','帰り道','土曜日','日曜日','移動中','移','動','中','。。。'].includes(t.replace(/[\s　]/g,''))||/信頼度|Loading|デート当日/.test(t)))return 1200;
  return 0;
 }
 function show(id){cur=id;clearTimeout(timer);const nodes=DATA.frames[id];stage.innerHTML='';if(!nodes)return;
@@ -65,9 +68,9 @@ function show(id){cur=id;clearTimeout(timer);const nodes=DATA.frames[id];stage.i
    if(f[0]==='S'&&type!=='TEXT')el.style.background=col(f);
    else if(f[0]==='A'&&ASSETS[f[1]])el.innerHTML=`<img src="${ASSETS[f[1]]}">`;}
   if(strokes&&strokes.length&&strokes[0][0]==='S'){
-   if(type==='LINE'){el.style.background=col(strokes[0]);if(portrait){el.style.height=Math.max(sw*scale,1)+'px';el.style.top=(y-sw/2)*scale+'px'}else{el.style.width=Math.max(sw*scale,1)+'px';el.style.left=(x-sw/2)*scale+'px'}}
+   if(type==='LINE'){el.style.background=col(strokes[0]);if(portrait){el.style.height=Math.max(sw*scale,1)+'px';el.style.top=y*scale+'px'}else{el.style.width=Math.max(sw*scale,1)+'px';el.style.left=x*scale+'px'}}
    else el.style.border=`${Math.max(sw*scale,1)}px solid ${col(strokes[0])}`;}
-  if(type==='TEXT'){el.classList.add('txt');el.textContent=portrait?String(n[12]).replace(/\\n/g,'\n'):n[12];
+  if(type==='TEXT'){el.classList.add('txt');if((n[12]||'').includes('。。。'))el.classList.add('dots');el.textContent=portrait?String(n[12]).replace(/\\n/g,'\n'):n[12];
    el.style.fontSize=(portrait?n[13]*scale:Math.max(n[13]*scale,10))+'px';
    if(fills&&fills[0]&&fills[0][0]==='S')el.style.color=col(fills[0]);
    el.style.textAlign=(n[15]||'LEFT').toLowerCase();
