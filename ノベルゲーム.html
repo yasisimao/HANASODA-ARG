@@ -13,6 +13,7 @@
 #stage:fullscreen{width:100vw;height:100vh;aspect-ratio:auto}
 body.rotated #stage{position:fixed;top:50%;left:50%;width:100vh;height:100vw;max-width:none;aspect-ratio:auto;transform:translate(-50%,-50%) rotate(90deg);z-index:50}
 #trustHud{color:#fff;margin-left:10px}
+#stage.chatPortrait{transform:rotate(90deg);width:min(844px,100vh)}
 </style></head><body><div id="wrap"><div id="stage"></div><a id="back" href="はなそだデート編.html">← 記事に戻る</a><span id="trustHud"></span></div>
 <button id="fsBtn">⛶ 横画面で全画面</button>
 <script>
@@ -27,7 +28,7 @@ function show(id){cur=id;clearTimeout(timer);const nodes=DATA.frames[id];stage.i
  if(id==='2:2')score=0;
  if(TRUST[id]!==undefined)score+=TRUST[id];
  document.getElementById('trustHud').textContent='信頼度 '+score;
- const scale=stage.clientWidth/844;
+ const _isChat=nodes.some(n=>n[8]&&n[8][0]&&n[8][0][1]==='bg-lime');stage.classList.toggle('chatPortrait',_isChat&&!document.body.classList.contains('rotated'));const scale=stage.clientWidth/844;
  const rs=R[id]||[];const hot={};rs.forEach(r=>{if(r.n!==id)hot[r.n]=r.d});
  nodes.forEach(n=>{const [nid,type,x,y,w,h,op,vis,fills,cr,strokes,sw]=n;if(!vis)return;
   const el=document.createElement('div');el.className='node';
