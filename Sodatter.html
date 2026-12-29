@@ -259,7 +259,7 @@ function createPostHTML(username, content, verified=false, date, fixedLikes) {
 /* 自分投稿 */
 function myName(){
   let n=localStorage.getItem('sodatter_name');
-  if(!n){const a=['ねこ','はな','そら','ゆき','もも','くろ','あめ','ほし','つき','かぜ'];n=a[Math.floor(Math.random()*a.length)]+Math.floor(Math.random()*900+100);localStorage.setItem('sodatter_name',n);}
+  if(!n){const a=['ねこ','はな','そら','ゆき','もも','くろ','あめ','ほし','つき','かぜ','うみ','やま','もり','かわ','ひかり','さくら','もみじ','あき','はる','なつ','ふゆ','あさ','よる','ゆめ','うた','ほたる','つばめ','すずめ','ひよこ','うさぎ'];const b=['','_','-','.'];n=a[Math.floor(Math.random()*a.length)]+b[Math.floor(Math.random()*b.length)]+Math.floor(Math.random()*9000+1000);localStorage.setItem('sodatter_name',n);}
   return n;
 }
 function addPost() {
