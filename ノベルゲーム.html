@@ -8,7 +8,7 @@ body{margin:0;background:#222;font-family:'Zen Maru Gothic',sans-serif;min-heigh
 .node{position:absolute;box-sizing:border-box}
 .node img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block}
 .node.contain img{object-fit:contain;object-position:center}
-.txt{white-space:pre-wrap;line-height:1.45;z-index:3}
+.txt{white-space:pre-wrap;line-height:1.45;z-index:5;pointer-events:none;color:#000}
 .hot{z-index:4}
 @keyframes dotsPulse{0%,100%{opacity:.25}50%{opacity:1}}
 .dots{animation:dotsPulse 0.9s infinite}
@@ -16,6 +16,8 @@ body{margin:0;background:#222;font-family:'Zen Maru Gothic',sans-serif;min-heigh
 .hot{cursor:pointer}
 #fsBtn{position:fixed;right:14px;bottom:14px;background:#fff;border:1px solid #ccc;border-radius:999px;padding:8px 14px;z-index:99}
 #stage:fullscreen{width:100vw;height:100vh;aspect-ratio:auto}
+body.autoLandscape #stage{position:fixed;top:50%;left:50%;width:min(100vh,calc(100vw*844/390));height:min(100vw,calc(100vh*390/844));max-width:none;aspect-ratio:auto;transform:translate(-50%,-50%) rotate(90deg);z-index:50}
+body.autoLandscape .nav,body.autoLandscape #trustHud{position:relative;z-index:60}
 body.rotated #stage{position:fixed;top:50%;left:50%;width:100vh;height:100vw;max-width:none;aspect-ratio:auto;transform:translate(-50%,-50%) rotate(90deg);z-index:50}
 #trustHud{color:#fff}
 #stage.chatPortrait{width:min(100%,calc((100vh - 90px)*390/844));aspect-ratio:390/844;transform:none;box-shadow:0 0 0 100vmax #222}
@@ -44,7 +46,8 @@ function show(id){cur=id;clearTimeout(timer);const nodes=DATA.frames[id];stage.i
  if(TRUST[id]!==undefined)score+=TRUST[id];
  document.getElementById('trustHud').textContent='信頼度 '+score;
  const isChat=nodes.some(n=>n[8]&&n[8][0]&&n[8][0][1]==='bg-lime');
- const portrait=isChat&&!document.body.classList.contains('rotated');
+ const portrait=isChat;
+ document.body.classList.toggle('autoLandscape',!isChat&&innerHeight>innerWidth);
  stage.classList.toggle('chatPortrait',portrait);
  const scale=stage.clientWidth/(portrait?390:844);
  const rs=R[id]||[];const hot={};rs.forEach(r=>{if(r.n!==id)hot[r.n]=r.d});
@@ -82,6 +85,6 @@ function show(id){cur=id;clearTimeout(timer);const nodes=DATA.frames[id];stage.i
 }
 stage.onclick=()=>{const rs=(R[cur]||[]).filter(r=>r.n===cur);if(rs.length)show(rs[0].d)};
 addEventListener('resize',()=>show(cur));
-document.getElementById('fsBtn').onclick=async e=>{e.stopPropagation();document.body.classList.toggle('rotated');try{await stage.requestFullscreen();if(screen.orientation&&screen.orientation.lock)await screen.orientation.lock('landscape')}catch(err){}setTimeout(()=>show(cur),300)};
+document.getElementById('fsBtn').onclick=async e=>{e.stopPropagation();try{await stage.requestFullscreen();if(screen.orientation&&screen.orientation.lock)await screen.orientation.lock(stage.classList.contains('chatPortrait')?'portrait':'landscape')}catch(err){}setTimeout(()=>show(cur),300)};
 show(cur);
 </script></body></html>
