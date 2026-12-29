@@ -15,7 +15,8 @@ body{margin:0;background:#222;font-family:'Zen Maru Gothic',sans-serif;min-heigh
 #stage:fullscreen{width:100vw;height:100vh;aspect-ratio:auto}
 body.rotated #stage{position:fixed;top:50%;left:50%;width:100vh;height:100vw;max-width:none;aspect-ratio:auto;transform:translate(-50%,-50%) rotate(90deg);z-index:50}
 #trustHud{color:#fff}
-#stage.chatPortrait{position:fixed;top:50%;left:50%;width:min(96vh,calc(96vw*844/390));transform:translate(-50%,-50%) rotate(90deg);z-index:40;box-shadow:0 0 0 100vmax #222}
+#stage.chatPortrait{width:min(100%,calc((100vh - 90px)*390/844));aspect-ratio:390/844;transform:none;box-shadow:0 0 0 100vmax #222}
+#stage.chatPortrait .node img{object-position:center}
 </style></head><body><div id="wrap"><div id="stage"></div>
 <a class="nav" href="はなそだデート編.html">← 記事に戻る</a><a class="nav" href="index.html">トップページへ</a><span id="trustHud"></span></div>
 <button id="fsBtn">⛶ 横画面で全画面</button>
@@ -40,11 +41,14 @@ function show(id){cur=id;clearTimeout(timer);const nodes=DATA.frames[id];stage.i
  if(TRUST[id]!==undefined)score+=TRUST[id];
  document.getElementById('trustHud').textContent='信頼度 '+score;
  const isChat=nodes.some(n=>n[8]&&n[8][0]&&n[8][0][1]==='bg-lime');
- stage.classList.toggle('chatPortrait',isChat&&!document.body.classList.contains('rotated'));
- const scale=stage.clientWidth/844;
+ const portrait=isChat&&!document.body.classList.contains('rotated');
+ stage.classList.toggle('chatPortrait',portrait);
+ const scale=stage.clientWidth/(portrait?390:844);
  const rs=R[id]||[];const hot={};rs.forEach(r=>{if(r.n!==id)hot[r.n]=r.d});
  const speaker=(nodes.find(n=>n[1]==='TEXT'&&['妃梨','咲希'].includes((n[12]||'').trim()))||[])[12];
- nodes.forEach(n=>{const [nid,type,x,y,w,h,op,vis,fills,cr,strokes,sw]=n;if(!vis)return;
+ nodes.forEach(n=>{const [nid,type,ox,oy,ow,oh,op,vis,fills,cr,strokes,sw]=n;if(!vis)return;
+  // Figma LINE frames are landscape with portrait content rotated: map (x,y,w,h) -> (390-y-h, x, h, w)
+  const x=portrait?390-oy-oh:ox, y=portrait?ox:oy, w=portrait?oh:ow, h=portrait?ow:oh;
   const el=document.createElement('div');el.className='node';
   el.style.left=x*scale+'px';el.style.top=y*scale+'px';el.style.width=w*scale+'px';el.style.height=h*scale+'px';
   let o=op;
@@ -61,13 +65,13 @@ function show(id){cur=id;clearTimeout(timer);const nodes=DATA.frames[id];stage.i
    if(f[0]==='S'&&type!=='TEXT')el.style.background=col(f);
    else if(f[0]==='A'&&ASSETS[f[1]])el.innerHTML=`<img src="${ASSETS[f[1]]}">`;}
   if(strokes&&strokes.length&&strokes[0][0]==='S'){
-   if(type==='LINE'){el.style.background=col(strokes[0]);el.style.width=Math.max(sw*scale,1)+'px';el.style.left=(x-sw/2)*scale+'px'}
+   if(type==='LINE'){el.style.background=col(strokes[0]);if(portrait){el.style.height=Math.max(sw*scale,1)+'px';el.style.top=(y-sw/2)*scale+'px'}else{el.style.width=Math.max(sw*scale,1)+'px';el.style.left=(x-sw/2)*scale+'px'}}
    else el.style.border=`${Math.max(sw*scale,1)}px solid ${col(strokes[0])}`;}
-  if(type==='TEXT'){el.classList.add('txt');el.textContent=n[12];
-   el.style.fontSize=Math.max(n[13]*scale,10)+'px';
+  if(type==='TEXT'){el.classList.add('txt');el.textContent=portrait?String(n[12]).replace(/\\n/g,'\n'):n[12];
+   el.style.fontSize=(portrait?n[13]*scale:Math.max(n[13]*scale,10))+'px';
    if(fills&&fills[0]&&fills[0][0]==='S')el.style.color=col(fills[0]);
    el.style.textAlign=(n[15]||'LEFT').toLowerCase();
-   if(h>w*1.6)el.style.writingMode='vertical-rl';}
+   if(!portrait&&h>w*1.6)el.style.writingMode='vertical-rl';}
   if(hot[nid]){el.classList.add('hot');el.onclick=e=>{e.stopPropagation();show(hot[nid])}}
   stage.appendChild(el);});
  const auto=isAuto(id,nodes);
