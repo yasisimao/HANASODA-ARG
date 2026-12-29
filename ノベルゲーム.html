@@ -35,6 +35,7 @@ img.logo{width:min(480px,80%)}#kuromomoLogo{position:absolute;left:50%;top:16%;t
 #stage:fullscreen{width:100vw;height:100vh;aspect-ratio:auto;border-radius:0}
 @media(orientation:portrait) and (max-width:900px){#rotateHint{display:block}}
 #rotateHint{display:none;text-align:center;color:#fff;margin-top:10px}
+body.rotated #stage{position:fixed;top:50%;left:50%;width:100vh;height:100vw;max-width:none;aspect-ratio:auto;transform:translate(-50%,-50%) rotate(90deg);border-radius:0;z-index:50}
 </style></head><body>
 <div id="stage">
  <div class="bg" id="bg"></div>
@@ -121,5 +122,5 @@ document.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter')$('stage
 show(cur);
 </script><button id="fsBtn">⛶ 横画面で全画面</button><div id="rotateHint">横画面にすると大きく遊べるよ</div>
 <script>
-document.getElementById('fsBtn').onclick=async e=>{e.stopPropagation();const st=document.getElementById('stage');try{await st.requestFullscreen();if(screen.orientation&&screen.orientation.lock)await screen.orientation.lock('landscape');}catch(err){}};
+document.getElementById('fsBtn').onclick=async e=>{e.stopPropagation();const st=document.getElementById('stage');document.body.classList.toggle('rotated');try{await st.requestFullscreen();if(screen.orientation&&screen.orientation.lock)await screen.orientation.lock('landscape');}catch(err){}};
 </script></body></html>
