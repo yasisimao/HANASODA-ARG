@@ -2550,6 +2550,7 @@ html,body{
 /* pc-char-name */@media(min-width:769px){.character-info h3{font-size:58px}}
 /* pc-header-band */@media(min-width:769px){header{height:112px}}
 /* pc-hornet-img */@media(min-width:769px){.character-card.hornet-mode .normal-character-image{height:600px;max-width:500px}.character-card.hornet-mode .character-image-area{height:600px;flex-basis:520px}}
+.pc-break{display:none}@media(min-width:769px){.pc-break{display:block}}
 </style>
 </head>
 
@@ -3546,7 +3547,7 @@ function showHornetProfile(){
             "characterDescription"
         )
         .innerHTML =
-        "単独行動に特化した実働要員。<br>卓越した身体能力と瞬間判断力を持ち、標的に気付かれることなく<br>任務を完遂する。<br>無駄のない動作と極めて低い感情表出により、ターゲットへの干渉リスク<br>は最小限。";
+        "単独行動に特化した実働要員。<br>卓越した身体能力と瞬間判断力を持ち、標的に気付かれることなく<br class="pc-break">任務を完遂する。<br>無駄のない動作と極めて低い感情表出により、ターゲットへの干渉リスク<br class="pc-break">は最小限。";
 
 
     const likes =
