@@ -115,7 +115,7 @@ if (sessionStorage.getItem("SEARCHED_2") === "true") {
     function onScroll(){
         if (shown) return;
         
-        if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 40) {
+        if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 200) {
             shown = true;
             typeWriter();
         }
