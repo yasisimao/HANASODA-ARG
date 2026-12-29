@@ -53,7 +53,7 @@ function show(id){cur=id;clearTimeout(timer);const nodes=DATA.frames[id];stage.i
     if(/logo|stamp|icon|kuromomo/.test(a))el.classList.add('contain');
     if(speaker&&/hina|saki/.test(a)){
       const isSpeaker=(speaker==='妃梨'&&a.includes('hina'))||(speaker==='咲希'&&a.includes('saki'));
-      o=isSpeaker?1:0.45;
+      o=1;el.style.filter=isSpeaker?'':'brightness(0.55)';
     }
   }
   el.style.opacity=o;if(cr)el.style.borderRadius=cr*scale+'px';
