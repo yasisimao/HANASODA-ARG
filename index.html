@@ -2291,6 +2291,7 @@ html,body{
 }
 
 .characters h2,.search-area h2{ margin-bottom:48px; }
+.mobile-break{display:none}@media(max-width:768px){.mobile-break{display:block}}
 </style>
 <script>
 /* アカウント削除済みのセッションでは、通常トップへ戻す */
@@ -2398,7 +2399,7 @@ if (sessionStorage.getItem("HORNET_deleted") === "true") {
                 初めての安らぎとなり、
                 少しずつ心を開いていく。<br><br>
 
-                <span class="accent-line">これは、過去に傷ついた少女が、<br>
+                <span class="accent-line">これは、過去に傷ついた少女が、<br class="mobile-break">
                 <span class="garbled peel-static" data-real="希">蟶</span>望を見つける物語。</span>
 
             </p>
