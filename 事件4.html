@@ -115,7 +115,7 @@ if (sessionStorage.getItem("SEARCHED_2") === "true") {
     });
     function onScroll(){
         if (shown) return;
-        if (sessionStorage.getItem("HORNET_deleted") === "true") return;
+        
         if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 40) {
             shown = true;
             typeWriter();
