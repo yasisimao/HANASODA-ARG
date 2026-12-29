@@ -2294,6 +2294,7 @@ html,body{
 .mobile-break{display:none}@media(max-width:768px){.mobile-break{display:block}}
 /* pc-body-text */@media(min-width:769px){.character-info p,#news .news-main a,#searchResult{font-size:20px}}
 /* pc-text-20 */@media(min-width:769px){.hero-vertical,.hero-band,.hero p,.h2-sub,.search-box input,.search-box button,.character-info p,#characterLikes,.underworld-button{font-size:20px !important}}
+/* hornet-tight */.character-card.hornet-mode .character-info p{margin:2px 0 !important;line-height:1.6 !important}@media(min-width:769px){.logo-image{width:180px}}
 </style>
 <script>
 /* アカウント削除済みのセッションでは、通常トップへ戻す */
@@ -3270,7 +3271,7 @@ function showHornetProfile(){
             "characterDescription"
         )
         .innerHTML =
-        "単独行動に特化した実働要員。<br>卓越した身体能力と瞬間判断力を持ち、標的に気付かれることなく任務を完遂する。<br>無駄のない動作と極めて低い感情表出により、ターゲットへの干渉リスクは最小限。";
+        "単独行動に特化した実働要員。<br>卓越した身体能力と瞬間判断力を持ち、<br>標的に気付かれることなく任務を完遂する。<br>無駄のない動作と極めて低い感情表出により、<br>ターゲットへの干渉リスクは最小限。";
 
 
     const likes =
