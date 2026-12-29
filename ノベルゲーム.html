@@ -32,7 +32,7 @@ function show(id){cur=id;clearTimeout(timer);const nodes=DATA.frames[id];stage.i
  nodes.forEach(n=>{const [nid,type,x,y,w,h,op,vis,fills,cr,strokes,sw]=n;if(!vis)return;
   const el=document.createElement('div');el.className='node';
   el.style.left=x*scale+'px';el.style.top=y*scale+'px';el.style.width=w*scale+'px';el.style.height=h*scale+'px';
-  let _op=op;if(fills&&fills[0]&&fills[0][0]==='A'&&/hina|saki/.test(fills[0][1]))_op=op<1?1:0.55;el.style.opacity=_op;if(cr)el.style.borderRadius=cr*scale+'px';
+  let _op=op;const _chars=nodes.filter(m=>m[8]&&m[8][0]&&m[8][0][0]==='A'&&/hina|saki/.test(m[8][0][1]));if(_chars.length>=2&&fills&&fills[0]&&fills[0][0]==='A'&&/hina|saki/.test(fills[0][1]))_op=op<1?1:0.55;el.style.opacity=_op;if(cr)el.style.borderRadius=cr*scale+'px';
   if(fills&&fills.length){const f=fills[0];
    if(f[0]==='S'&&type!=='TEXT')el.style.background=col(f);
    else if(f[0]==='A'&&ASSETS[f[1]])el.innerHTML=`<img src="${ASSETS[f[1]]}">`;}
