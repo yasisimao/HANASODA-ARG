@@ -240,6 +240,7 @@
         border-radius:12px; padding:2px 9px; margin-bottom:7px;
       }
       .info-card h2{ margin:0 26px 5px 0; font-size:19px; font-weight:900; line-height:1.35; }
+      .info-card .place-img{ width:100%; height:auto; display:block; border-radius:12px; margin:0 0 10px; }
       .info-card p{ margin:0; font-size:13.5px; line-height:1.75; color:var(--ink); }
       .info-close{
         position:absolute; top:10px; right:10px; width:36px; height:36px;
@@ -391,6 +392,7 @@
         <section class="info-card" id="infoCard" aria-live="polite">
           <span class="tag" id="infoTag"></span>
           <h2 id="infoName"></h2>
+          <img class="place-img" id="infoImg" alt="" style="display:none">
           <p id="infoDesc"></p>
           <a id="infoLink" href="#" style="display:none;margin-top:10px;color:#2e7d4f;font-weight:700;text-decoration:underline;">サイトを見る →</a>
         </section>
@@ -487,7 +489,7 @@
         /* 公園・神社 */
         { id:"kayano-jinja", cat:"park", name:"茅野神社", x:5.7, y:53.3, icon:"torii",
           desc:"植物の精霊を祀る神社。神主は咲希の祖父・茅野茂。陽依はこの神社の家で育てられました。" },
-        { id:"higurashi", cat:"park", name:"ひぐらし公園", x:44.7, y:49.6,
+        { id:"higurashi", cat:"park", name:"ひぐらし公園", x:44.7, y:49.6, img:"higurashi-park.svg",
           desc:"夏の終わりにひぐらしの鳴き声がうるさい公園です。ヒヨドリ形のトイレが目印。" },
         { id:"sakuraike-park", cat:"park", name:"桜池公園", x:64.3, y:7.7,
           desc:"池のある公園。桜並木があり、お花見に最適。" },
@@ -752,6 +754,7 @@
         document.getElementById("infoTag").textContent = CATS[p.cat].label;
         document.getElementById("infoName").textContent = p.name;
         document.getElementById("infoDesc").textContent = p.desc || "";
+        var im=document.getElementById("infoImg"); if(p.img){im.src=p.img;im.alt=p.name;im.style.display="block";}else{im.removeAttribute("src");im.style.display="none";}
         var lk=document.getElementById("infoLink"); if(p.url){lk.href=p.url;lk.style.display="inline-block";}else{lk.style.display="none";}
         infoCard.classList.add("show");
         closeSideOnMobile();
