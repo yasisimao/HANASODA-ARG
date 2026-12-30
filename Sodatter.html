@@ -265,7 +265,7 @@ function myName(){
 function addPost() {
   const input = document.getElementById("postInput");
   if(input.value.trim() === "") return;
-  const NG_WORDS=["しね","死ね","シネ","殺す","ころす","殺して","ころしてやる","死んで","消えろ","きえろ","うざい","きもい","キモい","ばか","バカ","あほ","アホ","くそ","クソ","ぶす","ブス","でぶ","デブ","自殺しろ","首吊れ","きしょい","きしょ","ごみ","ゴミ","カス","雑魚","ざこ","帰れ","かえれ","邪魔","じゃま","黙れ","だまれ","shine","korosu","baka","aho","kuso","uzai","kimoi","fuck","shit","bitch","asshole","bastard","dick","pussy","killyou","godie","shutup","stupid","idiot","dumb","loser","trash","garbage","hateyou"];
+  const NG_WORDS=["しね","死ね","シネ","殺す","ころす","殺して","ころしてやる","死んで","消えろ","きえろ","うざい","きもい","キモい","ばか","バカ","あほ","アホ","くそ","クソ","ぶす","ブス","でぶ","デブ","自殺しろ","首吊れ","きしょい","きしょ","ごみ","ゴミ","カス","雑魚","ざこ","帰れ","かえれ","邪魔","じゃま","黙れ","だまれ","shine","korosu","baka","aho","kuso","uzai","kimoi","fuck","shit","bitch","asshole","bastard","dick","pussy","killyou","godie","shutup","stupid","idiot","dumb","loser","trash","garbage","hateyou","ちんこ","ちんちん","まんこ","おっぱい","せっくす","セックス","えっち","エッチ","ちくび","乳首","うんこ","うんち","おしっこ","精子","せいし","射精","自慰","オナニー","おなにー","勃起","ぼっき","フェラ","クンニ","アナル","レイプ","れいぷ","強姦","童貞","処女","淫乱","penis","vagina","boobs","tits","cock","cum","porn","sex","nude","naked","rape","horny","orgasm","masturbate"];
   const normalized=input.value.toLowerCase().replace(/[\s　・.\-_*~～!！?？、。,]/g,"");
   if(NG_WORDS.some(w=>normalized.includes(w))){alert("その言葉は投稿できないよ");return;}
 
